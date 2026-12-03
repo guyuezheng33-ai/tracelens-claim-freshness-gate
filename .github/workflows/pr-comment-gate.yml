@@ -1,0 +1,63 @@
+name: TraceLens PR claim gate
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+# Only the PR *text* is scanned (never PR code executed), from a fixed ref.
+# The gate posts one advisory-backed comment when a claim is born-stale.
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -e "./trace-lens"
+      - name: Scan PR body (full offline OSV passport)
+        id: scan
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          mkdir -p build
+          printf '%s' "$PR_BODY" > build/pr-body.txt
+          cp trace-lens/real-cases/real-user/stackexchange-62945229/requirements.lock build/pr.lock
+          python -m tracelens.scan \
+            --text build/pr-body.txt --lockfile build/pr.lock \
+            --as-of 2026-11-24T00:00:00Z \
+            --store build/pr.rl --out build/pr-verdict.json >/dev/null 2>&1 || true
+          python - <<'PY'
+          import json
+          v = json.load(open("build/pr-verdict.json", encoding="utf-8"))
+          blocked = v.get("verdict") == "BLOCK_MERGE_TEXT"
+          with open("build/blocked.txt", "w") as f:
+              f.write("1" if blocked else "0")
+          lines = ["## TraceLens: born-stale claim blocked", ""]
+          for a in v.get("merge_actions", []):
+              lines += [
+                  "- **Reject text:** %s" % a["reject_text"],
+                  "- Cited `%s` is inside a known-vulnerable range; pin `%s` instead."
+                  % (a["cited_version"], a["pinned_version"]),
+                  "- Advisory: %s — %s" % (a["advisory_id"], a["public_evidence"]),
+                  "- Cross-database aliases: %s" % ", ".join(a.get("aliases") or []),
+                  "",
+              ]
+          with open("build/comment.md", "w", encoding="utf-8") as f:
+              f.write("\n".join(lines))
+          PY
+      - name: Post gate comment
+        run: |
+          if [ "$(cat build/blocked.txt)" = "1" ]; then
+            gh pr comment "${{ github.event.pull_request.number }}" --body-file build/comment.md
+          else
+            echo "No born-stale claim detected; no comment posted."
+          fi
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

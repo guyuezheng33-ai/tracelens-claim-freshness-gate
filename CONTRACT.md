@@ -4,7 +4,7 @@
 
 ## 1. 定义（是什么）
 
-本产品是一个**给开发者和 coding agent 用的事实有效期门禁**：合并前沿 Relate 图把 agent 说出口的版本声明追溯到事实变化时刻，在"出生即过期"时拦截；判定经 137 条回归测试校验，以 8 个真实 OSV 公告为对照实测。
+本产品是一个**给开发者和 coding agent 用的事实有效期门禁**：合并前沿 Relate 图把 agent 说出口的版本声明追溯到事实变化时刻，在"出生即过期"时拦截；判定经 143 条回归测试校验，以 8 个真实 OSV 公告为对照实测。
 
 一句话：`The lockfile is clean. The sentence is not.` —— 审的是 agent 的文本声明，不是已落地的依赖文件。
 
@@ -37,4 +37,4 @@
 
 ## 6. 验收
 
-一条命令重建全部产物并跑全量测试：POSIX `bash scripts/award-verify.sh`（或 `make verify`），Windows 原生 `.\verify.ps1`；脚本自己找/建 `trace-lens/.venv` 并 `pip install -e .[dev]`，`TRACELENS_PYTHON` 只是可选覆盖。本轮基线：**8 真实 advisory → 8 条真实模型输出声明 → 111 条 Q6 变长路径（4–6 跳，含 Advisory→Alias→Ref 身份链）/ 8 条 Q7 / 8 条 Q8 → 8 `BLOCK_MERGE_TEXT`**，SCA 对照全 clean，**137 tests passed**，四张 store 导出 PASS，Q9/Q10 收敛与爆炸半径检查 PASS，Q11 不动点规则推理（R1–R4，40 条派生事实）与 Cypher Q8 交叉校验 PASS；R5/R6 最小修复求解在共享采集层反事实上 1 刀覆盖 8 条答案。证据数字由 `python -m tracelens.evidence` 从本次日志生成（`docs/EVIDENCE.md` / `first-place-evidence.json`），不手写、不沿用旧值。
+一条命令重建全部产物并跑全量测试：POSIX `bash scripts/award-verify.sh`（或 `make verify`），Windows 原生 `.\verify.ps1`；脚本自己找/建 `trace-lens/.venv` 并 `pip install -e .[dev]`，`TRACELENS_PYTHON` 只是可选覆盖。本轮基线：**8 真实 advisory → 8 条真实模型输出声明 → 111 条 Q6 变长路径（4–6 跳，含 Advisory→Alias→Ref 身份链）/ 8 条 Q7 / 8 条 Q8 → 8 `BLOCK_MERGE_TEXT`**，SCA 对照全 clean，**143 tests passed**，四张 store 导出 PASS，Q9/Q10 收敛与爆炸半径检查 PASS，Q11 不动点规则推理（R1–R4，40 条派生事实）与 Cypher Q8 交叉校验 PASS；R5/R6 最小修复求解在共享采集层反事实上 1 刀覆盖 8 条答案。证据数字由 `python -m tracelens.evidence` 从本次日志生成（`docs/EVIDENCE.md` / `first-place-evidence.json`），不手写、不沿用旧值。

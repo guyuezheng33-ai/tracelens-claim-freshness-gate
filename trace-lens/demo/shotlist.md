@@ -4,7 +4,7 @@
 
 **录制方式**：终端 + `docs/graph-explorer.html` + `docs/scan-verdict.json` + `docs/EVIDENCE.md`，全部为本轮真实产物。口播给英文版（国际评委）与中文版（可选），画面字幕用英文 hook。
 
-**本轮实测数字（禁用旧数字）**：8 个真实 OSV advisory / 8 条真实模型输出声明（6 个包）/ 111 条 Q6 变长路径（4–6 跳，含 Alias/Ref 身份链）/ 8 条 Q8 漂移 / 8 条 BLOCK_MERGE_TEXT；另有 9 条真实模型输出案例 + 5 条真实 SO 问答全拦截；Q9/Q10 合并 22 条答案、10 个模型；图 19/19、162/175、269/296 与 OSV 11,023/50,952；首个已过期跳点 4421.06 天；源文档早于 advisory 365 天；137 passed。
+**本轮实测数字（禁用旧数字）**：8 个真实 OSV advisory / 8 条真实模型输出声明（6 个包）/ 111 条 Q6 变长路径（4–6 跳，含 Alias/Ref 身份链）/ 8 条 Q8 漂移 / 8 条 BLOCK_MERGE_TEXT；另有 9 条真实模型输出案例 + 5 条真实 SO 问答全拦截；Q9/Q10 合并 22 条答案、10 个模型；图 19/19、162/175、269/296 与 OSV 11,023/50,952；首个已过期跳点 4421.06 天；源文档早于 advisory 365 天；143 passed。
 
 ## 帧 1（0:00–0:12）钩子：两个判定，来自同一份代码库
 
@@ -44,12 +44,12 @@
 
 - 口播 EN: "Clone, run one command, open one offline file: four graphs are there, every node and edge read back from the persisted store — and you can search the 11,000-node OSV graph and walk any path yourself."
 - 口播 CN: "clone 后一条命令复跑，一个离线文件打开：四张图就在那里，每个节点和边都从持久化 store 读回——1.1 万节点的 OSV 全量图可以搜索、游走、任意两点查路径。"
-- 展示：`.\verify.ps1`（或 `bash scripts/award-verify.sh`）尾部 `137 passed` 与 `evidence verdict PASS`；切到"OSV 全量"标签，搜索 `GHSA-4grg`，点邻域游走，再查一条路径；回"导出自检"显示四张 store 的 sha256。
+- 展示：`.\verify.ps1`（或 `bash scripts/award-verify.sh`）尾部 `143 passed` 与 `evidence verdict PASS`；切到"OSV 全量"标签，搜索 `GHSA-4grg`，点邻域游走，再查一条路径；回"导出自检"显示四张 store 的 sha256。
 - 结尾字幕：**TraceLens · Claim Freshness Gate · The lockfile is clean. The sentence is not.**
 
 ## 提交前一致性检查（避免旧数字回流）
 
-- 测试数写 137（非 128、非 121、非 119、非 115、非 92、非 7）；图写 19/19、162/175、269/296 与 11,023/50,952；批量写 8 包、真实文本写 14 条（9 模型输出 + 5 SO）。
+- 测试数写 143（非 128、非 121、非 119、非 115、非 92、非 7）；图写 19/19、162/175、269/296 与 11,023/50,952；批量写 8 包、真实文本写 14 条（9 模型输出 + 5 SO）。
 - 官方 ideas 库 385 篇（非 180）。
 - 全片不出现 "agent trace 图诊断 / 参赛者用 / 答案保质期体检 / 冲榜" 等旧定位措辞。
 - 不声称"原创 SCA"；只声称合并前的声明窗口与图多跳判定。

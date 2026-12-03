@@ -28,7 +28,8 @@ python -m pip install -e ".[dev]"
 python -m tracelens.scan --text real-traces/scan/pr-answer.txt --lockfile real-traces/scan/requirements.lock --passport real-traces/scan/osv-batch-passport.json --store real-traces/scan/scan.rl --out docs/scan-verdict.json
 ```
 
-Then double-click `trace-lens/docs/graph-explorer.html` — it opens offline with four persisted stores (single-file mode). No server, no API key, no signup.
+Explore the graph in the browser (zero install): https://guyuezheng33-ai.github.io/tracelens-claim-freshness-gate/
+Or double-click `trace-lens/docs/graph-explorer.html` — it opens offline with four persisted stores (single-file mode). No server, no API key, no signup.
 
 ## Demo video
 
@@ -59,6 +60,6 @@ Python, Relate (embedded single-file store), Cypher, MCP, Datalog-style rule rea
 - [x] Public GitHub repo + README（已建并推送）
 - [x] topic `relate`（已加，`relate-neo4j-hackathon` 被 GitHub topic 目录拒绝，官方仅建议非必需）
 - [ ] 持久化 Relate store 在仓库里（`trace-lens/real-traces/**/*.rl`，已入仓）
-- [ ] 可运行代码，Relate 真的在跑（137 测试 + scan CLI，已备）
+- [ ] 可运行代码，Relate 真的在跑（143 测试 + scan CLI，已备）
 - [ ] 1–2 分钟演示视频（待你录制上传）
 - [ ] AI 使用申报（已写好，待粘贴）

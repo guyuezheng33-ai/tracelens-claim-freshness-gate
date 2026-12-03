@@ -37,7 +37,7 @@ DOCS = [
 # never to bare digits, so real CVE IDs and node counts cannot trigger it.
 RULES = [
     ("local checkout path", re.compile(r"(?:[A-Za-z]:\\[^\s`]*Relate by Neo4j|Relate by Neo4j Hackathon[/\\]trace-lens)")),
-    ("stale test count", re.compile(r"\b(?:121|128|119|115)\b\s*(?:passed|tests|条|测试)")),
+    ("stale test count", re.compile(r"\b(?:121|128|119|115|137)\b\s*(?:passed|tests|条|测试)")),
     ("old self-crowning filename", re.compile(r"first-place-benchmark")),
     ("old product label", re.compile(r"Born-Stale Claim Guard", re.I)),
     ("stale latency as current", re.compile(r"\b659\.663\s*ms\b")),

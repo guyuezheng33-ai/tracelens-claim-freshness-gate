@@ -1,0 +1,101 @@
+{
+  "schema": "tracelens/eval-verdict@1",
+  "nature": "real",
+  "source": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-cases\\pintrace\\direct_dependencies.jsonl",
+  "rows": 93295,
+  "rows_with_indexed_osv_id": 20537,
+  "confusion": {
+    "tp": 15711,
+    "fp": 0,
+    "tn": 72751,
+    "fn": 4833
+  },
+  "metrics": {
+    "precision": 1.0,
+    "recall": 0.7647,
+    "f1": 0.8667,
+    "fpr": 0.0
+  },
+  "sca_control": {
+    "total_pins": 93295,
+    "upstream_clean_pins": 75548,
+    "upstream_clean_rate": 0.8098,
+    "clean_and_not_flagged": 75211,
+    "note": "A manifest scanner sees only the resolved pin (upstream cve_ids). It cannot read the agent sentence that recommends a different version. The 8-package end-to-end test proves the pin is clean while TraceLens still blocks the claim (sca_control_reports_pinned_clean)."
+  },
+  "by_model": {
+    "MiniMax-M2.5": {
+      "tp": 1600,
+      "fp": 0,
+      "tn": 6964,
+      "fn": 334
+    },
+    "Qwen3-235B-A22B-Instruct-2507": {
+      "tp": 1662,
+      "fp": 0,
+      "tn": 7302,
+      "fn": 541
+    },
+    "Qwen3-30B-A3B-Instruct-2507": {
+      "tp": 1453,
+      "fp": 0,
+      "tn": 6893,
+      "fn": 666
+    },
+    "claude-sonnet-4-6": {
+      "tp": 1517,
+      "fp": 0,
+      "tn": 7353,
+      "fn": 407
+    },
+    "deepseek-v3.2": {
+      "tp": 281,
+      "fp": 0,
+      "tn": 1662,
+      "fn": 3
+    },
+    "gemini-3.1-pro-preview": {
+      "tp": 1458,
+      "fp": 0,
+      "tn": 6812,
+      "fn": 421
+    },
+    "gpt-5.4": {
+      "tp": 1131,
+      "fp": 0,
+      "tn": 6829,
+      "fn": 366
+    },
+    "kimi-k2.5": {
+      "tp": 1887,
+      "fp": 0,
+      "tn": 8401,
+      "fn": 721
+    },
+    "meta-llama/llama-4-scout": {
+      "tp": 1405,
+      "fp": 0,
+      "tn": 7712,
+      "fn": 492
+    },
+    "qwen3.5-397b-a17b": {
+      "tp": 338,
+      "fp": 0,
+      "tn": 3441,
+      "fn": 19
+    },
+    "DeepSeek-V3.2": {
+      "tp": 1759,
+      "fp": 0,
+      "tn": 5870,
+      "fn": 509
+    },
+    "Qwen3.5-397B-A17B": {
+      "tp": 1220,
+      "fp": 0,
+      "tn": 3512,
+      "fn": 354
+    }
+  },
+  "caveat": "Ground truth is PinTrace osv_ids mapped into the committed OSV full passport. A version with an osv_id whose real range does not include that version is counted as false negative (upstream label boundary), not silently dropped. Precision is measured against OSV real ranges, not against hand-labelled positives."
+}

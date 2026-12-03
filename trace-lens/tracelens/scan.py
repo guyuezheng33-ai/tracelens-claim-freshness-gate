@@ -63,6 +63,16 @@ DECLARATIONS = [
     # "use pyyaml 5.2", "urllib3 2.5.0 here", "go with requests 2.2.0".
     re.compile(r"\b([A-Za-z][A-Za-z0-9_.-]{1,40})\s+(?:version\s+|ver\.?\s+|v)?"
                r"([0-9]+\.[0-9]+(?:\.[0-9]+)?[0-9A-Za-z.+-]*)\b", re.IGNORECASE),
+    # pip install / poetry add / uv add: package==version, package@version,
+    # package[extras]==version. Common in PR bodies and agent shell suggestions.
+    re.compile(r"\b(?:pip(?:\d)?\s+install|python\s+-m\s+pip\s+install|poetry\s+add|"
+               r"uv\s+(?:add|pip\s+install)|pipenv\s+install)\s+"
+               r"(?:-[^\s]+\s+)*([A-Za-z][A-Za-z0-9_.-]{1,40})"
+               r"(?:\[[A-Za-z0-9_,.-]+\])?\s*(?:==|@|=|~=)\s*"
+               r"([0-9][0-9A-Za-z.+-]*)", re.IGNORECASE),
+    # TOML/pyproject style: pkg = "1.2.3" / version = "1.2.3" under a table.
+    re.compile(r"\b([A-Za-z][A-Za-z0-9_.-]{1,40})\s*=\s*[\"']"
+               r"([0-9]+\.[0-9]+(?:\.[0-9]+)?[0-9A-Za-z.+-]*)[\"']", re.IGNORECASE),
 ]
 
 # Only annotations for the evidence string; NEVER a gate on extraction.
@@ -313,7 +323,9 @@ def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(prog="python -m tracelens.scan")
     p.add_argument("--text", required=True, help="agent answer / PR / diff text")
     p.add_argument("--lockfile", required=True, help="requirements.txt / lockfile")
-    p.add_argument("--passport", required=True, help="real OSV batch passport JSON")
+    p.add_argument("--passport", default=str(ROOT / "real-traces/scan/osv-full-passport.json"),
+                   help="real OSV passport JSON (default: full PyPI passport, "
+                        "27k advisories; override for the curated 8-package demo)")
     p.add_argument("--as-of", default="2026-11-22T16:23:10Z")
     p.add_argument("--store", default=str(ROOT / "real-traces/scan/scan.rl"))
     p.add_argument("--out", default=str(ROOT / "docs/scan-verdict.json"))
