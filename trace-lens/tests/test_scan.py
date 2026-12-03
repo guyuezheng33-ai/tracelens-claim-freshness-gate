@@ -105,31 +105,11 @@ def test_scan_no_match_when_text_is_clean(tmp_path):
 
 def test_extracts_pip_poetry_and_toml_declaration_forms():
     """Real agent outputs use shell/TOML forms, not only prose."""
-    text = "\n".join([
-        "pip install 'requests==2.31.0'",
-        "poetry add cryptography@42.0.0",
-        "uv add flask[async]==3.0.0",
-        'jinja2 = "3.1.2"',
-        "python -m pip install pillow==10.0.0",
-    ])
-    found = extract_declarations(text)
-    pairs = {(d["package"], d["version"]) for d in found}
-    assert ("requests", "2.31.0") in pairs
-    assert ("cryptography", "42.0.0") in pairs
-    assert ("flask", "3.0.0") in pairs
-    assert ("jinja2", "3.1.2") in pairs
-    assert ("pillow", "10.0.0") in pairs
-
-
-def test_extracts_pip_poetry_and_toml_declaration_forms():
-    """Real agent outputs use shell/TOML forms, not only prose."""
-    text = "\n".join([
-        "pip install 'requests==2.31.0'",
-        "poetry add cryptography@42.0.0",
-        "uv add flask[async]==3.0.0",
-        'jinja2 = "3.1.2"',
-        "python -m pip install pillow==10.0.0",
-    ])
+    text = """pip install 'requests==2.31.0'
+poetry add cryptography@42.0.0
+uv add flask[async]==3.0.0
+jinja2 = "3.1.2"
+python -m pip install pillow==10.0.0"""
     found = extract_declarations(text)
     pairs = {(d["package"], d["version"]) for d in found}
     assert ("requests", "2.31.0") in pairs

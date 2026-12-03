@@ -16,7 +16,7 @@ import argparse
 import hashlib
 import json
 import zipfile
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -38,7 +38,7 @@ def derive(zip_path: Path, out: Path, source_url: str = DEFAULT_SOURCE) -> dict[
             try:
                 raw = json.loads(zf.read(name))
                 view = advisory_view(raw)
-            except Exception as exc:  # malformed / no affected package
+            except Exception as exc:  # noqa: BLE001 - one malformed OSV record must not abort the dump
                 skipped[type(exc).__name__] = skipped.get(type(exc).__name__, 0) + 1
                 continue
             # Keep provenance compact but honest: same aliases, real published
@@ -64,7 +64,7 @@ def derive(zip_path: Path, out: Path, source_url: str = DEFAULT_SOURCE) -> dict[
         "nature": "real",
         "source": source_url,
         "source_sha256": digest,
-        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "generated_at": datetime.now(UTC).isoformat(),
         "caveat": (
             "Full OSV PyPI dump reduced to the fields the provenance graph needs "
             "(id, aliases, package, published clock, fixed version, first references). "

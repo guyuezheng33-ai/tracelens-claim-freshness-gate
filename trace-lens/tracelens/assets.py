@@ -115,7 +115,7 @@ def path_gif(data: dict[str, Any], out: Path) -> None:
         ("Retriever", "vector-search recalled a 2014 doc"),
         ("Source", "doc predates advisory by 365 days"),
         ("Advisory", "published before this 2026 answer"),
-        (f"Verdict", f"{data['verdict']} - {data['q6']} paths / {data['q8']} drifts"),
+        ("Verdict", f"{data['verdict']} - {data['q6']} paths / {data['q8']} drifts"),
     ]
     for i, (label, detail) in enumerate(steps, 1):
         im, d = canvas(1000, 300, "#0b1220")

@@ -32,7 +32,7 @@ def version_in_ranges(version: str, ranges: list[dict[str, Any]]) -> bool:
     """Exact decision from real ECOSYSTEM/SEMVER events, no approximation."""
     try:
         v = parse_version(version)
-    except Exception:
+    except Exception:  # noqa: BLE001 - malformed upstream version is not affected
         return False
     for group in ranges or []:
         introduced: str | None = None
