@@ -12,7 +12,7 @@ from pathlib import Path
 from tracelens.eval import build_index, run, version_in_ranges
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "real-cases/pintrace/direct_dependencies.jsonl"
+DATA = ROOT / "real-cases/pintrace/eval-slice.jsonl.gz"
 PASSPORT = ROOT / "real-traces/scan/osv-full-passport.json"
 VERDICT = ROOT / "docs/eval-verdict.json"
 

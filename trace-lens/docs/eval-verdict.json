@@ -1,7 +1,7 @@
 {
   "schema": "tracelens/eval-verdict@1",
   "nature": "real",
-  "source": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-cases\\pintrace\\direct_dependencies.jsonl",
+  "source": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-cases\\pintrace\\eval-slice.jsonl.gz",
   "rows": 93295,
   "rows_with_indexed_osv_id": 20537,
   "confusion": {
@@ -97,5 +97,10 @@
       "fn": 354
     }
   },
-  "caveat": "Ground truth is PinTrace osv_ids mapped into the committed OSV full passport. A version with an osv_id whose real range does not include that version is counted as false negative (upstream label boundary), not silently dropped. Precision is measured against OSV real ranges, not against hand-labelled positives."
+  "caveat": "Ground truth is PinTrace osv_ids mapped into the committed OSV full passport. A version with an osv_id whose real range does not include that version is counted as false negative (upstream label boundary), not silently dropped. Precision is measured against OSV real ranges, not against hand-labelled positives.",
+  "source_meta": {
+    "schema": "tracelens/eval-slice@1",
+    "rows": 93295,
+    "sha256_uncompressed": "a757781ceda9e3da16a25509fdea1a6470dbd1c956cb1e96c80f3cf5e4ac074f"
+  }
 }

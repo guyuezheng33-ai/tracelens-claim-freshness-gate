@@ -1,0 +1,17 @@
+{
+  "schema": "tracelens/eval-slice@1",
+  "nature": "real",
+  "source": "PinTrace direct_dependencies.jsonl (arXiv 2605.06279)",
+  "rows": 93295,
+  "fields": [
+    "pypi_name",
+    "constraint_resolved_version",
+    "osv_ids",
+    "cve_ids",
+    "model",
+    "mode"
+  ],
+  "sha256_uncompressed": "a757781ceda9e3da16a25509fdea1a6470dbd1c956cb1e96c80f3cf5e4ac074f",
+  "caveat": "Lossless projection of the six fields the offline evaluator uses. Full raw file is 83MB; this is 0.53MB gzipped so a fresh clone can reproduce the 93k-row evaluation offline.",
+  "file": "eval-slice.jsonl.gz"
+}
