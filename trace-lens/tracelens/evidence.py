@@ -33,7 +33,7 @@ FILES = {
     "reasoning_shared": ROOT / "docs/reasoning-shared-verdict.json",
     "public_catch_source": ROOT / "public-catches/catch-001-minimax-flask-230/source.json",
     "public_catch_verdict": ROOT / "public-catches/catch-001-minimax-flask-230/scan-verdict.json",
-    "benchmark": ROOT / "docs/first-place-benchmark.json",
+    "benchmark": ROOT / "docs/judging-benchmark.json",
 }
 
 

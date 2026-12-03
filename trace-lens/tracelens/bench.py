@@ -181,11 +181,24 @@ def time_parallel(store: Path, workers: int, iterations: int,
 # committed artifact + passport
 # ---------------------------------------------------------------------------
 def sha256_file(path: Path) -> str:
+    """Raw-byte digest. Kept for backward compatibility with old passports."""
     h = hashlib.sha256()
     with path.open("rb") as fh:
         for chunk in iter(lambda: fh.read(65536), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def sha256_file_normalized(path: Path) -> str:
+    """Digest over LF-normalized bytes.
+
+    A text file checked out on Windows (CRLF) and on Linux/macOS (LF) has
+    different raw bytes but identical meaning. The committed passport stores
+    this normalized digest, so verification is platform-independent. See
+    .gitattributes at the repo root, which also forces LF on checkout.
+    """
+    data = path.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return hashlib.sha256(data).hexdigest()
 
 
 def write_results(rows: list[dict[str, Any]], out: Path) -> Path:
@@ -210,9 +223,10 @@ def write_passport(csv_path: Path, command: str) -> Path:
         "files": [{
             "file": csv_path.name,
             "nature": "real",
-            "sha256": sha256_file(csv_path),
+            "sha256": sha256_file_normalized(csv_path),
+            "sha256_normalized": True,
             "source": command,
-            "caveat": "计时实测；生成负载非事实数据，不得进入对外业务结论。",
+            "caveat": "计时实测；生成负载非事实数据，不得进入对外业务结论。哈希按 LF 归一化计算，跨平台一致。",
         }],
     }
     path = csv_path.with_name("meta.json")

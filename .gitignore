@@ -30,6 +30,15 @@ trace-lens/real-cases/pintrace/run_audits.jsonl
 AI-DISCLOSURE-DRAFT.md
 trace-lens/docs/SUBMISSION.md
 
+# ---- CI scratch (generated inside trace-lens/build by the workflow) ----
+trace-lens/build/
+
 # ---- OS ----
 .DS_Store
 Thumbs.db
+
+# ---- Internal review handoff: superseded numbers, not submission material ----
+trace-lens/docs/REVIEW-ROUND2.md
+
+# ---- Local backup copy (never publish) ----
+_tracelens_backup_*/

@@ -23,8 +23,8 @@ The lockfile is clean. The sentence is not. TraceLens walks a Relate graph to bl
 
 ```bash
 git clone https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate.git
-cd "Relate by Neo4j Hackathon/trace-lens"
-python -m pip install -e .
+cd tracelens-claim-freshness-gate/trace-lens
+python -m pip install -e ".[dev]"
 python -m tracelens.scan --text real-traces/scan/pr-answer.txt --lockfile real-traces/scan/requirements.lock --passport real-traces/scan/osv-batch-passport.json --store real-traces/scan/scan.rl --out docs/scan-verdict.json
 ```
 

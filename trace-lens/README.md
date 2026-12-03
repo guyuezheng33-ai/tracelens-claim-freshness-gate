@@ -24,7 +24,7 @@
 ## 交付物速查
 
 - `docs/graph-explorer.html` — 四张真实 store 的离线图浏览器（19/19、162/175、269/296 与 11,023/50,952 节点/关系）；OSV 全量图支持搜索、邻域游走与任意两点路径查询。
-- `docs/EVIDENCE.md` / `docs/first-place-evidence.json` — 程序化证据包；`docs/first-place-benchmark.json` — 外部核实档案（官方规则原文/历史获奖画像/竞品边界），不是评分标尺。
+- `docs/EVIDENCE.md` / `docs/first-place-evidence.json` — 程序化证据包；`docs/judging-benchmark.json` — 外部核实档案（官方规则原文/历史获奖画像/竞品边界），不是评分标尺。
 - `docs/provenance-verdict.json` / `docs/scan-verdict.json` / `docs/convergence-verdict.json` / `docs/reasoning-verdict.json` / `docs/reasoning-shared-verdict.json` — Q6/Q7/Q8、8 包批量实证、Q9/Q10 跨答案聚合、Q11 不动点规则推理与最小修复求解（共享采集层 1 刀覆盖 8 答案）。
 - `real-cases/cases.json` / `docs/real-cases.md` / `docs/real-cases-check.json` — **9 条真实模型输出**（PinTrace 公开评估数据，6 个包，保留 model 与 task id）；`real-cases/cases_user.json` 与 `real-user/` — **5 条真实 Stack Overflow 问答**（保留 URL 与 record id）。每条都跑出 `BLOCK_MERGE_TEXT`；不是自写 demo。
 - `docs/expiry-counterfactual.json` — 固定 advisory 与版本、只改答案墙钟的判定翻转。

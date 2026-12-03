@@ -1,5 +1,5 @@
 {
-  "schema": "tracelens/first-place-benchmark@1",
+  "schema": "tracelens/judging-benchmark@1",
   "purpose": "外部核实档案：官方规则原文、历史获奖者公开画像、问题规模的第三方证据、竞品边界。本文件不是评分标尺；评分只按官方五维由独立评委给出，这里不预测名次、不自设分数线。",
   "verified_at": "2026-11-23",
   "official_rules": {

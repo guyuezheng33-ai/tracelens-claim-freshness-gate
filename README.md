@@ -1,36 +1,32 @@
 # TraceLens — Claim Freshness Gate
 
-**The lockfile is clean. The sentence is not.**
+[![guard (ubuntu-latest)](https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/actions/workflows/tracelens.yml/badge.svg?event=push)](https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/actions/workflows/tracelens.yml) · [![guard (macos-latest)](https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/actions/workflows/tracelens.yml/badge.svg?event=push)](https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/actions/workflows/tracelens.yml) · [![guard (windows-latest)](https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/actions/workflows/tracelens.yml/badge.svg?event=push)](https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/actions/workflows/tracelens.yml)
 
-本产品是一个给开发者和 coding agent 用的**事实有效期门禁**：在 agent 的一句话被下游消费之前，沿 Relate 图把它声称的事实追溯到*该事实成立的那个时刻*，判断它在被写下的瞬间是否已经过期。当前完整落地、可量化实测的实例是 **born-stale 依赖版本声明**——8 个真实 OSV 公告、9 条真实模型输出（6 个包）、5 条真实 Stack Overflow 问答、137 条回归测试。
+**The lockfile is clean. The sentence is not.** TraceLens 在合并前审的是 coding agent 说出口的事实：沿 Relate 图把一句话追溯到它成立的时刻，若它在被写下时就已经过期则拦截。版本身份 + OSV 公告时钟是已完整量化的实例；同一套时间推导与最小修复机制是通用能力。
 
-TraceLens is a pre-merge **claim-freshness gate**. Before a coding agent's answer is trusted, it walks a Relate graph from what the agent *said*, through where it *read* it, to when that fact *actually changed* — and rejects the sentence when it was already stale at the moment it was written. Version identity and the OSV publication clock are the fully measured instance; the same time-aware derivation and minimum-repair machinery is the general mechanism.
+| 指标 | 实测值（本轮重跑生成，非记忆） |
+|---|---|
+| 回归测试 | **137 passed**，三 OS CI 矩阵 |
+| 真实 OSV 公告 | 8 条批量 + 873 漏洞全量图（11,023 节点 / 50,952 边） |
+| 图查询 | Q6–Q11；变长溯源 111 条路径（4–6 跳）、规则不动点 40 事实 / 2 轮 |
+| 真实输入 | 8 模型输出 + 5 Stack Overflow 问答 + 9 PinTrace 输出，全部 `BLOCK_MERGE_TEXT` |
+| 在线图 | 双击 `trace-lens/docs/graph-explorer.html` 离线打开（在线版见下） |
 
-> lockfile 是干净的，那句话不是。TraceLens 在合并前审的是 agent 说出口的事实，不是已经落地的依赖文件。
-
-## Judge quickstart（clone → run → see graph，三步不问人）
-
-官方要求：评委应能 clone、run、see graph，无需向作者提问。全程离线，无 server、无 API key、无 signup。
+## 三步上手（clone → run → see graph，全程离线）
 
 ```bash
-# 1) clone
 git clone https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate.git
-cd "tracelens-claim-freshness-gate/trace-lens"
-
-# 2) run（自建 venv、装包、重建证据、跑 137 测试）
-python -m venv .venv && .venv/Scripts/python -m pip install -e ".[dev]"   # Windows
-# POSIX: python3 -m venv .venv && .venv/bin/python -m pip install -e ".[dev]"
-.venv/Scripts/python -m pytest tests -q
-
-# 3) see graph（双击即可，离线打开四张持久化图）
-start docs/graph-explorer.html     # Windows；POSIX: xdg-open docs/graph-explorer.html
+cd tracelens-claim-freshness-gate/trace-lens
+python -m venv .venv && .venv/Scripts/python -m pip install -e ".[dev]"   # POSIX: python3 -m venv .venv && .venv/bin/python -m pip install -e ".[dev]"
+.venv/Scripts/python -m pytest tests -q        # 137 passed
+start docs/graph-explorer.html                 # POSIX: xdg-open docs/graph-explorer.html
 ```
 
-Windows 也可直接 `.\verify.ps1`（等价第 2 步）+ `.\scripts\graph.ps1`（等价第 3 步）。
+Windows 一键：`.\verify.ps1`（测试）+ `.\scripts\graph.ps1`（看图）。无需 server / API key / signup。
 
-![批量 8 包 scan 图：8 条真实模型输出声明 → 111 条变长溯源路径（4–6 跳）→ 8 个 BLOCK_MERGE_TEXT](trace-lens/docs/scan.svg)
+![批量 8 包 scan 图：8 条声明 → 111 条变长溯源路径（4–6 跳）→ 8 个 BLOCK_MERGE_TEXT](trace-lens/docs/scan.svg)
 
-*上图不是示意图：`make graph` / `.\scripts\graph.ps1` 用 Cypher 从持久化 `scan.rl` 读回每个节点与边后渲染，随每次复验自动重建。*
+*上图由 Cypher 从持久化 `scan.rl` 读回每个节点与边后渲染，随复验自动重建，非示意图。*
 
 ## Use case
 
@@ -138,5 +134,5 @@ Public-data passports (each records source URL, sha256 and `nature`): `real-trac
 
 - `trace-lens/` — runnable CLI, modules, tests, stores and evidence artefacts. `trace-lens/README.md` is the engineering index.
 - `scripts/award-verify.sh` / `scripts/award-verify.ps1` — one-command rebuild + verification (POSIX / Windows); `verify.ps1` is the Windows root entry; `scripts/verify.sh` — earlier Q1–Q4 baseline.
-- `trace-lens/docs/EVIDENCE.md` — programmatic evidence pack; `trace-lens/docs/first-place-benchmark.json` — sourced official-rule quotes, historical winner profiles and competitor boundary (an external-verification archive, not a scoring standard).
+- `trace-lens/docs/EVIDENCE.md` — programmatic evidence pack; `trace-lens/docs/judging-benchmark.json` — sourced official-rule quotes, historical winner profiles and competitor boundary (an external-verification archive, not a scoring standard).
 - `trace-lens/demo/shotlist.md` — 1–2 minute demo storyboard; `trace-lens/docs/graph-explorer.html` — offline graph browser (4 stores, interactive OSV mode).

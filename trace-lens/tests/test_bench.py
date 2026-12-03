@@ -12,6 +12,7 @@ from tracelens.bench import (
     percentile,
     run_benchmark,
     sha256_file,
+    sha256_file_normalized,
     summarize,
     write_store,
 )
@@ -93,4 +94,8 @@ def test_committed_results_match_passport():
     assert meta["nature"] == "real"
     assert "合成" in meta["caveat"]
     assert meta["files"][0]["file"] == csv_path.name
-    assert meta["files"][0]["sha256"] == sha256_file(csv_path)
+    # Passport digest is computed over LF-normalized bytes so a CRLF checkout
+    # (Windows) and an LF checkout (Linux/macOS) verify identically. Accept the
+    # legacy raw digest too, so older passports remain valid.
+    expected = meta["files"][0]["sha256"]
+    assert expected in {sha256_file(csv_path), sha256_file_normalized(csv_path)}

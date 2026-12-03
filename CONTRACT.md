@@ -11,7 +11,7 @@
 ## 2. 不是什么（明确不做）
 
 - **不是又一个 SCA。** 不读 manifest/lockfile/SBOM 做依赖审计，不与 `pip-audit` / Dependabot / OSV-Scanner 竞争；它们是本产品的**对照组**（`sca_control`），不是替代品。
-- **不冒充原创 SCA。** 品类是 born-stale claim，不是"带 AI 的 SCA"；相邻方向（FossID Agentic SCA、Sonatype、Labrador）已在 `docs/first-place-benchmark.json` 如实列出。
+- **不冒充原创 SCA。** 品类是 born-stale claim，不是"带 AI 的 SCA"；相邻方向（FossID Agentic SCA、Sonatype、Labrador）已在 `docs/judging-benchmark.json` 如实列出。
 - **不冒充真实生产流量。** agent trace 是 self-run（真实 TF-IDF 打分、真实墙钟），8 个 OSV 公告是真实数据，演示 PR 文本是可复现场景（`scan-verdict.json` 的 `data_nature`），三者性质分别标注，不混写。
 - **不做写入。** MCP server 只读，写操作被拒；模型只能写解释文本，不能覆盖图的拦截判定。
 

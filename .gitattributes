@@ -1,0 +1,22 @@
+# Force LF for every text artifact so sha256 passports are byte-identical
+# across Windows / macOS / Linux checkouts. Binary stores stay untouched.
+*.csv  text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.md   text eol=lf
+*.py   text eol=lf
+*.txt  text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+*.svg  text eol=lf
+*.html text eol=lf
+*.toml text eol=lf
+*.ini  text eol=lf
+*.cfg  text eol=lf
+*.sh   text eol=lf
+*.rl   -text
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.zip  binary
