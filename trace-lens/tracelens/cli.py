@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 import relate
@@ -293,6 +294,15 @@ def main(argv=None):
     al.add_argument("--threshold", type=float, default=0.5)
     al.set_defaults(func=cmd_agentloop)
 
+    # CLI stdout is reserved for JSON. On Windows the default cp1252 console
+    # codec cannot encode the Chinese text inside real evidence rows, so a
+    # judge running the one-command repro would hit UnicodeEncodeError. Force
+    # UTF-8 on any stream that supports reconfiguration (POSIX is a no-op).
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8")
+        except (AttributeError, ValueError):
+            pass
     args = p.parse_args(argv)
     configure_log()
     log_event("cli_start", cmd=args.cmd, store=getattr(args, "store", None))

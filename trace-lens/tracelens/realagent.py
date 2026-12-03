@@ -120,8 +120,23 @@ def _span(span_id: str, name: str, kind: str, start_ns: int, end_ns: int,
     return out
 
 
+_last_ns = 0
+
+
 def _now_ns() -> int:
-    return time.time_ns()
+    """Wall-clock nanoseconds, forced strictly increasing.
+
+    Windows' clock granularity can return the same tick for two consecutive
+    calls, giving a span duration of 0 and a false "no positive duration" in
+    the trace inspector. Advancing a repeated tick by 1ns keeps real wall-clock
+    semantics while guaranteeing the ordering the trace actually records.
+    """
+    global _last_ns
+    now = time.time_ns()
+    if now <= _last_ns:
+        now = _last_ns + 1
+    _last_ns = now
+    return now
 
 
 def run(question: str, docs_dir: str | Path, run_id: str,
