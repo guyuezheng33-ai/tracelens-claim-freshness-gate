@@ -49,10 +49,15 @@ Python, Relate (embedded single-file store), Cypher, MCP, Datalog-style rule rea
 
 （粘贴 SUBMISSION.md 的 `## AI use disclosure` 全文——官方规则 §3/§4 要求申报，这段已经写好。）
 
-## Screenshots
+## Screenshots / assets
 
 - `trace-lens/docs/scan.svg`（8 包批量 scan：声明→路径→拦截）
 - `trace-lens/docs/graph-explorer.html` 截图（节点属性 + Q6/Q7 路径高亮）
+- `trace-lens/docs/assets/clean-vs-block.png`（同一项目：SCA CLEAN vs TraceLens BLOCK）
+- `trace-lens/docs/assets/q6-path.gif`（真实 Q6 路径逐跳点亮）
+- `trace-lens/docs/assets/devpost-thumbnail.png`（真实数字缩略图）
+
+以上资产由 `python -m tracelens.assets` 从已提交的 verdict 文件生成，无示意图。
 
 ## 提交前自检（官方 Requirements 逐条）
 
@@ -60,6 +65,6 @@ Python, Relate (embedded single-file store), Cypher, MCP, Datalog-style rule rea
 - [x] Public GitHub repo + README（已建并推送）
 - [x] topic `relate`（已加，`relate-neo4j-hackathon` 被 GitHub topic 目录拒绝，官方仅建议非必需）
 - [ ] 持久化 Relate store 在仓库里（`trace-lens/real-traces/**/*.rl`，已入仓）
-- [ ] 可运行代码，Relate 真的在跑（143 测试 + scan CLI，已备）
+- [ ] 可运行代码，Relate 真的在跑（146 测试 + scan CLI，已备）
 - [ ] 1–2 分钟演示视频（待你录制上传）
 - [ ] AI 使用申报（已写好，待粘贴）
