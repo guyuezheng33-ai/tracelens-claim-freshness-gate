@@ -101,6 +101,7 @@ def test_cli_one_command_repro():
     r = subprocess.run(
         [sys.executable, "-m", "tracelens.cli", "query", "--pack", "all"],
         cwd=str(ROOT), env=env, capture_output=True, text=True, check=False,
+        encoding="utf-8",  # Windows defaults to cp1252, which cannot decode our UTF-8 JSON
     )
     assert r.returncode == 0, r.stderr
     data = json.loads(r.stdout)
@@ -147,7 +148,7 @@ def test_judge_cli_emits_structured_verdict():
     env["PYTHONPATH"] = str(ROOT)
     r = subprocess.run(
         [sys.executable, "-m", "tracelens.cli", "judge"],
-        cwd=str(ROOT), env=env, capture_output=True, text=True, check=False,
+        cwd=str(ROOT), env=env, capture_output=True, text=True, check=False, encoding="utf-8",
     )
     assert r.returncode == 0, r.stderr
     data = json.loads(r.stdout)
@@ -251,7 +252,7 @@ def test_report_cli_writes_both_formats():
             r = subprocess.run(
                 [sys.executable, "-m", "tracelens.cli", "report",
                  "--format", fmt, "--out", str(out)],
-                cwd=str(ROOT), env=env, capture_output=True, text=True, check=False,
+                cwd=str(ROOT), env=env, capture_output=True, text=True, check=False, encoding="utf-8",
             )
             assert r.returncode == 0, r.stderr
             data = json.loads(r.stdout)
@@ -282,7 +283,7 @@ def test_cli_writes_audit_log_without_polluting_stdout():
     env["PYTHONPATH"] = str(ROOT)
     r = subprocess.run(
         [sys.executable, "-m", "tracelens.cli", "judge"],
-        cwd=str(ROOT), env=env, capture_output=True, text=True, check=False,
+        cwd=str(ROOT), env=env, capture_output=True, text=True, check=False, encoding="utf-8",
     )
     assert r.returncode == 0, r.stderr
     verdict = json.loads(r.stdout)  # would fail if logging leaked into stdout

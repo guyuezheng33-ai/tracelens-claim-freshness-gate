@@ -283,7 +283,7 @@ def test_cli_import_multiple_otlp_files_then_judge_passes():
             [PY, "-m", "tracelens.cli", "import", "--fresh",
              "--input", str(bad_path), str(clean_path),
              "--store", str(out)],
-            cwd=str(ROOT), env=env, capture_output=True, text=True, check=False,
+            cwd=str(ROOT), env=env, capture_output=True, text=True, check=False, encoding="utf-8",
         )
         assert r.returncode == 0, r.stderr
         summary = json.loads(r.stdout)       # logging must not pollute stdout
@@ -292,7 +292,7 @@ def test_cli_import_multiple_otlp_files_then_judge_passes():
 
         j = subprocess.run(
             [PY, "-m", "tracelens.cli", "judge", "--store", str(out)],
-            cwd=str(ROOT), env=env, capture_output=True, text=True, check=False,
+            cwd=str(ROOT), env=env, capture_output=True, text=True, check=False, encoding="utf-8",
         )
         assert j.returncode == 0, j.stderr
         verdict = json.loads(j.stdout)
