@@ -40,7 +40,7 @@ The fully measured instance is **born-stale dependency versions** — the same f
 The gate was evaluated on **93,295** real PinTrace dependency declarations, offline, against **real OSV affected ranges** — not a hand-labelled positive list. One command reproduces the committed verdict:
 
 ```bash
-cd trace-lens && python -m tracelens.eval --out docs/eval-verdict.json
+cd trace-lens && .venv/Scripts/python -m tracelens.eval --out docs/eval-verdict.json   # POSIX: .venv/bin/python -m tracelens.eval --out docs/eval-verdict.json
 ```
 
 This run: **precision 1.0 / recall 0.8749 / FPR 0.0** (tp 17,973 / fp 0 / tn 72,751 / fn 2,571). Every false negative is attributed to exactly one measured bucket: all 2,571 are genuine upstream-label / real-range boundaries — a real installed version exists, but the real OSV affected range excludes it; the other two buckets are empty after identity and version recovery (`docs/eval-verdict.json`, `fn_breakdown`; 25 deduplicated samples per non-empty bucket in `docs/eval-fn-samples.md`). Three audited rounds are recorded in `docs/eval-history.json`: recall 0.7647 was an unsound baseline where an absent version was parsed as version zero and matched `introduced: 0` ranges (3,228 claims that were never made); fixing that produced 0.6080; adding the real upstream `resolved_version` field — the version PinTrace's resolver actually installed — recovered 5,483 false negatives into true positives and produced the published 0.8749, with precision still 1.0 and FPR still 0.0. A manifest-only SCA control is reported separately: it sees the clean resolved pin and has no input surface for the agent's sentence.

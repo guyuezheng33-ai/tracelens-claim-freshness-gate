@@ -40,7 +40,7 @@ The fully measured instance is **born-stale dependency versions** — the same f
 The gate was evaluated on **93,295** real PinTrace dependency declarations, offline, against **real OSV affected ranges** — not a hand-labelled positive list. One command reproduces the committed verdict:
 
 ```bash
-cd trace-lens && python -m tracelens.eval --out docs/eval-verdict.json
+cd trace-lens && .venv/Scripts/python -m tracelens.eval --out docs/eval-verdict.json   # POSIX: .venv/bin/python -m tracelens.eval --out docs/eval-verdict.json
 ```
 
 This run: **precision 1.0 / recall 0.8749 / FPR 0.0** (tp 17,973 / fp 0 / tn 72,751 / fn 2,571). Every false negative is attributed to exactly one measured bucket: all 2,571 are genuine upstream-label / real-range boundaries — a real installed version exists, but the real OSV affected range excludes it; the other two buckets are empty after identity and version recovery (`docs/eval-verdict.json`, `fn_breakdown`; 25 deduplicated samples per non-empty bucket in `docs/eval-fn-samples.md`). Three audited rounds are recorded in `docs/eval-history.json`: recall 0.7647 was an unsound baseline where an absent version was parsed as version zero and matched `introduced: 0` ranges (3,228 claims that were never made); fixing that produced 0.6080; adding the real upstream `resolved_version` field — the version PinTrace's resolver actually installed — recovered 5,483 false negatives into true positives and produced the published 0.8749, with precision still 1.0 and FPR still 0.0. A manifest-only SCA control is reported separately: it sees the clean resolved pin and has no input surface for the agent's sentence.
@@ -66,12 +66,14 @@ The gate runs on a real repository. [Demo PR #1](https://github.com/guyuezheng33
 
 ## Setup and run（贴在 Description 末尾或 "Try it out" 说明里）
 
+> 下文 `python -m tracelens.*` 的 `python` 指上面创建的 venv 解释器；未激活 venv 时显式写 `.venv/Scripts/python`（POSIX: `.venv/bin/python`），系统 `python` 缺少 `relate` 依赖。
+
 ```bash
 git clone https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate.git
 cd tracelens-claim-freshness-gate/trace-lens
-python -m pip install -e ".[dev]"
-python -m tracelens.scan --text real-traces/scan/pr-answer.txt --lockfile real-traces/scan/requirements.lock --passport real-traces/scan/osv-batch-passport.json --store real-traces/scan/scan.rl --out docs/scan-verdict.json
-python -m tracelens.eval --out docs/eval-verdict.json
+python -m venv .venv && .venv/Scripts/python -m pip install -e ".[dev]"   # POSIX: python3 -m venv .venv && .venv/bin/python -m pip install -e ".[dev]"
+.venv/Scripts/python -m tracelens.scan --text real-traces/scan/pr-answer.txt --lockfile real-traces/scan/requirements.lock --passport real-traces/scan/osv-batch-passport.json --store real-traces/scan/scan.rl --out docs/scan-verdict.json
+.venv/Scripts/python -m tracelens.eval --out docs/eval-verdict.json
 ```
 
 零安装在线图：https://guyuezheng33-ai.github.io/tracelens-claim-freshness-gate/

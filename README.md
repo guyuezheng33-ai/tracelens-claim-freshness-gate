@@ -28,7 +28,9 @@ start docs/graph-explorer.html                 # POSIX: xdg-open docs/graph-expl
 
 Windows 一键：`.\verify.ps1`（测试）+ `.\scripts\graph.ps1`（看图）。无需 server / API key / signup。
 
-**一条命令复跑大规模评测**（全量 93,295 行，~2 秒）：`cd trace-lens && python -m tracelens.eval --out docs/eval-verdict.json`。结果落 `trace-lens/docs/eval-verdict.json`；测试 `tests/test_eval.py` 会在 precision<1 / FPR>0 / 数字与复算不符时失败——数字不可伪造。
+> 下文所有 `python -m tracelens.*` 命令中的 `python` 均指上面已创建的 venv 解释器。若未激活 venv，请显式写 `.venv/Scripts/python`（POSIX: `.venv/bin/python`）；直接调用系统 `python` 会因缺少 `relate` 依赖失败。
+
+**一条命令复跑大规模评测**（全量 93,295 行，~2 秒）：`cd trace-lens && .venv/Scripts/python -m tracelens.eval --out docs/eval-verdict.json`（POSIX: `.venv/bin/python -m tracelens.eval ...`）。结果落 `trace-lens/docs/eval-verdict.json`；测试 `tests/test_eval.py` 会在 precision<1 / FPR>0 / 数字与复算不符时失败——数字不可伪造。
 
 ![批量 8 包 scan 图：8 条声明 → 111 条变长溯源路径（4–6 跳）→ 8 个 BLOCK_MERGE_TEXT](trace-lens/docs/scan.svg)
 
