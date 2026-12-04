@@ -97,6 +97,10 @@ def run(data: Path, passport: dict[str, Any], limit: int | None = None) -> dict[
     models: dict[str, dict[str, int]] = {}
     seen = 0
     skipped_no_id = 0
+    seen_with_raw_id = 0
+    fn_no_indexed_range = 0
+    fn_range_boundary = 0
+    fn_extractor_miss = 0
     upstream_clean = 0
     with open_rows(data) as fh:
         for line in fh:
@@ -105,7 +109,10 @@ def run(data: Path, passport: dict[str, Any], limit: int | None = None) -> dict[
             row = json.loads(line)
             seen += 1
             version = str(row.get("constraint_resolved_version") or row.get("version") or "")
-            osv_ids = [x for x in (row.get("osv_ids") or []) if x in index]
+            raw_ids = row.get("osv_ids") or []
+            if raw_ids:
+                seen_with_raw_id += 1
+            osv_ids = [x for x in raw_ids if x in index]
             if not osv_ids:
                 skipped_no_id += 1
             pred = version_in_ranges(version, [r for vid in osv_ids for r in index[vid]])
@@ -116,6 +123,15 @@ def run(data: Path, passport: dict[str, Any], limit: int | None = None) -> dict[
                 fp += 1
             elif not pred and truth:
                 fn += 1
+                # Three mutually exclusive, actionable causes. No FN is left
+                # un-attributed, and every bucket is derived from this row's
+                # real upstream fields -- never from a hand-picked sample.
+                if not osv_ids:
+                    fn_no_indexed_range += 1
+                elif not version:
+                    fn_extractor_miss += 1
+                else:
+                    fn_range_boundary += 1
             else:
                 tn += 1
             # SCA control: a manifest-only scanner sees the resolved pin, not
@@ -132,6 +148,14 @@ def run(data: Path, passport: dict[str, Any], limit: int | None = None) -> dict[
             bucket = models.setdefault(model, {"tp": 0, "fp": 0, "tn": 0, "fn": 0})
             bucket["tp" if pred and truth else "fp" if pred else "fn" if truth else "tn"] += 1
 
+    assert tp + fp + tn + fn == seen, "confusion must partition every row"
+    fn_breakdown = {
+        "fn_no_indexed_range": fn_no_indexed_range,
+        "fn_range_boundary": fn_range_boundary,
+        "fn_extractor_miss": fn_extractor_miss,
+    }
+    assert sum(fn_breakdown.values()) == fn, "FN buckets must partition every FN"
+
     precision = tp / (tp + fp) if tp + fp else 0.0
     recall = tp / (tp + fn) if tp + fn else 0.0
     fpr = fp / (fp + tn) if fp + tn else 0.0
@@ -142,7 +166,18 @@ def run(data: Path, passport: dict[str, Any], limit: int | None = None) -> dict[
         "source": rel(data),
         "rows": seen,
         "rows_with_indexed_osv_id": seen - skipped_no_id,
+        "rows_with_raw_osv_id": seen_with_raw_id,
         "confusion": {"tp": tp, "fp": fp, "tn": tn, "fn": fn},
+        "fn_breakdown": fn_breakdown,
+        "self_consistency": {
+            "confusion_sums_to_rows": tp + fp + tn + fn == seen,
+            "fn_breakdown_sums_to_fn": sum(fn_breakdown.values()) == fn,
+            "indexed_plus_no_indexed_equals_raw": (
+                (seen - skipped_no_id) + fn_no_indexed_range == seen_with_raw_id
+            ),
+            "tp_plus_fn_equals_raw": tp + fn == seen_with_raw_id,
+            "rows_decidable_from_index": seen - fn_no_indexed_range,
+        },
         "metrics": {
             "precision": round(precision, 4),
             "recall": round(recall, 4),
@@ -162,10 +197,12 @@ def run(data: Path, passport: dict[str, Any], limit: int | None = None) -> dict[
         "by_model": models,
         "caveat": (
             "Ground truth is PinTrace osv_ids mapped into the committed OSV full "
-            "passport. A version with an osv_id whose real range does not include "
-            "that version is counted as false negative (upstream label boundary), "
-            "not silently dropped. Precision is measured against OSV real ranges, "
-            "not against hand-labelled positives."
+            "passport. Every false negative is attributed to exactly one bucket: "
+            "fn_no_indexed_range (upstream id absent from the committed passport, "
+            "so no real range exists to decide from), fn_extractor_miss (no resolved "
+            "version captured upstream), fn_range_boundary (real OSV range genuinely "
+            "does not include that version). None is silently dropped. Precision "
+            "is measured against OSV real ranges, not hand-labelled positives."
         ),
     }
 

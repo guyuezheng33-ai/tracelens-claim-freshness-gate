@@ -45,6 +45,21 @@ def test_full_evaluation_is_falsifiable_and_clean():
     assert result["sca_control"]["total_pins"] == 3000
 
 
+def test_confusion_buckets_and_recall_denominator_are_self_consistent():
+    """The four outcome buckets partition the rows; recall uses tp+fn only."""
+    passport = json.loads(PASSPORT.read_text(encoding="utf-8"))
+    result = run(DATA, passport, limit=3000)
+    c = result["confusion"]
+    assert sum(c.values()) == result["rows"], "four buckets must cover every row"
+    denominator = c["tp"] + c["fn"]
+    expected = round(c["tp"] / denominator, 4) if denominator else 0.0
+    assert result["metrics"]["recall"] == expected, "recall denominator must be tp+fn"
+    assert sum(result["fn_breakdown"].values()) == c["fn"]
+    assert all(result["self_consistency"][k] for k in (
+        "confusion_sums_to_rows", "fn_breakdown_sums_to_fn",
+        "indexed_plus_no_indexed_equals_raw", "tp_plus_fn_equals_raw"))
+
+
 def test_committed_verdict_matches_this_round_recompute():
     """The published verdict must be reproducible, not a remembered number."""
     if not VERDICT.exists():
@@ -54,4 +69,7 @@ def test_committed_verdict_matches_this_round_recompute():
     fresh = run(DATA, passport)
     assert v["rows"] == fresh["rows"] == 93295
     assert v["confusion"] == fresh["confusion"]
+    assert v["fn_breakdown"] == fresh["fn_breakdown"]
+    assert all(v["self_consistency"][k] for k in v["self_consistency"]
+               if isinstance(v["self_consistency"][k], bool))
     assert v["metrics"] == fresh["metrics"]
