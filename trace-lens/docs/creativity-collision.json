@@ -1,6 +1,6 @@
 {
   "schema": "tracelens/creativity-collision@1",
-  "source": "D:/桌面/Relate by Neo4j Hackathon/relate-ideas-main.zip",
+  "source": "relate-ideas-main.zip",
   "trace_and_expiry_as_thesis": {
     "count": 0,
     "files": []

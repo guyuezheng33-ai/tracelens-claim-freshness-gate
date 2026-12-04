@@ -23,6 +23,7 @@ from pathlib import Path
 
 from .auditlog import log_event
 from .mcpserver import Session, handle
+from .paths import rel
 from .realtrace import sha256_file
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -122,7 +123,7 @@ def run_loop(store: str | Path, answer_before: list[dict], trace_file: str | Pat
                            diag["q3_unsupported_claims"])
     record = {
         "schema": "tracelens/agent-self-check@1",
-        "store": str(store),
+        "store": rel(store),
         "trace_sha256": sha256_file(trace_file) if trace_file else None,
         "answer_before": answer_before,
         "answer_after": fix["kept"],

@@ -50,6 +50,8 @@ from typing import Any
 
 import relate
 
+from .paths import rel
+
 OSV_VULN = "https://api.osv.dev/v1/vulns/"
 ROOT = Path(__file__).resolve().parent.parent
 # Committed raw OSV records: verification runs offline-first. A cache hit is
@@ -224,7 +226,7 @@ def build_store(store: str | Path, advisories: list[dict[str, Any]],
     db.flush()
     nodes, edges = db.node_count(), db.relationship_count()
     db.close()
-    return {"store": str(path), "nodes": nodes, "relationships": edges}
+    return {"store": rel(path), "nodes": nodes, "relationships": edges}
 
 
 def run_q5(store: str | Path) -> dict[str, Any]:

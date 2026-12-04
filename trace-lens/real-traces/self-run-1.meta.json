@@ -2,7 +2,7 @@
   "schema": "tracelens/real-trace-passport@1",
   "nature": "real",
   "source_file": "self-run-1.otlp.json",
-  "sha256": "848cad7b52c0f4abb21a4d37c92f57c6614882602462e13bce1b3df253d0262a",
+  "sha256": "0a6ebb8fae5fc98a11730f586121b88580d777098cb5ba8e188972aa0e0a9850",
   "origin": "self-run: python -m tracelens.realagent, TF-IDF over real product docs, wall-clock nanosecond timestamps",
   "caveat": "self-run, no customer, deterministic scorer; real execution artifact not a hand-written fixture",
   "intake": {

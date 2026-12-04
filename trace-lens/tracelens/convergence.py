@@ -28,6 +28,7 @@ from typing import Any
 import relate
 
 from .expiry import iso_to_ns
+from .paths import rel
 from .provenance import build_graph
 from .scan import build_multi_scenario, extract_declarations, read_lockfile
 
@@ -138,7 +139,7 @@ def build_merged_store(passport: dict[str, Any], answer_ns: int,
             inputs.append({"prefix": "demo-%s-" % pkg, "model": s.get("model", ""),
                            "nature": "real-agent-text", "source": s.get("dataset_url", ""),
                            "declarations": 1, "scenarios": 1})
-    return {"inputs": inputs, "store": str(store)}
+    return {"inputs": inputs, "store": rel(store)}
 
 
 def run_convergence_queries(store: str | Path) -> dict[str, Any]:

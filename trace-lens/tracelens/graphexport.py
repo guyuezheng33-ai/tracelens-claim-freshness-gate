@@ -29,6 +29,8 @@ from typing import Any
 
 import relate
 
+from .paths import rel
+
 ROOT = Path(__file__).resolve().parent.parent
 
 NODES_CYPHER = "MATCH (n) RETURN labels(n)[0] AS label, properties(n) AS props"
@@ -87,7 +89,7 @@ def _highlights(verdict: dict[str, Any], node_ids: set[str]) -> dict[str, Any]:
             "pv:%s:%s" % (pkg, row.get("cited_version")),
         ]
         drift = [
-            "lf:%s" % row.get("lockfile"),
+            "lf:%s" % rel(row.get("lockfile")),
             "pv:%s:%s" % (pkg, row.get("pinned_version")),
         ]
         affected = [
@@ -171,7 +173,7 @@ def export_graph(store: str | Path, verdict: dict[str, Any] | None = None,
     return {
         "schema": "tracelens/graph-export@1",
         "title": title,
-        "store": str(path),
+        "store": rel(path),
         "store_bytes": path.stat().st_size,
         "store_sha256": _sha256(path),
         "source": "live Cypher read-back from the persisted Relate .rl store",

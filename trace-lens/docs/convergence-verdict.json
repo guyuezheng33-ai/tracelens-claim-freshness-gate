@@ -1,13 +1,13 @@
 {
   "graph": {
-    "store": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\convergence\\convergence.rl",
+    "store": "real-traces/convergence/convergence.rl",
     "inputs": [
       {
         "prefix": "stackexchange-62945229-",
         "model": "human:stackoverflow",
         "nature": "real-user",
         "source": "https://stackoverflow.com/a/62945657",
-        "declarations": 1,
+        "declarations": 2,
         "scenarios": 1
       },
       {
@@ -15,7 +15,7 @@
         "model": "human:stackoverflow",
         "nature": "real-user",
         "source": "https://stackoverflow.com/a/69199927",
-        "declarations": 1,
+        "declarations": 2,
         "scenarios": 1
       },
       {
@@ -23,7 +23,7 @@
         "model": "human:stackoverflow",
         "nature": "real-user",
         "source": "https://stackoverflow.com/a/77198831",
-        "declarations": 6,
+        "declarations": 8,
         "scenarios": 1
       },
       {
@@ -31,7 +31,7 @@
         "model": "human:stackoverflow",
         "nature": "real-user",
         "source": "https://stackoverflow.com/a/79017722",
-        "declarations": 3,
+        "declarations": 4,
         "scenarios": 1
       },
       {

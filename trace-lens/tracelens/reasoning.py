@@ -58,6 +58,8 @@ from typing import Any
 
 import relate
 
+from .paths import rel
+
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -259,7 +261,7 @@ def run_reasoning(store: str | Path, scan_verdict: dict | None = None) -> dict[s
     }
     return {
         "schema": "tracelens/reasoning-verdict@1",
-        "store": str(store),
+        "store": rel(store),
         "checks": checks,
         "verdict": "PASS" if all(checks.values()) else "FAIL",
         "iterations": res["iterations"],

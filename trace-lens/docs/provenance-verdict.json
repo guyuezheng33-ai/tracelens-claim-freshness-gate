@@ -1,6 +1,6 @@
 {
   "graph": {
-    "store": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\provenance\\provenance.rl",
+    "store": "real-traces/provenance/provenance.rl",
     "nodes": 19,
     "relationships": 19,
     "bytes": 45056,

@@ -30,6 +30,7 @@ from pathlib import Path
 from typing import Any
 
 from .expiry import advisory_view, version_affected
+from .paths import rel
 from .provenance import build_graph, build_scenario, run_queries
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -134,7 +135,7 @@ def read_lockfile(path: Path) -> dict[str, Any]:
             if m:
                 pins.append({"package": canonical_package(m.group(1)), "version": m.group(2)})
     return {
-        "path": str(path),
+        "path": rel(path),
         "sha256": hashlib.sha256(path.read_bytes()).hexdigest() if path.exists() else "",
         "pins": pins,
     }
@@ -247,7 +248,7 @@ def scan(text_path: Path, lock_path: Path, passport: dict[str, Any],
     lock = read_lockfile(lock_path)
     advisories = passport.get("advisories", [])
     scenarios = build_multi_scenario(declarations, lock, advisories, answer_ns,
-                                     str(text_path))
+                                     rel(text_path))
 
     first = True
     for item in scenarios:
@@ -278,7 +279,7 @@ def scan(text_path: Path, lock_path: Path, passport: dict[str, Any],
         })
     return {
         "schema": "tracelens/scan-verdict@1",
-        "input": {"text": str(text_path), "lockfile": lock["path"],
+        "input": {"text": rel(text_path), "lockfile": lock["path"],
                   "lockfile_sha256": lock["sha256"]},
         # Data provenance, stated not implied: the ADVISORIES are real OSV
         # records; the claim text and lockfile are a reproducible pre-merge

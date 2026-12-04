@@ -26,6 +26,7 @@ from typing import Any
 import relate
 
 from .judge import judge
+from .paths import rel
 from .querypacks import run_pack
 
 BASELINE_CYPHER = "MATCH (s:Source) RETURN s.doc_id AS doc ORDER BY s.score ASC LIMIT 1"
@@ -92,7 +93,7 @@ def compare(store: str | Path, threshold: float = 0.5) -> dict[str, Any]:
 
     return {
         "schema": "tracelens/falsifiable-comparison@1",
-        "store": str(store_path),
+        "store": rel(store_path),
         "store_sha256": _sha256(store_path) if store_path.exists() else None,
         "threshold": threshold,
         "baseline": {

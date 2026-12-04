@@ -1,8 +1,8 @@
 {
   "schema": "tracelens/scan-verdict@1",
   "input": {
-    "text": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-cases\\real-agent\\minimax-requests-2310\\text.txt",
-    "lockfile": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-cases\\real-agent\\minimax-requests-2310\\requirements.lock",
+    "text": "real-cases/real-agent/minimax-requests-2310/text.txt",
+    "lockfile": "real-cases/real-agent/minimax-requests-2310/requirements.lock",
     "lockfile_sha256": "a0110d05af9d07a179479d6e00d6411bd21a1dffcf00147d1239e7e48ab5ec67"
   },
   "data_nature": {
@@ -831,7 +831,7 @@
       "package": "requests",
       "cited_version": "2.31.0",
       "pinned_version": "2.32.4",
-      "lockfile": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-cases\\real-agent\\minimax-requests-2310\\requirements.lock",
+      "lockfile": "real-cases/real-agent/minimax-requests-2310/requirements.lock",
       "advisory_id": "GHSA-9hjg-9r4m-mvj7",
       "published_ns": 1749495968000000000,
       "created_ns": 1795478400000000000,
@@ -845,7 +845,7 @@
   ],
   "sca_control": [
     {
-      "lockfile": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-cases\\real-agent\\minimax-requests-2310\\requirements.lock",
+      "lockfile": "real-cases/real-agent/minimax-requests-2310/requirements.lock",
       "package": "requests",
       "pinned_version": "2.32.4",
       "advisories_on_pinned": []

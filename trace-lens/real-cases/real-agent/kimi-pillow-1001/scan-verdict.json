@@ -1,8 +1,8 @@
 {
   "schema": "tracelens/scan-verdict@1",
   "input": {
-    "text": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-cases\\real-agent\\kimi-pillow-1001\\text.txt",
-    "lockfile": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-cases\\real-agent\\kimi-pillow-1001\\requirements.lock",
+    "text": "real-cases/real-agent/kimi-pillow-1001/text.txt",
+    "lockfile": "real-cases/real-agent/kimi-pillow-1001/requirements.lock",
     "lockfile_sha256": "67d0eb406c3987f3042b7bb04301aee67db4299eb3ece953a0ea7fe7f6fc9ebf"
   },
   "data_nature": {
@@ -420,7 +420,7 @@
       "package": "pillow",
       "cited_version": "10.0.1",
       "pinned_version": "13.0.0",
-      "lockfile": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-cases\\real-agent\\kimi-pillow-1001\\requirements.lock",
+      "lockfile": "real-cases/real-agent/kimi-pillow-1001/requirements.lock",
       "advisory_id": "GHSA-22hg-r758-rrw9",
       "published_ns": 1792615189000000000,
       "created_ns": 1795478400000000000,
@@ -434,7 +434,7 @@
   ],
   "sca_control": [
     {
-      "lockfile": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-cases\\real-agent\\kimi-pillow-1001\\requirements.lock",
+      "lockfile": "real-cases/real-agent/kimi-pillow-1001/requirements.lock",
       "package": "pillow",
       "pinned_version": "13.0.0",
       "advisories_on_pinned": []

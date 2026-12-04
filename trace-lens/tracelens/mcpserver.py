@@ -25,6 +25,7 @@ import relate
 
 from .auditlog import log_event
 from .judge import judge
+from .paths import rel
 from .querypacks import QUERIES, run_pack
 from .schema import GraphMapper  # noqa: F401 - keeps the import surface explicit
 
@@ -215,7 +216,7 @@ def handle(msg: dict, session: Session) -> dict | None:
 
 def serve(store: str | Path) -> None:
     session = Session(store)
-    log_event("mcp_server_start", store=str(store))
+    log_event("mcp_server_start", store=rel(store))
     for raw in sys.stdin:
         line = raw.strip()
         if not line:

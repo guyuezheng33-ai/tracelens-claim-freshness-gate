@@ -29,6 +29,8 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
+from .paths import rel as project_rel
+
 ROOT = Path(__file__).resolve().parent.parent
 
 DEFAULT_DOCS = ROOT.parent  # the product directory: real files, not fixtures
@@ -47,6 +49,10 @@ def read_corpus(directory: str | Path) -> list[dict]:
             continue
         if any(part.startswith(".") for part in path.parts):
             continue
+        # Ignored backup copies are not project documents: letting them into
+        # the corpus would make a self-run rank archived logs as live evidence.
+        if any(part.startswith("_tracelens_backup_") for part in path.parts):
+            continue
         try:
             text = path.read_text(encoding="utf-8", errors="replace")
         except OSError:
@@ -54,7 +60,7 @@ def read_corpus(directory: str | Path) -> list[dict]:
         if len(text) < 30:
             continue
         rel = path.relative_to(directory).as_posix()
-        out.append({"doc_id": rel, "path": str(path), "text": text})
+        out.append({"doc_id": rel, "path": project_rel(path), "text": text})
     return out
 
 

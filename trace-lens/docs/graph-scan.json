@@ -1,9 +1,9 @@
 {
   "schema": "tracelens/graph-export@1",
   "title": "批量 8 包 · scan 图（真实模型输出）",
-  "store": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\scan.rl",
+  "store": "real-traces/scan/scan.rl",
   "store_bytes": 73728,
-  "store_sha256": "5f4dcf9f8be506889b86e48c561740f3e29f31494f64c9206e513b56d03d54e6",
+  "store_sha256": "c1176d23e3fbd8bd8f1a0cc12a1038009262992913b691d0489a65b5f226563c",
   "source": "live Cypher read-back from the persisted Relate .rl store",
   "queries": {
     "nodes": "MATCH (n) RETURN labels(n)[0] AS label, properties(n) AS props",
@@ -103,7 +103,7 @@
         "doc_id": "scan-doc-0",
         "node_id": "src:scan-doc-0",
         "source_id": "src:scan-doc-0",
-        "uri": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\pr-answer.txt"
+        "uri": "real-traces/scan/pr-answer.txt"
       }
     },
     {
@@ -125,11 +125,11 @@
       }
     },
     {
-      "id": "lf:D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\requirements.lock",
+      "id": "lf:real-traces/scan/requirements.lock",
       "label": "Lockfile",
       "props": {
-        "node_id": "lf:D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\requirements.lock",
-        "path": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\requirements.lock",
+        "node_id": "lf:real-traces/scan/requirements.lock",
+        "path": "real-traces/scan/requirements.lock",
         "pinned_ns": 1795364580000000000,
         "sha256": "655b79c7b372a8e602045916abd6e6fe5d2f2b2edd7076d24b6d6f701f8664d9"
       }
@@ -284,7 +284,7 @@
         "doc_id": "scan-doc-1",
         "node_id": "src:scan-doc-1",
         "source_id": "src:scan-doc-1",
-        "uri": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\pr-answer.txt"
+        "uri": "real-traces/scan/pr-answer.txt"
       }
     },
     {
@@ -439,7 +439,7 @@
         "doc_id": "scan-doc-2",
         "node_id": "src:scan-doc-2",
         "source_id": "src:scan-doc-2",
-        "uri": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\pr-answer.txt"
+        "uri": "real-traces/scan/pr-answer.txt"
       }
     },
     {
@@ -634,7 +634,7 @@
         "doc_id": "scan-doc-3",
         "node_id": "src:scan-doc-3",
         "source_id": "src:scan-doc-3",
-        "uri": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\pr-answer.txt"
+        "uri": "real-traces/scan/pr-answer.txt"
       }
     },
     {
@@ -877,7 +877,7 @@
         "doc_id": "scan-doc-4",
         "node_id": "src:scan-doc-4",
         "source_id": "src:scan-doc-4",
-        "uri": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\pr-answer.txt"
+        "uri": "real-traces/scan/pr-answer.txt"
       }
     },
     {
@@ -1072,7 +1072,7 @@
         "doc_id": "scan-doc-5",
         "node_id": "src:scan-doc-5",
         "source_id": "src:scan-doc-5",
-        "uri": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\pr-answer.txt"
+        "uri": "real-traces/scan/pr-answer.txt"
       }
     },
     {
@@ -1243,7 +1243,7 @@
         "doc_id": "scan-doc-6",
         "node_id": "src:scan-doc-6",
         "source_id": "src:scan-doc-6",
-        "uri": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\pr-answer.txt"
+        "uri": "real-traces/scan/pr-answer.txt"
       }
     },
     {
@@ -1438,7 +1438,7 @@
         "doc_id": "scan-doc-7",
         "node_id": "src:scan-doc-7",
         "source_id": "src:scan-doc-7",
-        "uri": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\pr-answer.txt"
+        "uri": "real-traces/scan/pr-answer.txt"
       }
     },
     {
@@ -1601,42 +1601,42 @@
       "type": "CITES"
     },
     {
-      "source": "lf:D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\requirements.lock",
+      "source": "lf:real-traces/scan/requirements.lock",
       "target": "pv:urllib3:2.6.0",
       "type": "PINS"
     },
     {
-      "source": "lf:D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\requirements.lock",
+      "source": "lf:real-traces/scan/requirements.lock",
       "target": "pv:django:6.0.2",
       "type": "PINS"
     },
     {
-      "source": "lf:D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\requirements.lock",
+      "source": "lf:real-traces/scan/requirements.lock",
       "target": "pv:numpy:1.22",
       "type": "PINS"
     },
     {
-      "source": "lf:D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\requirements.lock",
+      "source": "lf:real-traces/scan/requirements.lock",
       "target": "pv:pyyaml:5.2",
       "type": "PINS"
     },
     {
-      "source": "lf:D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\requirements.lock",
+      "source": "lf:real-traces/scan/requirements.lock",
       "target": "pv:requests:2.32.4",
       "type": "PINS"
     },
     {
-      "source": "lf:D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\requirements.lock",
+      "source": "lf:real-traces/scan/requirements.lock",
       "target": "pv:jinja2:3.1.6",
       "type": "PINS"
     },
     {
-      "source": "lf:D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\requirements.lock",
+      "source": "lf:real-traces/scan/requirements.lock",
       "target": "pv:pillow:13.0.0",
       "type": "PINS"
     },
     {
-      "source": "lf:D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\requirements.lock",
+      "source": "lf:real-traces/scan/requirements.lock",
       "target": "pv:flask:3.1.1",
       "type": "PINS"
     },
@@ -5315,7 +5315,7 @@
           "pv:pyyaml:3.13"
         ],
         "lockfile_chain": [
-          "lf:D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\requirements.lock",
+          "lf:real-traces/scan/requirements.lock",
           "pv:pyyaml:5.2"
         ],
         "advisory_chain": [
@@ -5335,7 +5335,7 @@
           "pv:numpy:1.21.0"
         ],
         "lockfile_chain": [
-          "lf:D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\requirements.lock",
+          "lf:real-traces/scan/requirements.lock",
           "pv:numpy:1.22"
         ],
         "advisory_chain": [
@@ -5355,7 +5355,7 @@
           "pv:jinja2:3.1.2"
         ],
         "lockfile_chain": [
-          "lf:D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\requirements.lock",
+          "lf:real-traces/scan/requirements.lock",
           "pv:jinja2:3.1.6"
         ],
         "advisory_chain": [
@@ -5375,7 +5375,7 @@
           "pv:flask:3.0.3"
         ],
         "lockfile_chain": [
-          "lf:D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\requirements.lock",
+          "lf:real-traces/scan/requirements.lock",
           "pv:flask:3.1.1"
         ],
         "advisory_chain": [
@@ -5395,7 +5395,7 @@
           "pv:requests:2.31.0"
         ],
         "lockfile_chain": [
-          "lf:D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\requirements.lock",
+          "lf:real-traces/scan/requirements.lock",
           "pv:requests:2.32.4"
         ],
         "advisory_chain": [
@@ -5415,7 +5415,7 @@
           "pv:urllib3:2.0.7"
         ],
         "lockfile_chain": [
-          "lf:D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\requirements.lock",
+          "lf:real-traces/scan/requirements.lock",
           "pv:urllib3:2.6.0"
         ],
         "advisory_chain": [
@@ -5435,7 +5435,7 @@
           "pv:django:4.2.7"
         ],
         "lockfile_chain": [
-          "lf:D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\requirements.lock",
+          "lf:real-traces/scan/requirements.lock",
           "pv:django:6.0.2"
         ],
         "advisory_chain": [
@@ -5455,7 +5455,7 @@
           "pv:pillow:10.0.0"
         ],
         "lockfile_chain": [
-          "lf:D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\requirements.lock",
+          "lf:real-traces/scan/requirements.lock",
           "pv:pillow:13.0.0"
         ],
         "advisory_chain": [

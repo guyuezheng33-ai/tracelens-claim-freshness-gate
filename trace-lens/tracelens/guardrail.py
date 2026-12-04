@@ -23,6 +23,7 @@ from .agentloop import apply_self_check, diagnose
 from .auditlog import log_event
 from .llmclient import chat, explanation_prompt
 from .mcpserver import Session
+from .paths import rel
 from .realtrace import sha256_file
 
 
@@ -79,7 +80,7 @@ def run_guardrail(store: str | Path, answer_before: list[dict[str, Any]],
     record = {
         "schema": "tracelens/runtime-guardrail@1",
         "created_at_utc": _utc_now(),
-        "store": str(store),
+        "store": rel(store),
         "trace_sha256": sha256_file(trace_file) if trace_file else None,
         "decision_source": "graph only (Q3 unsupported path / Q2 convergence cause)",
         "explanation_source": "real model via OpenAI-compatible HTTP" if call_model else "disabled",

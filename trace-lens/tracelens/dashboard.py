@@ -23,6 +23,7 @@ from collections.abc import Iterable, Mapping
 from pathlib import Path
 from typing import Any
 
+from .paths import rel
 from .querypacks import QUERIES
 
 PACK_ORDER = ("Q1", "Q2", "Q3", "Q4")
@@ -587,7 +588,7 @@ def render_dashboard(
 
     embedded = {
         "schema": "tracelens/dashboard@1",
-        "store": str(store),
+        "store": rel(store),
         "verdict": verdict,
         "packs": {
             key: {

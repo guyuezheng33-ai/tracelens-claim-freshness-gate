@@ -24,6 +24,7 @@ from pathlib import Path
 from typing import Any
 
 from .expiry import parse_version
+from .paths import rel
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -138,7 +139,7 @@ def run(data: Path, passport: dict[str, Any], limit: int | None = None) -> dict[
     return {
         "schema": "tracelens/eval-verdict@1",
         "nature": "real",
-        "source": str(data),
+        "source": rel(data),
         "rows": seen,
         "rows_with_indexed_osv_id": seen - skipped_no_id,
         "confusion": {"tp": tp, "fp": fp, "tn": tn, "fn": fn},

@@ -1,8 +1,8 @@
 {
   "schema": "tracelens/scan-verdict@1",
   "input": {
-    "text": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-cases\\real-user\\stackexchange-79003376\\text.txt",
-    "lockfile": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-cases\\real-user\\stackexchange-79003376\\requirements.lock",
+    "text": "real-cases/real-user/stackexchange-79003376/text.txt",
+    "lockfile": "real-cases/real-user/stackexchange-79003376/requirements.lock",
     "lockfile_sha256": "bb4b000802aa340d74b74430ba6eba5b205e3c10f145637117317fd4e3319d8d"
   },
   "data_nature": {
@@ -12,7 +12,7 @@
     "real_user_cases": "5 captured Stack Overflow question/answer texts plus 9 captured model outputs from the PinTrace public dataset across 6 packages; all 14 produce Q6/Q7/Q8 and BLOCK_MERGE_TEXT",
     "caveat": "Replace --text with any real agent answer to test production text; extraction and graph decisions do not depend on the bundled phrasings."
   },
-  "declarations_found": 3,
+  "declarations_found": 4,
   "declarations": [
     {
       "package": "python",
@@ -30,6 +30,12 @@
       "package": "flask-socketio",
       "version": "5.3.6",
       "evidence": "Flask-SocketIO 5.3.6",
+      "risk_cue": false
+    },
+    {
+      "package": "host",
+      "version": "0.0.0.0",
+      "evidence": "host=\"0.0.0.0\"",
       "risk_cue": false
     }
   ],
@@ -500,7 +506,7 @@
       "package": "flask",
       "cited_version": "2.2.5",
       "pinned_version": "3.1.1",
-      "lockfile": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-cases\\real-user\\stackexchange-79003376\\requirements.lock",
+      "lockfile": "real-cases/real-user/stackexchange-79003376/requirements.lock",
       "advisory_id": "GHSA-4grg-w6v8-c28g",
       "published_ns": 1747167926000000000,
       "created_ns": 1795478400000000000,
@@ -514,7 +520,7 @@
   ],
   "sca_control": [
     {
-      "lockfile": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-cases\\real-user\\stackexchange-79003376\\requirements.lock",
+      "lockfile": "real-cases/real-user/stackexchange-79003376/requirements.lock",
       "package": "flask",
       "pinned_version": "3.1.1",
       "advisories_on_pinned": []

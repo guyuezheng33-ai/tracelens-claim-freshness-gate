@@ -1,6 +1,6 @@
 # TraceLens 诊断报告
 
-- store: `trace-lens/store/demo-run.rl`
+- store: `store/demo-run.rl`
 - 结构判定: **PASS**
 - 指标: structure-derived root-cause localization: graph vs global-lowest-score baseline
 

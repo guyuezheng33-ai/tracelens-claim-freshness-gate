@@ -46,6 +46,7 @@ from typing import Any
 import relate
 
 from .expiry import advisory_view, iso_to_ns
+from .paths import rel
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -328,7 +329,7 @@ def build_graph(store: str | Path, scenario: dict[str, Any],
                                {"a": "alias:%s" % alias, "u": url})
 
     db.flush()
-    info = {"store": str(path), "nodes": db.node_count(),
+    info = {"store": rel(path), "nodes": db.node_count(),
             "relationships": db.relationship_count(), "bytes": path.stat().st_size,
             "affects_edges_derived_from_real_ranges": derived_edges}
     db.close()

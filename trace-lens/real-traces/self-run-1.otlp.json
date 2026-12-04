@@ -31,12 +31,12 @@
           },
           "spans": [
             {
-              "traceId": "real-18ea684525f84fa0",
+              "traceId": "real-18ee0027f8ab3f70",
               "spanId": "real-root-real-self-run-1",
               "name": "agent.answer",
               "kind": "SPAN_KIND_INTERNAL",
-              "startTimeUnixNano": "1795362047659626400",
-              "endTimeUnixNano": "1795362047670419500",
+              "startTimeUnixNano": "1796373473043103600",
+              "endTimeUnixNano": "1796373473196734300",
               "status": {
                 "code": "STATUS_CODE_OK"
               },
@@ -68,7 +68,7 @@
                 {
                   "key": "gen_ai.usage.input_tokens",
                   "value": {
-                    "stringValue": "2"
+                    "stringValue": "3"
                   }
                 },
                 {
@@ -81,7 +81,7 @@
               "events": [
                 {
                   "name": "tracelens.claim",
-                  "timeUnixNano": "1795362047670411700",
+                  "timeUnixNano": "1796373473196721900",
                   "attributes": [
                     {
                       "key": "tracelens.answer_id",
@@ -93,6 +93,36 @@
                       "key": "tracelens.claim_id",
                       "value": {
                         "stringValue": "real-claim-0-real-self-run-1"
+                      }
+                    },
+                    {
+                      "key": "tracelens.claim_text",
+                      "value": {
+                        "stringValue": "doc AI-DISCLOSURE-DRAFT.md score 1.0000"
+                      }
+                    },
+                    {
+                      "key": "tracelens.supported_by_docs",
+                      "value": {
+                        "stringValue": "AI-DISCLOSURE-DRAFT.md"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "tracelens.claim",
+                  "timeUnixNano": "1796373473196729500",
+                  "attributes": [
+                    {
+                      "key": "tracelens.answer_id",
+                      "value": {
+                        "stringValue": "real-ans-real-self-run-1"
+                      }
+                    },
+                    {
+                      "key": "tracelens.claim_id",
+                      "value": {
+                        "stringValue": "real-claim-1-real-self-run-1"
                       }
                     },
                     {
@@ -110,38 +140,8 @@
                   ]
                 },
                 {
-                  "name": "tracelens.claim",
-                  "timeUnixNano": "1795362047670415500",
-                  "attributes": [
-                    {
-                      "key": "tracelens.answer_id",
-                      "value": {
-                        "stringValue": "real-ans-real-self-run-1"
-                      }
-                    },
-                    {
-                      "key": "tracelens.claim_id",
-                      "value": {
-                        "stringValue": "real-claim-1-real-self-run-1"
-                      }
-                    },
-                    {
-                      "key": "tracelens.claim_text",
-                      "value": {
-                        "stringValue": "doc trace-lens/README.md score 1.0000"
-                      }
-                    },
-                    {
-                      "key": "tracelens.supported_by_docs",
-                      "value": {
-                        "stringValue": "trace-lens/README.md"
-                      }
-                    }
-                  ]
-                },
-                {
                   "name": "tracelens.answer",
-                  "timeUnixNano": "1795362047670417800",
+                  "timeUnixNano": "1796373473196731900",
                   "attributes": [
                     {
                       "key": "tracelens.answer_id",
@@ -166,12 +166,12 @@
               ]
             },
             {
-              "traceId": "real-18ea6845269c1310",
+              "traceId": "real-18ee002801d25c8c",
               "spanId": "real-ret1-real-self-run-1",
               "name": "vector-search",
               "kind": "SPAN_KIND_CLIENT",
-              "startTimeUnixNano": "1795362047670358800",
-              "endTimeUnixNano": "1795362047670382500",
+              "startTimeUnixNano": "1796373473196661900",
+              "endTimeUnixNano": "1796373473196684700",
               "status": {
                 "code": "STATUS_CODE_OK"
               },
@@ -186,24 +186,24 @@
               "events": [
                 {
                   "name": "tracelens.retrieval",
-                  "timeUnixNano": "1795362047670361700",
+                  "timeUnixNano": "1796373473196667700",
                   "attributes": [
                     {
                       "key": "tracelens.doc_id",
                       "value": {
-                        "stringValue": "README.md"
+                        "stringValue": "AI-DISCLOSURE-DRAFT.md"
                       }
                     },
                     {
                       "key": "tracelens.uri",
                       "value": {
-                        "stringValue": "file://D:\\桌面\\Relate by Neo4j Hackathon\\README.md"
+                        "stringValue": "file://AI-DISCLOSURE-DRAFT.md"
                       }
                     },
                     {
                       "key": "tracelens.snippet_hash",
                       "value": {
-                        "stringValue": "h-README.md"
+                        "stringValue": "h-AI-DISCLOSURE-DRAFT.md"
                       }
                     },
                     {
@@ -222,7 +222,7 @@
                 },
                 {
                   "name": "tracelens.tool_call",
-                  "timeUnixNano": "1795362047670370000",
+                  "timeUnixNano": "1796373473196673700",
                   "attributes": [
                     {
                       "key": "tracelens.call_id",
@@ -239,7 +239,7 @@
                     {
                       "key": "tracelens.arguments_hash",
                       "value": {
-                        "stringValue": "hq-6916507718910640998"
+                        "stringValue": "hq-2746354752023989781"
                       }
                     },
                     {
@@ -252,24 +252,24 @@
                 },
                 {
                   "name": "tracelens.retrieval",
-                  "timeUnixNano": "1795362047670376000",
+                  "timeUnixNano": "1796373473196678600",
                   "attributes": [
                     {
                       "key": "tracelens.doc_id",
                       "value": {
-                        "stringValue": "trace-lens/README.md"
+                        "stringValue": "README.md"
                       }
                     },
                     {
                       "key": "tracelens.uri",
                       "value": {
-                        "stringValue": "file://D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\README.md"
+                        "stringValue": "file://README.md"
                       }
                     },
                     {
                       "key": "tracelens.snippet_hash",
                       "value": {
-                        "stringValue": "h-trace-lens/README.md"
+                        "stringValue": "h-README.md"
                       }
                     },
                     {
@@ -288,7 +288,7 @@
                 },
                 {
                   "name": "tracelens.tool_call",
-                  "timeUnixNano": "1795362047670379100",
+                  "timeUnixNano": "1796373473196681800",
                   "attributes": [
                     {
                       "key": "tracelens.call_id",
@@ -305,7 +305,7 @@
                     {
                       "key": "tracelens.arguments_hash",
                       "value": {
-                        "stringValue": "hq-6916507718910640998"
+                        "stringValue": "hq-2746354752023989781"
                       }
                     },
                     {
@@ -320,12 +320,12 @@
               "parentSpanId": "real-root-real-self-run-1"
             },
             {
-              "traceId": "real-18ea6845269c7ee0",
+              "traceId": "real-18ee002801d2c6cc",
               "spanId": "real-ret2-real-self-run-1",
               "name": "keyword-search",
               "kind": "SPAN_KIND_CLIENT",
-              "startTimeUnixNano": "1795362047670386400",
-              "endTimeUnixNano": "1795362047670396900",
+              "startTimeUnixNano": "1796373473196689100",
+              "endTimeUnixNano": "1796373473196701800",
               "status": {
                 "code": "STATUS_CODE_OK"
               },
@@ -340,24 +340,24 @@
               "events": [
                 {
                   "name": "tracelens.retrieval",
-                  "timeUnixNano": "1795362047670387800",
+                  "timeUnixNano": "1796373473196690500",
                   "attributes": [
                     {
                       "key": "tracelens.doc_id",
                       "value": {
-                        "stringValue": "README.md"
+                        "stringValue": "AI-DISCLOSURE-DRAFT.md"
                       }
                     },
                     {
                       "key": "tracelens.uri",
                       "value": {
-                        "stringValue": "file://D:\\桌面\\Relate by Neo4j Hackathon\\README.md"
+                        "stringValue": "file://AI-DISCLOSURE-DRAFT.md"
                       }
                     },
                     {
                       "key": "tracelens.snippet_hash",
                       "value": {
-                        "stringValue": "h-README.md"
+                        "stringValue": "h-AI-DISCLOSURE-DRAFT.md"
                       }
                     },
                     {
@@ -376,7 +376,7 @@
                 },
                 {
                   "name": "tracelens.tool_call",
-                  "timeUnixNano": "1795362047670390200",
+                  "timeUnixNano": "1796373473196692600",
                   "attributes": [
                     {
                       "key": "tracelens.call_id",
@@ -393,7 +393,7 @@
                     {
                       "key": "tracelens.arguments_hash",
                       "value": {
-                        "stringValue": "hq-6916507718910640998"
+                        "stringValue": "hq-2746354752023989781"
                       }
                     },
                     {
@@ -406,24 +406,24 @@
                 },
                 {
                   "name": "tracelens.retrieval",
-                  "timeUnixNano": "1795362047670392500",
+                  "timeUnixNano": "1796373473196694400",
                   "attributes": [
                     {
                       "key": "tracelens.doc_id",
                       "value": {
-                        "stringValue": "trace-lens/README.md"
+                        "stringValue": "README.md"
                       }
                     },
                     {
                       "key": "tracelens.uri",
                       "value": {
-                        "stringValue": "file://D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\README.md"
+                        "stringValue": "file://README.md"
                       }
                     },
                     {
                       "key": "tracelens.snippet_hash",
                       "value": {
-                        "stringValue": "h-trace-lens/README.md"
+                        "stringValue": "h-README.md"
                       }
                     },
                     {
@@ -442,7 +442,7 @@
                 },
                 {
                   "name": "tracelens.tool_call",
-                  "timeUnixNano": "1795362047670394700",
+                  "timeUnixNano": "1796373473196699900",
                   "attributes": [
                     {
                       "key": "tracelens.call_id",
@@ -459,7 +459,7 @@
                     {
                       "key": "tracelens.arguments_hash",
                       "value": {
-                        "stringValue": "hq-6916507718910640998"
+                        "stringValue": "hq-2746354752023989781"
                       }
                     },
                     {
@@ -474,12 +474,12 @@
               "parentSpanId": "real-root-real-self-run-1"
             },
             {
-              "traceId": "real-18ea6845269cb20c",
+              "traceId": "real-18ee002801d3022c",
               "spanId": "real-mon-real-self-run-1",
               "name": "telemetry-scan",
               "kind": "SPAN_KIND_INTERNAL",
-              "startTimeUnixNano": "1795362047670399500",
-              "endTimeUnixNano": "1795362047670408400",
+              "startTimeUnixNano": "1796373473196704300",
+              "endTimeUnixNano": "1796373473196718900",
               "status": {
                 "code": "STATUS_CODE_OK"
               },
@@ -494,24 +494,24 @@
               "events": [
                 {
                   "name": "tracelens.retrieval",
-                  "timeUnixNano": "1795362047670406000",
+                  "timeUnixNano": "1796373473196715900",
                   "attributes": [
                     {
                       "key": "tracelens.doc_id",
                       "value": {
-                        "stringValue": "trace-lens/requirements.txt"
+                        "stringValue": "CONTRACT.md"
                       }
                     },
                     {
                       "key": "tracelens.uri",
                       "value": {
-                        "stringValue": "file://D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\requirements.txt"
+                        "stringValue": "file://CONTRACT.md"
                       }
                     },
                     {
                       "key": "tracelens.snippet_hash",
                       "value": {
-                        "stringValue": "h-trace-lens/requirements.txt"
+                        "stringValue": "h-CONTRACT.md"
                       }
                     },
                     {

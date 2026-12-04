@@ -20,6 +20,8 @@ from typing import Any
 
 import relate
 
+from .paths import rel
+
 ROOT = Path(__file__).resolve().parent.parent
 
 _WRITE = re.compile(
@@ -39,7 +41,7 @@ def ask(store: str | Path, cypher: str, limit: int = 200) -> dict[str, Any]:
         total = len(rows)
         return {
             "schema": "tracelens/ask-result@1",
-            "store": str(store),
+            "store": rel(store),
             "cypher": text,
             "row_count": total,
             "returned": min(total, limit),

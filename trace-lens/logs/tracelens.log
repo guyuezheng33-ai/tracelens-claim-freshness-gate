@@ -1197,3 +1197,91 @@
 {"cmd": "report", "event": "cli_done", "ts": "2026-12-03T20:05:17+00:00"}
 {"cmd": "judge", "event": "cli_start", "store": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\store\\demo-run.rl", "ts": "2026-12-03T20:05:18+00:00"}
 {"cmd": "judge", "event": "cli_done", "ts": "2026-12-03T20:05:18+00:00"}
+{"cmd": "import", "event": "cli_start", "store": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpk5q25ymn\\from-otlp.rl", "ts": "2026-12-04T05:46:06+00:00"}
+{"cmd": "import", "event": "cli_done", "ts": "2026-12-04T05:46:07+00:00"}
+{"cmd": "judge", "event": "cli_start", "store": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpk5q25ymn\\from-otlp.rl", "ts": "2026-12-04T05:46:07+00:00"}
+{"cmd": "judge", "event": "cli_done", "ts": "2026-12-04T05:46:07+00:00"}
+{"cmd": "query", "event": "cli_start", "store": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\store\\demo-run.rl", "ts": "2026-12-04T05:46:08+00:00"}
+{"cmd": "query", "event": "cli_done", "ts": "2026-12-04T05:46:08+00:00"}
+{"cmd": "judge", "event": "cli_start", "store": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\store\\demo-run.rl", "ts": "2026-12-04T05:46:09+00:00"}
+{"cmd": "judge", "event": "cli_done", "ts": "2026-12-04T05:46:09+00:00"}
+{"cmd": "report", "event": "cli_start", "store": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\store\\demo-run.rl", "ts": "2026-12-04T05:46:09+00:00"}
+{"cmd": "report", "event": "cli_done", "ts": "2026-12-04T05:46:09+00:00"}
+{"cmd": "report", "event": "cli_start", "store": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\store\\demo-run.rl", "ts": "2026-12-04T05:46:09+00:00"}
+{"cmd": "report", "event": "cli_done", "ts": "2026-12-04T05:46:09+00:00"}
+{"cmd": "judge", "event": "cli_start", "store": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\store\\demo-run.rl", "ts": "2026-12-04T05:46:10+00:00"}
+{"cmd": "judge", "event": "cli_done", "ts": "2026-12-04T05:46:10+00:00"}
+{"cmd": "import", "event": "cli_start", "store": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpljat7nl_\\from-otlp.rl", "ts": "2026-12-04T08:30:58+00:00"}
+{"cmd": "import", "event": "cli_done", "ts": "2026-12-04T08:30:58+00:00"}
+{"cmd": "judge", "event": "cli_start", "store": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpljat7nl_\\from-otlp.rl", "ts": "2026-12-04T08:30:59+00:00"}
+{"cmd": "judge", "event": "cli_done", "ts": "2026-12-04T08:30:59+00:00"}
+{"cmd": "query", "event": "cli_start", "store": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\store\\demo-run.rl", "ts": "2026-12-04T08:31:01+00:00"}
+{"cmd": "query", "event": "cli_done", "ts": "2026-12-04T08:31:01+00:00"}
+{"cmd": "judge", "event": "cli_start", "store": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\store\\demo-run.rl", "ts": "2026-12-04T08:31:01+00:00"}
+{"cmd": "judge", "event": "cli_done", "ts": "2026-12-04T08:31:01+00:00"}
+{"cmd": "report", "event": "cli_start", "store": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\store\\demo-run.rl", "ts": "2026-12-04T08:31:02+00:00"}
+{"cmd": "report", "event": "cli_done", "ts": "2026-12-04T08:31:02+00:00"}
+{"cmd": "report", "event": "cli_start", "store": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\store\\demo-run.rl", "ts": "2026-12-04T08:31:02+00:00"}
+{"cmd": "report", "event": "cli_done", "ts": "2026-12-04T08:31:02+00:00"}
+{"cmd": "judge", "event": "cli_start", "store": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\store\\demo-run.rl", "ts": "2026-12-04T08:31:03+00:00"}
+{"cmd": "judge", "event": "cli_done", "ts": "2026-12-04T08:31:03+00:00"}
+{"cmd": "import", "event": "cli_start", "store": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpz6hzev_a\\from-otlp.rl", "ts": "2026-12-04T08:31:15+00:00"}
+{"cmd": "import", "event": "cli_done", "ts": "2026-12-04T08:31:15+00:00"}
+{"cmd": "judge", "event": "cli_start", "store": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpz6hzev_a\\from-otlp.rl", "ts": "2026-12-04T08:31:16+00:00"}
+{"cmd": "judge", "event": "cli_done", "ts": "2026-12-04T08:31:16+00:00"}
+{"cmd": "query", "event": "cli_start", "store": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\store\\demo-run.rl", "ts": "2026-12-04T08:31:17+00:00"}
+{"cmd": "query", "event": "cli_done", "ts": "2026-12-04T08:31:17+00:00"}
+{"cmd": "judge", "event": "cli_start", "store": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\store\\demo-run.rl", "ts": "2026-12-04T08:31:17+00:00"}
+{"cmd": "judge", "event": "cli_done", "ts": "2026-12-04T08:31:17+00:00"}
+{"cmd": "report", "event": "cli_start", "store": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\store\\demo-run.rl", "ts": "2026-12-04T08:31:18+00:00"}
+{"cmd": "report", "event": "cli_done", "ts": "2026-12-04T08:31:18+00:00"}
+{"cmd": "report", "event": "cli_start", "store": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\store\\demo-run.rl", "ts": "2026-12-04T08:31:18+00:00"}
+{"cmd": "report", "event": "cli_done", "ts": "2026-12-04T08:31:18+00:00"}
+{"cmd": "judge", "event": "cli_start", "store": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\store\\demo-run.rl", "ts": "2026-12-04T08:31:19+00:00"}
+{"cmd": "judge", "event": "cli_done", "ts": "2026-12-04T08:31:19+00:00"}
+{"cmd": "build", "event": "cli_start", "store": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\store\\demo-run.rl", "ts": "2026-12-04T08:34:44+00:00"}
+{"cmd": "build", "event": "cli_done", "ts": "2026-12-04T08:34:44+00:00"}
+{"cmd": "report", "event": "cli_start", "store": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\store\\demo-run.rl", "ts": "2026-12-04T08:35:24+00:00"}
+{"cmd": "report", "event": "cli_done", "ts": "2026-12-04T08:35:24+00:00"}
+{"cmd": "report", "event": "cli_start", "store": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\store\\demo-run.rl", "ts": "2026-12-04T08:35:25+00:00"}
+{"cmd": "report", "event": "cli_done", "ts": "2026-12-04T08:35:25+00:00"}
+{"cmd": "realagent", "event": "cli_start", "store": null, "ts": "2026-12-04T08:36:52+00:00"}
+{"cmd": "realagent", "error": "ValueError: no readable documents in ..", "event": "cli_error", "ts": "2026-12-04T08:36:52+00:00"}
+{"cmd": "realagent", "event": "cli_start", "store": null, "ts": "2026-12-04T08:37:07+00:00"}
+{"cmd": "realagent", "event": "cli_done", "ts": "2026-12-04T08:37:08+00:00"}
+{"cmd": "realagent", "event": "cli_start", "store": null, "ts": "2026-12-04T08:37:28+00:00"}
+{"cmd": "realagent", "event": "cli_done", "ts": "2026-12-04T08:37:28+00:00"}
+{"cmd": "realagent", "event": "cli_start", "store": null, "ts": "2026-12-04T08:37:53+00:00"}
+{"cmd": "realagent", "event": "cli_done", "ts": "2026-12-04T08:37:53+00:00"}
+{"cmd": "realtrace", "event": "cli_start", "store": null, "ts": "2026-12-04T08:37:53+00:00"}
+{"cmd": "realtrace", "event": "cli_done", "ts": "2026-12-04T08:37:53+00:00"}
+{"cmd": "import", "event": "cli_start", "store": "real-traces/self-run-1.rl", "ts": "2026-12-04T08:38:05+00:00"}
+{"cmd": "import", "event": "cli_done", "ts": "2026-12-04T08:38:09+00:00"}
+{"cmd": "import", "event": "cli_start", "store": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpbtlyy2h5\\from-otlp.rl", "ts": "2026-12-04T08:38:38+00:00"}
+{"cmd": "import", "event": "cli_done", "ts": "2026-12-04T08:38:39+00:00"}
+{"cmd": "judge", "event": "cli_start", "store": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpbtlyy2h5\\from-otlp.rl", "ts": "2026-12-04T08:38:39+00:00"}
+{"cmd": "judge", "event": "cli_done", "ts": "2026-12-04T08:38:39+00:00"}
+{"cmd": "query", "event": "cli_start", "store": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\store\\demo-run.rl", "ts": "2026-12-04T08:38:41+00:00"}
+{"cmd": "query", "event": "cli_done", "ts": "2026-12-04T08:38:41+00:00"}
+{"cmd": "judge", "event": "cli_start", "store": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\store\\demo-run.rl", "ts": "2026-12-04T08:38:41+00:00"}
+{"cmd": "judge", "event": "cli_done", "ts": "2026-12-04T08:38:41+00:00"}
+{"cmd": "report", "event": "cli_start", "store": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\store\\demo-run.rl", "ts": "2026-12-04T08:38:42+00:00"}
+{"cmd": "report", "event": "cli_done", "ts": "2026-12-04T08:38:42+00:00"}
+{"cmd": "report", "event": "cli_start", "store": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\store\\demo-run.rl", "ts": "2026-12-04T08:38:42+00:00"}
+{"cmd": "report", "event": "cli_done", "ts": "2026-12-04T08:38:42+00:00"}
+{"cmd": "judge", "event": "cli_start", "store": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\store\\demo-run.rl", "ts": "2026-12-04T08:38:43+00:00"}
+{"cmd": "judge", "event": "cli_done", "ts": "2026-12-04T08:38:43+00:00"}
+{"cmd": "import", "event": "cli_start", "store": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmp8hbyz3b0\\from-otlp.rl", "ts": "2026-12-04T08:38:56+00:00"}
+{"cmd": "import", "event": "cli_done", "ts": "2026-12-04T08:38:56+00:00"}
+{"cmd": "judge", "event": "cli_start", "store": "C:\\Users\\Admin\\AppData\\Local\\Temp\\tmp8hbyz3b0\\from-otlp.rl", "ts": "2026-12-04T08:38:56+00:00"}
+{"cmd": "judge", "event": "cli_done", "ts": "2026-12-04T08:38:56+00:00"}
+{"cmd": "query", "event": "cli_start", "store": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\store\\demo-run.rl", "ts": "2026-12-04T08:38:58+00:00"}
+{"cmd": "query", "event": "cli_done", "ts": "2026-12-04T08:38:58+00:00"}
+{"cmd": "judge", "event": "cli_start", "store": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\store\\demo-run.rl", "ts": "2026-12-04T08:38:58+00:00"}
+{"cmd": "judge", "event": "cli_done", "ts": "2026-12-04T08:38:58+00:00"}
+{"cmd": "report", "event": "cli_start", "store": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\store\\demo-run.rl", "ts": "2026-12-04T08:38:59+00:00"}
+{"cmd": "report", "event": "cli_done", "ts": "2026-12-04T08:38:59+00:00"}
+{"cmd": "report", "event": "cli_start", "store": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\store\\demo-run.rl", "ts": "2026-12-04T08:38:59+00:00"}
+{"cmd": "report", "event": "cli_done", "ts": "2026-12-04T08:38:59+00:00"}
+{"cmd": "judge", "event": "cli_start", "store": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\store\\demo-run.rl", "ts": "2026-12-04T08:38:59+00:00"}
+{"cmd": "judge", "event": "cli_done", "ts": "2026-12-04T08:38:59+00:00"}

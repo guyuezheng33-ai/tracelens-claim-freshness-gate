@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from tracelens.paths import rel
 from tracelens.schema import GraphMapper
 
 BAD_DOC = "obsolete-regulations-2019.pdf"   # true cause, low score, two retrievers
@@ -92,7 +93,7 @@ def main():
     GraphMapper(db).ingest_run(FIXTURE["runs"][0])
     GraphMapper(db).ingest_run(FIXTURE["runs"][1])
     db.close()
-    print(json.dumps({"fixture": str(fx), "store": str(store)}, ensure_ascii=False))
+    print(json.dumps({"fixture": rel(fx), "store": rel(store)}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

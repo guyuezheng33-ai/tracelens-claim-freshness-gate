@@ -1,7 +1,7 @@
 {
   "schema": "tracelens/eval-verdict@1",
   "nature": "real",
-  "source": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-cases\\pintrace\\eval-slice.jsonl.gz",
+  "source": "real-cases/pintrace/eval-slice.jsonl.gz",
   "rows": 93295,
   "rows_with_indexed_osv_id": 20537,
   "confusion": {

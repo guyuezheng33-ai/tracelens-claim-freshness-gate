@@ -32,6 +32,8 @@ from typing import Any
 
 import relate
 
+from .paths import rel
+
 # ---------------------------------------------------------------------------
 # Provenance constants
 # ---------------------------------------------------------------------------
@@ -405,7 +407,7 @@ def build_graph(snapshot: dict, store: Path) -> dict:
             "(:Alias {id,alias})-[:REFERENCES]->(:Ref {url}); "
             "also (:Vuln)-[:REFERENCES]->(:Ref) for direct provenance"
         ),
-        "store": str(store),
+        "store": rel(store),
         "allowed_use": "可用作真实规模与连接上下文证据；不得声称来自客户数据或 agent trace",
     }
     return passport
@@ -462,7 +464,7 @@ def main(argv: list[str] | None = None) -> int:
     print(json.dumps({
         "out_dir": str(out_dir),
         "snapshot": str(snapshot_path),
-        "store": str(store_path),
+        "store": rel(store_path),
         "passport": str(passport_path),
         "node_count": passport["node_count"],
         "relationship_count": passport["relationship_count"],

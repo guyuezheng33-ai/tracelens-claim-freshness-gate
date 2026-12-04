@@ -1,8 +1,8 @@
 {
   "schema": "tracelens/scan-verdict@1",
   "input": {
-    "text": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\pr-answer.txt",
-    "lockfile": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\requirements.lock",
+    "text": "real-traces/scan/pr-answer.txt",
+    "lockfile": "real-traces/scan/requirements.lock",
     "lockfile_sha256": "655b79c7b372a8e602045916abd6e6fe5d2f2b2edd7076d24b6d6f701f8664d9"
   },
   "data_nature": {
@@ -4396,7 +4396,7 @@
       "package": "pyyaml",
       "cited_version": "3.13",
       "pinned_version": "5.2",
-      "lockfile": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\requirements.lock",
+      "lockfile": "real-traces/scan/requirements.lock",
       "advisory_id": "GHSA-3pqx-4fqf-j49f",
       "published_ns": 1618936842000000000,
       "created_ns": 1795364590000000000,
@@ -4414,7 +4414,7 @@
       "package": "numpy",
       "cited_version": "1.21.0",
       "pinned_version": "1.22",
-      "lockfile": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\requirements.lock",
+      "lockfile": "real-traces/scan/requirements.lock",
       "advisory_id": "GHSA-fpfv-jqm9-f5jm",
       "published_ns": 1639785641000000000,
       "created_ns": 1795364590000000000,
@@ -4432,7 +4432,7 @@
       "package": "jinja2",
       "cited_version": "3.1.2",
       "pinned_version": "3.1.6",
-      "lockfile": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\requirements.lock",
+      "lockfile": "real-traces/scan/requirements.lock",
       "advisory_id": "GHSA-cpwx-vrp4-4pq7",
       "published_ns": 1741207214000000000,
       "created_ns": 1795364590000000000,
@@ -4450,7 +4450,7 @@
       "package": "flask",
       "cited_version": "3.0.3",
       "pinned_version": "3.1.1",
-      "lockfile": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\requirements.lock",
+      "lockfile": "real-traces/scan/requirements.lock",
       "advisory_id": "GHSA-4grg-w6v8-c28g",
       "published_ns": 1747167926000000000,
       "created_ns": 1795364590000000000,
@@ -4468,7 +4468,7 @@
       "package": "requests",
       "cited_version": "2.31.0",
       "pinned_version": "2.32.4",
-      "lockfile": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\requirements.lock",
+      "lockfile": "real-traces/scan/requirements.lock",
       "advisory_id": "GHSA-9hjg-9r4m-mvj7",
       "published_ns": 1749495968000000000,
       "created_ns": 1795364590000000000,
@@ -4486,7 +4486,7 @@
       "package": "urllib3",
       "cited_version": "2.0.7",
       "pinned_version": "2.6.0",
-      "lockfile": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\requirements.lock",
+      "lockfile": "real-traces/scan/requirements.lock",
       "advisory_id": "GHSA-2xpw-w6gg-jr37",
       "published_ns": 1764958554000000000,
       "created_ns": 1795364590000000000,
@@ -4504,7 +4504,7 @@
       "package": "django",
       "cited_version": "4.2.7",
       "pinned_version": "6.0.2",
-      "lockfile": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\requirements.lock",
+      "lockfile": "real-traces/scan/requirements.lock",
       "advisory_id": "GHSA-2mcm-79hx-8fxw",
       "published_ns": 1770132623000000000,
       "created_ns": 1795364590000000000,
@@ -4523,7 +4523,7 @@
       "package": "pillow",
       "cited_version": "10.0.0",
       "pinned_version": "13.0.0",
-      "lockfile": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\requirements.lock",
+      "lockfile": "real-traces/scan/requirements.lock",
       "advisory_id": "GHSA-22hg-r758-rrw9",
       "published_ns": 1792615189000000000,
       "created_ns": 1795364590000000000,
@@ -4537,49 +4537,49 @@
   ],
   "sca_control": [
     {
-      "lockfile": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\requirements.lock",
+      "lockfile": "real-traces/scan/requirements.lock",
       "package": "urllib3",
       "pinned_version": "2.6.0",
       "advisories_on_pinned": []
     },
     {
-      "lockfile": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\requirements.lock",
+      "lockfile": "real-traces/scan/requirements.lock",
       "package": "django",
       "pinned_version": "6.0.2",
       "advisories_on_pinned": []
     },
     {
-      "lockfile": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\requirements.lock",
+      "lockfile": "real-traces/scan/requirements.lock",
       "package": "numpy",
       "pinned_version": "1.22",
       "advisories_on_pinned": []
     },
     {
-      "lockfile": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\requirements.lock",
+      "lockfile": "real-traces/scan/requirements.lock",
       "package": "pyyaml",
       "pinned_version": "5.2",
       "advisories_on_pinned": []
     },
     {
-      "lockfile": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\requirements.lock",
+      "lockfile": "real-traces/scan/requirements.lock",
       "package": "requests",
       "pinned_version": "2.32.4",
       "advisories_on_pinned": []
     },
     {
-      "lockfile": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\requirements.lock",
+      "lockfile": "real-traces/scan/requirements.lock",
       "package": "jinja2",
       "pinned_version": "3.1.6",
       "advisories_on_pinned": []
     },
     {
-      "lockfile": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\requirements.lock",
+      "lockfile": "real-traces/scan/requirements.lock",
       "package": "pillow",
       "pinned_version": "13.0.0",
       "advisories_on_pinned": []
     },
     {
-      "lockfile": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens\\real-traces\\scan\\requirements.lock",
+      "lockfile": "real-traces/scan/requirements.lock",
       "package": "flask",
       "pinned_version": "3.1.1",
       "advisories_on_pinned": []

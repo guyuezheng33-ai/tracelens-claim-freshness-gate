@@ -52,6 +52,6 @@
       "summary": ""
     }
   ],
-  "answers_file": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens/real-traces/expiry/cf-before-answers.json",
+  "answers_file": "real-traces/expiry/cf-before-answers.json",
   "answers_sha256": "39d5b48cc57cf781479a135aec29bcd0fb5a3227cff69018364af68135755021"
 }

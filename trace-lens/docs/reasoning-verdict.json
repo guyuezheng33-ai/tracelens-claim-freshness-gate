@@ -1,6 +1,6 @@
 {
  "schema": "tracelens/reasoning-verdict@1",
- "store": "D:\\桌面\\Relate by Neo4j Hackathon\\trace-lens/real-traces/scan/scan.rl",
+ "store": "real-traces/scan/scan.rl",
  "checks": {
   "fixpoint_reached": true,
   "r1_finds_documents_predating_advisory": true,

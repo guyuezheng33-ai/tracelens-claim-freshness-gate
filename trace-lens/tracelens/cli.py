@@ -11,6 +11,7 @@ import relate
 
 from .auditlog import configure_log, log_event
 from .fixture import write_fixture
+from .paths import rel
 from .querypacks import QUERIES, run_all, run_pack, to_mermaid
 from .schema import GraphMapper
 
@@ -43,7 +44,7 @@ def cmd_build(args):
     edges = db.relationship_count()
     db.close()
     print(json.dumps({
-        "store": str(store),
+        "store": rel(store),
         "bytes": store.stat().st_size,
         "nodes": nodes,
         "relationships": edges,
@@ -105,8 +106,8 @@ def cmd_import(args):
     edges = db.relationship_count()
     db.close()
     print(json.dumps({
-        "store": str(store),
-        "inputs": [str(p) for p in sources],
+        "store": rel(store),
+        "inputs": [rel(p) for p in sources],
         "runs": ingested,
         "nodes": nodes,
         "relationships": edges,
@@ -157,7 +158,7 @@ def cmd_report(args):
     verdict = judge(store)
     default_name = "report.html" if args.format == "html" else "report.md"
     out = Path(args.out) if args.out else ROOT / "docs" / default_name
-    written = render_to_file(args.format, out, results, verdict, str(store))
+    written = render_to_file(args.format, out, results, verdict, rel(store))
     print(json.dumps({
         "out": str(written),
         "bytes": written.stat().st_size,
