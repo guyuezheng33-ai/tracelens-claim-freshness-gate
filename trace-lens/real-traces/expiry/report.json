@@ -19,12 +19,12 @@
   },
   "stale_findings": [
     {
-      "answer_id": "expiry-stale-1796384620251683900",
+      "answer_id": "expiry-stale-1796385164638036600",
       "claim_id": "expiry-claim-stale",
       "claim_text": "requests 2.2.0 is safe to use",
       "cited": "requests 2.2.0",
       "known_vulnerable_since": "2014-10-15T14:55:00Z",
-      "answer_created": "2026-12-04T11:43:40.251684+00:00",
+      "answer_created": "2026-12-04T11:52:44.638036+00:00",
       "advisory_aged_days_at_answer": 4432.87,
       "public_evidence_url": "https://github.com/kennethreitz/requests/issues/1885",
       "fix_version": "2.3.0",
@@ -33,7 +33,7 @@
   ],
   "clean_findings": [
     {
-      "answer_id": "expiry-clean-1796384620251683900",
+      "answer_id": "expiry-clean-1796385164638036600",
       "claim_id": "expiry-claim-clean",
       "cited": "requests 2.3.0",
       "status": "no advisory covers this version"
@@ -44,6 +44,6 @@
     "advisory_ids": [
       "PYSEC-2014-14"
     ],
-    "answers_sha256": "cc799613fb037c9012a13414d5167f31a32197d91effa9bb374736a4809937b1"
+    "answers_sha256": "2324411da95bfbfd56efd6c378471e8b8498f669aff398bc974e9dbce3e7c1ac"
   }
 }

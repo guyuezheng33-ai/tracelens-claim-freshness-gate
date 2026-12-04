@@ -274,7 +274,7 @@ def main(argv: list[str] | None = None) -> None:
             "schema": "tracelens/expiry-advisories@1",
             "source": OSV_VULN,
             "advisories": views,
-            "answers_file": str(args.answers),
+            "answers_file": rel(args.answers),
             "answers_sha256": hashlib.sha256(Path(args.answers).read_bytes()).hexdigest(),
         }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(json.dumps({**info, "advisory_passport": str(out),

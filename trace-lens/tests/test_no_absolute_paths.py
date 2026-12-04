@@ -56,3 +56,35 @@ def test_store_has_no_checkout_path(path: Path) -> None:
     text = path.read_bytes().decode("latin-1")
     hits = CHECKOUT_PATH.findall(text)
     assert not hits, f"{path.relative_to(ROOT)} embeds a local checkout path"
+
+
+def _decoded(raw: bytes) -> str:
+    """PowerShell Tee-Object writes UTF-16LE; POSIX shells write UTF-8."""
+    for encoding in ("utf-8", "utf-16", "latin-1"):
+        try:
+            return raw.decode(encoding)
+        except UnicodeDecodeError:
+            continue
+    return raw.decode("latin-1")
+
+
+def test_real_trace_json_has_no_local_path() -> None:
+    """JSON fields must not carry an absolute answers_file / store path."""
+    leaks = []
+    for path in sorted((ROOT / "real-traces").glob("**/*.json")):
+        hits = WINDOWS_PATH.findall(_decoded(path.read_bytes()))
+        if hits:
+            leaks.append((str(path.relative_to(ROOT)), hits[:3]))
+    assert not leaks, f"real-trace JSON leaks local path(s): {leaks[:5]}"
+
+
+def test_runtime_logs_have_no_local_path() -> None:
+    """Audit logs are readable artefacts; absolute fields are normalised."""
+    leaks = []
+    for path in sorted((ROOT / "logs").glob("*")):
+        if not path.is_file():
+            continue
+        hits = WINDOWS_PATH.findall(_decoded(path.read_bytes()))
+        if hits:
+            leaks.append((str(path.relative_to(ROOT)), hits[:3]))
+    assert not leaks, f"runtime logs leak local path(s): {leaks[:5]}"

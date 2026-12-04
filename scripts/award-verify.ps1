@@ -89,6 +89,6 @@ function Step([string]$Label, [string[]]$PyArgs) {
     Step "[EVIDENCE] programmatic evidence pack (this run only)" @("-m","tracelens.evidence")
 
     Write-Output "OK: six dimensions rebuilt and re-verified with this run's evidence"
-} 2>&1 | Tee-Object -FilePath $log
+} 2>&1 | ForEach-Object { $_.ToString() -replace '(?<![A-Za-z0-9])[A-Za-z]:[\\/][^\s"''<>]{2,}', '<path>' } | Tee-Object -FilePath $log
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 Write-Output "log: $log"

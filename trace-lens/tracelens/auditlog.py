@@ -14,6 +14,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from .paths import rel
+
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_LOG = ROOT / "logs" / "tracelens.log"
 LOGGER = logging.getLogger("tracelens.audit")
@@ -40,7 +42,12 @@ def log_event(event: str, **fields: Any) -> None:
         "ts": datetime.now(UTC).isoformat(timespec="seconds"),
         "event": event,
     }
-    payload.update(fields)
+    # Log lines are readable artefacts too. Normalise every path-like field
+    # through rel() so a local checkout can never publish its own absolute path.
+    payload.update({
+        key: rel(value) if isinstance(value, (str, Path)) else value
+        for key, value in fields.items()
+    })
     LOGGER.info(json.dumps(payload, ensure_ascii=False, sort_keys=True, default=str))
 
 
