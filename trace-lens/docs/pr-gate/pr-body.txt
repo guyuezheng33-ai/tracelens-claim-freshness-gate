@@ -1,0 +1,7 @@
+This PR proposes to add a dependency note to the docs.
+
+During review, an agent suggested: **requests 2.28.2 is safe to use**.
+
+TraceLens should walk the graph, find the advisory that already covered that version when the sentence was written, and post a merge-blocking comment with the advisory URL and the version to pin instead.
+
+Fixture note: author-written scenario text; advisories are real OSV records.

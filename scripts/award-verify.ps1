@@ -1,4 +1,4 @@
-# Windows-native one-command verification (no Git Bash / make needed).
+﻿# Windows-native one-command verification (no Git Bash / make needed).
 # Mirrors scripts/award-verify.sh step for step and writes the same
 # logs/award-verify-*.log that the evidence pack reads its test count from.
 # After the one-time `pip install -e .[dev]`, every step runs offline from

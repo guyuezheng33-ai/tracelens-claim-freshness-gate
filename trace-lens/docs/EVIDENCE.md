@@ -14,6 +14,9 @@ The dependency file is clean, but the agent's sentence is born stale: only the g
 | 指标 | 数值 |
 |---|---:|
 | 真实 OSV advisory | 8 |
+| 93k 大规模评测（行 / precision / recall / FPR） | 93295 / 1.0 / 0.7647 / 0.0 |
+| 全量 OSV PyPI 覆盖（advisory / 包） | 27162 / 13934 |
+| PR#1 真实门禁（判定 / advisory / 应 pin） | BLOCK_MERGE_TEXT / GHSA-9hjg-9r4m-mvj7 / 2.32.4 |
 | 文本版本声明 / 自动建图场景 | 8 / 8 |
 | Q6 多跳路径 / Q7 逐跳审计 / Q8 声明漂移 | 111 / 8 / 8 |
 | 合并动作 | 8 |
@@ -26,7 +29,7 @@ The dependency file is clean, but the agent's sentence is born stale: only the g
 | 首个已过期跳点滞后 | 4421.06 天 |
 | 全量测试 | 207 passed |
 
-本轮复验日志：`logs\award-verify-20261124T110936.log`
+本轮复验日志：`logs\award-verify-20261204T165800.log`
 
 ## 反事实
 
@@ -64,5 +67,12 @@ The dependency file is clean, but the agent's sentence is born stale: only the g
 | `real_public_catch_blocks_stale_model_output` | PASS |
 | `latest_full_suite_is_green` | PASS |
 | `external_problem_scale_is_sourced` | PASS |
+| `eval_verdict_is_reproducible` | PASS |
+| `full_passport_coverage` | PASS |
+| `pr_gate_blocked_real_pr` | PASS |
+| `multiagent_store_is_shared` | PASS |
+| `mcp_transcript_readonly` | PASS |
+| `no_absolute_paths` | PASS |
+| `three_os_ci_matrix` | PASS |
 
 总判定：**PASS**

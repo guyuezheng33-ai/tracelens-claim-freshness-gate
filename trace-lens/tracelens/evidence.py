@@ -34,6 +34,14 @@ FILES = {
     "public_catch_source": ROOT / "public-catches/catch-001-minimax-flask-230/source.json",
     "public_catch_verdict": ROOT / "public-catches/catch-001-minimax-flask-230/scan-verdict.json",
     "benchmark": ROOT / "docs/judging-benchmark.json",
+    "eval": ROOT / "docs/eval-verdict.json",
+    "eval_data": ROOT / "real-cases/pintrace/eval-slice.jsonl.gz",
+    "full_passport": ROOT / "real-traces/scan/osv-full-passport.json",
+    "pr_verdict": ROOT / "docs/pr-gate/pr-verdict.json",
+    "pr_comment": ROOT / "docs/pr-gate/comment.md",
+    "multiagent": ROOT / "docs/multiagent-demo.json",
+    "mcp_transcript": ROOT / "docs/mcp-transcript.jsonl",
+    "workflow": ROOT.parent / ".github/workflows/tracelens.yml",
 }
 
 
@@ -48,10 +56,41 @@ def _latest_test_count() -> dict[str, Any]:
     if not logs:
         return {"log": None, "tests_passed": 0, "found": False}
     log = logs[0]
-    matches = re.findall(r"(\d+) passed in [\d.]+s", log.read_text(encoding="utf-8"))
+    raw = log.read_bytes()
+    # PowerShell 5.1's Tee-Object writes UTF-16LE; POSIX shells write UTF-8.
+    try:
+        text = raw.decode("utf-8")
+    except UnicodeDecodeError:
+        text = raw.decode("utf-16")
+    matches = re.findall(r"(\d+) passed in [\d.]+s", text)
     return {"log": str(log.relative_to(ROOT)),
             "tests_passed": int(matches[-1]) if matches else 0,
             "found": bool(matches)}
+
+
+WINDOWS_PATH = re.compile(r"(?<![A-Za-z0-9])[A-Za-z]:[\\/][^\s\"'<>]{2,}")
+
+
+def _published_path_hits() -> list[str]:
+    """Judge-visible artefacts must not carry a local checkout path."""
+    files = set((ROOT / "docs").glob("*.json"))
+    files |= set((ROOT / "docs").glob("*.html"))
+    files |= set(ROOT.glob("real-cases/**/scan-verdict.json"))
+    files |= set(ROOT.glob("public-catches/**/scan-verdict.json"))
+    return [str(p.relative_to(ROOT)) for p in sorted(files)
+            if WINDOWS_PATH.search(p.read_text(encoding="utf-8", errors="replace"))]
+
+
+def _recomputed_eval() -> dict[str, Any] | None:
+    """Re-derive the published verdict from the committed slice, no cache."""
+    from .eval import run as eval_run
+
+    verdict = _load("eval")
+    fresh = eval_run(FILES["eval_data"], _load("full_passport"))
+    return fresh if all(
+        verdict.get(k) == fresh.get(k)
+        for k in ("rows", "confusion", "metrics", "fn_breakdown")
+    ) else None
 
 
 def build() -> dict[str, Any]:
@@ -69,6 +108,17 @@ def build() -> dict[str, Any]:
     public_catch_source = _load("public_catch_source")
     public_catch_verdict = _load("public_catch_verdict")
     benchmark = _load("benchmark")
+    eval_verdict = _load("eval")
+    full_passport = _load("full_passport")
+    pr_verdict = _load("pr_verdict")
+    pr_comment = FILES["pr_comment"].read_text(encoding="utf-8")
+    multiagent = _load("multiagent")
+    transcript = [json.loads(line) for line in
+                  FILES["mcp_transcript"].read_text(encoding="utf-8").splitlines()
+                  if line.strip()]
+    workflow = FILES["workflow"].read_text(encoding="utf-8")
+    eval_fresh = _recomputed_eval()
+    path_hits = _published_path_hits()
     tests = _latest_test_count()
 
     advisories = passport.get("advisories", [])
@@ -141,6 +191,47 @@ def build() -> dict[str, Any]:
             benchmark.get("problem_scale_external_evidence", {})
             .get("verified_numbers", {})
         ),
+        "eval_verdict_is_reproducible": (
+            eval_fresh is not None
+            and eval_verdict.get("metrics", {}).get("precision") == 1.0
+            and eval_verdict.get("metrics", {}).get("fpr") == 0.0
+        ),
+        "full_passport_coverage": (
+            full_passport.get("advisory_count") == len(full_passport.get("advisories", []))
+            and full_passport.get("advisory_count", 0) >= 20_000
+            and len({a.get("package") for a in full_passport.get("advisories", [])})
+            >= 10_000
+        ),
+        "pr_gate_blocked_real_pr": (
+            pr_verdict.get("verdict") == "BLOCK_MERGE_TEXT"
+            and any(a.get("advisory_id") == "GHSA-9hjg-9r4m-mvj7"
+                    and a.get("pinned_version") == "2.32.4"
+                    for a in pr_verdict.get("merge_actions", []))
+            and "GHSA-9hjg-9r4m-mvj7" in pr_comment
+            and "CVE-2024-47081" in pr_comment
+            and "2.32.4" in pr_comment
+        ),
+        "multiagent_store_is_shared": (
+            multiagent.get("verdict") == "PASS"
+            and all(multiagent.get("checks", {}).values())
+            and len({e.get("store") for e in multiagent.get("events", [])
+                     if e.get("store")}) == 1
+            and any(e.get("action") == "write" for e in multiagent.get("events", []))
+            and any(e.get("action") == "read_only" for e in multiagent.get("events", []))
+        ),
+        "mcp_transcript_readonly": (
+            bool(transcript)
+            and any((r.get("result") or {}).get("isError") is True
+                    and "write verb rejected" in json.dumps(r, ensure_ascii=False)
+                    for r in transcript)
+            and all((r.get("params") or {}).get("name") in {
+                "tracelens_graph_info", "tracelens_query_pack", "tracelens_judge",
+                "tracelens_readonly_cypher", None,
+            } for r in transcript)
+        ),
+        "no_absolute_paths": not path_hits,
+        "three_os_ci_matrix": all(os in workflow for os in (
+            "ubuntu-latest", "macos-latest", "windows-latest")),
     }
 
     return {
@@ -197,6 +288,25 @@ def build() -> dict[str, Any]:
                 "at_iso": first_stale.get("at_iso"),
                 "already_stale_days": first_stale.get("already_stale_days"),
             },
+            "large_scale_eval": {
+                "rows": eval_verdict.get("rows"),
+                "confusion": eval_verdict.get("confusion"),
+                "metrics": eval_verdict.get("metrics"),
+                "fn_breakdown": eval_verdict.get("fn_breakdown"),
+                "reproducible_this_run": eval_fresh is not None,
+            },
+            "full_passport": {
+                "advisories": full_passport.get("advisory_count"),
+                "packages": len({a.get("package")
+                                 for a in full_passport.get("advisories", [])}),
+                "sha256": full_passport.get("source_sha256"),
+            },
+            "pr_gate": {
+                "verdict": pr_verdict.get("verdict"),
+                "advisory": (pr_verdict.get("merge_actions") or [{}])[0].get("advisory_id"),
+                "pinned": (pr_verdict.get("merge_actions") or [{}])[0].get("pinned_version"),
+            },
+            "published_path_hits": path_hits,
             "full_suite_tests_passed": tests["tests_passed"],
             "verification_log": tests["log"],
             "real_cases": {
@@ -248,6 +358,15 @@ def to_markdown(doc: dict[str, Any]) -> str:
         "| 指标 | 数值 |",
         "|---|---:|",
         "| 真实 OSV advisory | %d |" % m["real_advisories"],
+        "| 93k 大规模评测（行 / precision / recall / FPR） | %d / %s / %s / %s |" %
+        (m["large_scale_eval"]["rows"],
+         m["large_scale_eval"]["metrics"]["precision"],
+         m["large_scale_eval"]["metrics"]["recall"],
+         m["large_scale_eval"]["metrics"]["fpr"]),
+        "| 全量 OSV PyPI 覆盖（advisory / 包） | %d / %d |" %
+        (m["full_passport"]["advisories"], m["full_passport"]["packages"]),
+        "| PR#1 真实门禁（判定 / advisory / 应 pin） | %s / %s / %s |" %
+        (m["pr_gate"]["verdict"], m["pr_gate"]["advisory"], m["pr_gate"]["pinned"]),
         "| 文本版本声明 / 自动建图场景 | %d / %d |" %
         (m["text_declarations"], m["scenarios_built"]),
         "| Q6 多跳路径 / Q7 逐跳审计 / Q8 声明漂移 | %d / %d / %d |" %

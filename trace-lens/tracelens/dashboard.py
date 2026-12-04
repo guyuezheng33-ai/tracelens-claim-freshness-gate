@@ -731,7 +731,7 @@ def main(argv: list[str] | None = None) -> None:
     _attach_drop_reasons(state)
     expiry_doc = _load_json(args.expiry) if args.expiry else None
     html_text = render_dashboard(
-        store, results, verdict,
+        rel(store), results, verdict,
         answer_before=state["answer_before"],
         answer_after=state["answer_after"],
         tool_calls=state["tool_calls"],
