@@ -65,6 +65,6 @@ Python, Relate (embedded single-file store), Cypher, MCP, Datalog-style rule rea
 - [x] Public GitHub repo + README（已建并推送）
 - [x] topic `relate`（已加，`relate-neo4j-hackathon` 被 GitHub topic 目录拒绝，官方仅建议非必需）
 - [ ] 持久化 Relate store 在仓库里（`trace-lens/real-traces/**/*.rl`，已入仓）
-- [ ] 可运行代码，Relate 真的在跑（207 测试 + scan CLI，已备）
+- [ ] 可运行代码，Relate 真的在跑（214 测试 + scan CLI，已备）
 - [ ] 1–2 分钟演示视频（待你录制上传）
 - [ ] AI 使用申报（已写好，待粘贴）

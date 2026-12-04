@@ -1,6 +1,6 @@
 {
   "schema": "tracelens/multiagent-demo@1",
-  "story": "collector agent writes two captured answers into one Relate store; gate agent re-reads the same store read-only and derives both born-stale decisions from graph paths, without shared Python state.",
+  "story": "collector agent writes two captured answers in ONE committed Relate transaction; the gate agent re-reads the same store read-only after commit and derives both born-stale decisions from graph paths, without shared Python state.",
   "events": [
     {
       "agent": "collector",
@@ -12,6 +12,11 @@
       "agent": "collector",
       "action": "write",
       "run_id": "collector-run-2",
+      "store": "shared.rl"
+    },
+    {
+      "agent": "collector",
+      "action": "commit",
       "store": "shared.rl"
     },
     {
@@ -27,6 +32,9 @@
     "collector_writes_two_runs": true,
     "gate_reads_same_store": true,
     "both_answers_blocked": true,
-    "no_message_passing": true
+    "no_message_passing": true,
+    "collector_used_one_transaction": true,
+    "reader_isolated_until_commit": true,
+    "both_committed_runs_visible_to_gate": true
   }
 }

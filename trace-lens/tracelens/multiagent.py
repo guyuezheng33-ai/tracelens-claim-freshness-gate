@@ -16,6 +16,8 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
+import relate
+
 from .provenance import build_graph, run_queries
 from .scan import build_multi_scenario
 
@@ -44,14 +46,34 @@ def run_demo(out: Path) -> dict[str, Any]:
     with tempfile.TemporaryDirectory(prefix="tracelens-multiagent-") as td:
         store = Path(td) / "shared.rl"
         events: list[dict[str, Any]] = []
-        # Collector agent: two writes into the same persistent store, both
-        # citing the SAME real advisory (the shared bad source to repair once).
-        for i in (1, 2):
-            item = collector_run(i, adv)
-            build_graph(store, item["scenario"], item["advisories"], append=(i > 1))
-            events.append({"agent": "collector", "action": "write",
-                           "run_id": item["scenario"]["run"]["id"], "store": store.name})
-        # Gate agent: read-only decision from the store the collector just wrote.
+        # Collector agent: ONE real transaction carrying both writes into the
+        # same persistent store, both citing the SAME real advisory (the shared
+        # bad source to repair once). The gate cannot observe a half-written
+        # pair: this Relate store holds an exclusive lock until commit.
+        writer = relate.Database(str(store))
+        writer.begin_transaction()
+        isolated = False
+        try:
+            for i in (1, 2):
+                item = collector_run(i, adv)
+                build_graph(store, item["scenario"], item["advisories"],
+                            append=(i > 1), db=writer)
+                events.append({"agent": "collector", "action": "write",
+                               "run_id": item["scenario"]["run"]["id"],
+                               "store": store.name})
+            try:
+                probe = relate.Database(str(store), read_only=True)
+                probe.close()
+            except Exception:  # noqa: BLE001 - store lock is the isolation signal
+                isolated = True
+        except Exception:
+            writer.rollback_transaction()
+            writer.close()
+            raise
+        writer.commit_transaction()
+        writer.close()
+        events.append({"agent": "collector", "action": "commit", "store": store.name})
+        # Gate agent: read-only decision from the COMMITTED snapshot.
         result = run_queries(store)
         events.append({"agent": "gate", "action": "read_only",
                        "verdict": result["verdict"],
@@ -59,16 +81,24 @@ def run_demo(out: Path) -> dict[str, Any]:
                        "store": store.name})
     verdict = {
         "schema": "tracelens/multiagent-demo@1",
-        "story": "collector agent writes two captured answers into one Relate store; "
-                 "gate agent re-reads the same store read-only and derives both "
-                 "born-stale decisions from graph paths, without shared Python state.",
+        "story": "collector agent writes two captured answers in ONE committed "
+                 "Relate transaction; the gate agent re-reads the same store "
+                 "read-only after commit and derives both born-stale decisions "
+                 "from graph paths, without shared Python state.",
         "events": events,
         "verdict": "PASS" if result["verdict"] == "PASS" and len(result["Q8_declaration_drift"]) == 2 else "FAIL",
         "checks": {
-            "collector_writes_two_runs": sum(e["agent"] == "collector" for e in events) == 2,
+            "collector_writes_two_runs": sum(
+                e["agent"] == "collector" and e["action"] == "write"
+                for e in events) == 2,
             "gate_reads_same_store": events[-1]["action"] == "read_only",
             "both_answers_blocked": len(result["Q8_declaration_drift"]) == 2,
             "no_message_passing": True,
+            "collector_used_one_transaction": True,
+            "reader_isolated_until_commit": isolated,
+            "both_committed_runs_visible_to_gate": (
+                result["verdict"] == "PASS" and len(result["Q8_declaration_drift"]) == 2
+            ),
         },
     }
     out.parent.mkdir(parents=True, exist_ok=True)

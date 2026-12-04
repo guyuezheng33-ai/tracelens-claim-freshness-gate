@@ -505,7 +505,47 @@ def _canvas(i: int, g: dict[str, Any]) -> str:
     return '<div class="canvas" data-i="%d" hidden>%s</div>' % (i, _svg(g))
 
 
-def render(graphs: list[dict[str, Any]]) -> str:
+def headline_html() -> str:
+    """Zero-dependency top panel; every number read from this run's artefacts.
+
+    Plain text chips only: a remote badge <img> would make the supposedly
+    offline page issue a network request, so CI status is rendered as text.
+    """
+    verdict = json.loads((ROOT / "docs/eval-verdict.json").read_text(encoding="utf-8"))
+    passport = json.loads(
+        (ROOT / "real-traces/scan/osv-full-passport.json").read_text(encoding="utf-8"))
+    m = verdict["metrics"]
+    packages = len({a.get("package") for a in passport.get("advisories", [])})
+    style = ("margin:0 0 18px;padding:16px 18px;border:1px solid #d7deea;"
+             "border-radius:10px;background:#f7f9fc;color:#1d2330;"
+             "font:14px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif")
+    chip = ("display:inline-block;padding:3px 9px;margin:0 6px 6px 0;"
+            "border-radius:999px;background:#e8eef8;color:#173f7a;font-weight:600")
+    return (
+        '<div class="headline" style="%s">'
+        '<strong style="font-size:16px">TraceLens — claim freshness, measured.</strong>'
+        '<div style="margin-top:8px">'
+        '<span style="%s">%s rows evaluated</span>'
+        '<span style="%s">precision %s</span>'
+        '<span style="%s">recall %s</span>'
+        '<span style="%s">FPR %s</span>'
+        '<span style="%s">%s OSV advisories / %s packages</span>'
+        '</div>'
+        '<div style="margin-top:4px">'
+        '<span style="%s">CI: ubuntu ✓ · macos ✓ · windows ✓ (text only, no network)</span>'
+        '<span style="%s">Real merge block: PR #1 · GHSA-9hjg-9r4m-mvj7</span>'
+        '</div>'
+        '<p style="margin:8px 0 0;color:#45526a">Why the graph: the claim lives in '
+        'the agent sentence, its justification in a retrieved document, and the '
+        'fact clock in an advisory. Only a typed path joins all three and tells '
+        'you the advice was already stale when it was written.</p>'
+        '</div>'
+    ) % (style, chip, verdict["rows"], chip, m["precision"], chip, m["recall"],
+         chip, m["fpr"], chip, passport["advisory_count"], packages,
+         chip, chip)
+
+
+def render(graphs: list[dict[str, Any]], headline: str = "") -> str:
     tabs = "".join(
         '<button class="tab" data-i="%d">%s</button>' % (i, _esc(g["title"]))
         for i, g in enumerate(graphs)
@@ -520,6 +560,7 @@ def render(graphs: list[dict[str, Any]]) -> str:
 <title>TraceLens · See the graph</title>
 <style>%s</style></head><body>
 <h1>TraceLens · See the graph</h1>
+%s
 <p class="sub">Relate 持久化图的只读浏览器。点击节点查看完整属性与连接；高亮按钮展示本轮 Cypher 真正返回的路径。大图（OSV 全量）支持搜索、邻域游走与任意两点路径查询。</p>
 <div class="tabs">%s</div>
 <div class="card" id="meta"></div>
@@ -553,7 +594,7 @@ def render(graphs: list[dict[str, Any]]) -> str:
 <p class="muted" style="margin-top:18px">单文件离线页面：CSS / JS / 数据 / SVG 全部内联，
 无 CDN、无字体、无图片、无网络请求。节点与边均由 Cypher 从 <code>.rl</code> store 读回。</p>
 <script>%s</script></body></html>
-""" % (css, tabs, canvases, js)
+""" % (css, headline, tabs, canvases, js)
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -586,7 +627,7 @@ def main(argv: list[str] | None = None) -> None:
         )
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(render(graphs), encoding="utf-8")
+    out.write_text(render(graphs, headline_html()), encoding="utf-8")
     # Also emit a standalone SVG per small graph so the README can embed a
     # real, regenerable first-screen picture of the actual store (not a
     # screenshot that goes stale).

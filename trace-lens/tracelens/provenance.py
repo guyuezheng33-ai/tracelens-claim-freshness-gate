@@ -151,7 +151,7 @@ def _props(**kw: Any) -> dict[str, Any]:
 
 def build_graph(store: str | Path, scenario: dict[str, Any],
                 advisories: list[dict[str, Any]],
-                append: bool = False) -> dict[str, Any]:
+                append: bool = False, db: Any | None = None) -> dict[str, Any]:
     """Build the unified provenance graph from a real-data scenario.
 
     ``scenario`` keys (all of them come from artefacts, none hardcoded here):
@@ -167,9 +167,11 @@ def build_graph(store: str | Path, scenario: dict[str, Any],
     """
     path = Path(store)
     path.parent.mkdir(parents=True, exist_ok=True)
-    if path.exists() and not append:
-        path.unlink()
-    db = relate.Database(str(path))
+    own_db = db is None
+    if own_db:
+        if path.exists() and not append:
+            path.unlink()
+        db = relate.Database(str(path))
 
     run = scenario["run"]
     db.execute("MERGE (r:Run {node_id:$id}) SET r += $p",
@@ -332,7 +334,8 @@ def build_graph(store: str | Path, scenario: dict[str, Any],
     info = {"store": rel(path), "nodes": db.node_count(),
             "relationships": db.relationship_count(), "bytes": path.stat().st_size,
             "affects_edges_derived_from_real_ranges": derived_edges}
-    db.close()
+    if own_db:
+        db.close()
     return info
 
 
