@@ -1,17 +1,18 @@
 {
-  "schema": "tracelens/eval-slice@1",
+  "schema": "tracelens/eval-slice@2",
   "nature": "real",
   "source": "PinTrace direct_dependencies.jsonl (arXiv 2605.06279)",
   "rows": 93295,
   "fields": [
     "pypi_name",
     "constraint_resolved_version",
+    "resolved_version",
     "osv_ids",
     "cve_ids",
     "model",
     "mode"
   ],
-  "sha256_uncompressed": "a757781ceda9e3da16a25509fdea1a6470dbd1c956cb1e96c80f3cf5e4ac074f",
-  "caveat": "Lossless projection of the six fields the offline evaluator uses. Full raw file is 83MB; this is 0.53MB gzipped so a fresh clone can reproduce the 93k-row evaluation offline.",
+  "sha256_uncompressed": "8636bd82332f19b8943c0531a646a7a59dc0a602a05c50ac43b6c61b0af11258",
+  "caveat": "Lossless projection of the seven real PinTrace fields the offline evaluator uses. `resolved_version` is the real installed version produced by PinTrace unconstrained_resolver when the declaration carries no explicit constraint; it is not inferred or invented. Full raw file is 83MB; this gzip slice lets a fresh clone reproduce the 93k-row evaluation offline.",
   "file": "eval-slice.jsonl.gz"
 }

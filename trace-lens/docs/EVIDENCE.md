@@ -14,7 +14,7 @@ The dependency file is clean, but the agent's sentence is born stale: only the g
 | 指标 | 数值 |
 |---|---:|
 | 真实 OSV advisory | 8 |
-| 93k 大规模评测（行 / precision / recall / FPR） | 93295 / 1.0 / 0.608 / 0.0 |
+| 93k 大规模评测（行 / precision / recall / FPR） | 93295 / 1.0 / 0.8749 / 0.0 |
 | 全量 OSV PyPI 覆盖（advisory / 包） | 27162 / 13934 |
 | PR#1 真实门禁（判定 / advisory / 应 pin） | BLOCK_MERGE_TEXT / GHSA-9hjg-9r4m-mvj7 / 2.32.4 |
 | 文本版本声明 / 自动建图场景 | 8 / 8 |
@@ -29,7 +29,7 @@ The dependency file is clean, but the agent's sentence is born stale: only the g
 | 首个已过期跳点滞后 | 4421.06 天 |
 | 全量测试 | 214 passed |
 
-本轮复验日志：`logs\award-verify-20261204T173032.log`
+本轮复验日志：`logs\award-verify-20261204T194327.log`
 
 ## 反事实
 

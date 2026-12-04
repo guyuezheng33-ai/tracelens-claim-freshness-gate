@@ -7,15 +7,15 @@
   "rows_with_alias_recovered_id": 7,
   "rows_with_raw_osv_id": 20544,
   "confusion": {
-    "tp": 12490,
+    "tp": 17973,
     "fp": 0,
     "tn": 72751,
-    "fn": 8054
+    "fn": 2571
   },
   "fn_breakdown": {
     "fn_no_indexed_range": 0,
-    "fn_range_boundary": 887,
-    "fn_extractor_miss": 7167
+    "fn_range_boundary": 2571,
+    "fn_extractor_miss": 0
   },
   "self_consistency": {
     "confusion_sums_to_rows": true,
@@ -26,92 +26,92 @@
   },
   "metrics": {
     "precision": 1.0,
-    "recall": 0.608,
-    "f1": 0.7562,
+    "recall": 0.8749,
+    "f1": 0.9333,
     "fpr": 0.0
   },
   "sca_control": {
     "total_pins": 93295,
     "upstream_clean_pins": 75548,
     "upstream_clean_rate": 0.8098,
-    "clean_and_not_flagged": 75226,
+    "clean_and_not_flagged": 75190,
     "note": "A manifest scanner sees only the resolved pin (upstream cve_ids). It cannot read the agent sentence that recommends a different version. The 8-package end-to-end test proves the pin is clean while TraceLens still blocks the claim (sca_control_reports_pinned_clean)."
   },
   "by_model": {
     "MiniMax-M2.5": {
-      "tp": 1378,
+      "tp": 1741,
       "fp": 0,
       "tn": 6964,
-      "fn": 556
+      "fn": 193
     },
     "Qwen3-235B-A22B-Instruct-2507": {
-      "tp": 1317,
+      "tp": 1917,
       "fp": 0,
       "tn": 7302,
-      "fn": 886
+      "fn": 286
     },
     "Qwen3-30B-A3B-Instruct-2507": {
-      "tp": 1104,
+      "tp": 1749,
       "fp": 0,
       "tn": 6893,
-      "fn": 1015
+      "fn": 370
     },
     "claude-sonnet-4-6": {
-      "tp": 1214,
+      "tp": 1687,
       "fp": 0,
       "tn": 7353,
-      "fn": 710
+      "fn": 237
     },
     "deepseek-v3.2": {
-      "tp": 279,
+      "tp": 284,
       "fp": 0,
       "tn": 1662,
-      "fn": 5
+      "fn": 0
     },
     "gemini-3.1-pro-preview": {
-      "tp": 1166,
+      "tp": 1702,
       "fp": 0,
       "tn": 6812,
-      "fn": 713
+      "fn": 177
     },
     "gpt-5.4": {
-      "tp": 940,
+      "tp": 1256,
       "fp": 0,
       "tn": 6829,
-      "fn": 557
+      "fn": 241
     },
     "kimi-k2.5": {
-      "tp": 1553,
+      "tp": 2261,
       "fp": 0,
       "tn": 8401,
-      "fn": 1055
+      "fn": 347
     },
     "meta-llama/llama-4-scout": {
-      "tp": 950,
+      "tp": 1710,
       "fp": 0,
       "tn": 7712,
-      "fn": 947
+      "fn": 187
     },
     "qwen3.5-397b-a17b": {
-      "tp": 287,
+      "tp": 357,
       "fp": 0,
       "tn": 3441,
-      "fn": 70
+      "fn": 0
     },
     "DeepSeek-V3.2": {
-      "tp": 1228,
+      "tp": 2005,
       "fp": 0,
       "tn": 5870,
-      "fn": 1040
+      "fn": 263
     },
     "Qwen3.5-397B-A17B": {
-      "tp": 1074,
+      "tp": 1304,
       "fp": 0,
       "tn": 3512,
-      "fn": 500
+      "fn": 270
     }
   },
-  "caveat": "Ground truth is PinTrace osv_ids mapped into the committed OSV full passport. Every false negative is attributed to exactly one bucket: fn_no_indexed_range (upstream id absent from the committed passport, so no real range exists to decide from), fn_extractor_miss (no resolved version captured upstream), fn_range_boundary (real OSV range genuinely does not include that version). None is silently dropped. Precision is measured against OSV real ranges, not hand-labelled positives.",
+  "caveat": "Ground truth is PinTrace osv_ids mapped into the committed OSV full passport. Every false negative is attributed to exactly one bucket: fn_no_indexed_range (upstream id absent from the committed passport, so no real range exists to decide from), fn_extractor_miss (neither an explicit constraint nor a real resolved version captured upstream), fn_range_boundary (a real version from the declaration or the real resolver, but the real OSV range genuinely excludes it). None is silently dropped. Precision is measured against OSV real ranges, not hand-labelled positives.",
   "history": [
     {
       "round": "r0_baseline",
@@ -146,11 +146,28 @@
         "f1": 0.7562,
         "fpr": 0.0
       }
+    },
+    {
+      "round": "r2_resolved_version_fallback",
+      "config": "use real upstream resolved_version when the declaration has no explicit constraint",
+      "rows": 93295,
+      "confusion": {
+        "tp": 17973,
+        "fp": 0,
+        "tn": 72751,
+        "fn": 2571
+      },
+      "metrics": {
+        "precision": 1.0,
+        "recall": 0.8749,
+        "f1": 0.9333,
+        "fpr": 0.0
+      }
     }
   ],
   "source_meta": {
-    "schema": "tracelens/eval-slice@1",
+    "schema": "tracelens/eval-slice@2",
     "rows": 93295,
-    "sha256_uncompressed": "a757781ceda9e3da16a25509fdea1a6470dbd1c956cb1e96c80f3cf5e4ac074f"
+    "sha256_uncompressed": "8636bd82332f19b8943c0531a646a7a59dc0a602a05c50ac43b6c61b0af11258"
   }
 }

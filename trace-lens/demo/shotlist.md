@@ -4,7 +4,7 @@
 
 **录制方式**：终端 + `docs/graph-explorer.html` + GitHub PR #1 + `docs/EVIDENCE.md`，全部为本轮真实产物。口播给英文版（国际评委）与中文版（可选），画面字幕用英文 hook。总时长 **1:50（110 秒）**。
 
-**本轮实测数字（禁用旧数字）**：8 个真实 OSV advisory / 8 条真实模型输出声明（6 个包）/ 111 条 Q6 变长路径（4–6 跳，含 Alias/Ref 身份链）/ 8 条 Q8 漂移 / 8 条 BLOCK_MERGE_TEXT；另有 9 条真实模型输出案例 + 5 条真实 SO 问答全拦截；Q9/Q10 合并 22 条答案、10 个模型；图 19/19、162/175、269/296 与 OSV 11,023/50,952；首个已过期跳点 4421.06 天；源文档早于 advisory 365 天；93,295 行评测 precision 1.0 / recall 0.6080 / FPR 0.0；全量 passport 27,162 advisory / 13,934 包；PR #1 真实拦截 GHSA-9hjg-9r4m-mvj7 / CVE-2024-47081 / pin 2.32.4；214 passed（以本轮日志为准）。
+**本轮实测数字（禁用旧数字）**：8 个真实 OSV advisory / 8 条真实模型输出声明（6 个包）/ 111 条 Q6 变长路径（4–6 跳，含 Alias/Ref 身份链）/ 8 条 Q8 漂移 / 8 条 BLOCK_MERGE_TEXT；另有 9 条真实模型输出案例 + 5 条真实 SO 问答全拦截；Q9/Q10 合并 22 条答案、10 个模型；图 19/19、162/175、269/296 与 OSV 11,023/50,952；首个已过期跳点 4421.06 天；源文档早于 advisory 365 天；93,295 行评测 precision 1.0 / recall 0.8749 / FPR 0.0；全量 passport 27,162 advisory / 13,934 包；PR #1 真实拦截 GHSA-9hjg-9r4m-mvj7 / CVE-2024-47081 / pin 2.32.4；214 passed（以本轮日志为准）。
 
 ## 帧 1（0:00–0:10）钩子：两个判定，来自同一份代码库
 
@@ -22,10 +22,10 @@
 
 ## 帧 A（0:26–0:34）大规模实测：93,295 行，对照真实 OSV ranges
 
-- 口播 EN: "Not eight hand-picked cases: 93,295 real dependency rows, judged offline against real OSV affected ranges — precision 1.0, recall 0.6080, false-positive rate 0.0. One command reproduces it; the comparison is real ranges, not hand-labelled positives."
-- 口播 CN: "不止 8 条挑选过的案例：93,295 行真实依赖记录，离线对照 OSV 真实受影响区间——precision 1.0、recall 0.6080、误报率 0.0。一条命令复跑，对照的是真实 ranges，不是人工标注。"
+- 口播 EN: "Not eight hand-picked cases: 93,295 real dependency rows, judged offline against real OSV affected ranges — precision 1.0, recall 0.8749, false-positive rate 0.0. One command reproduces it; the comparison is real ranges, not hand-labelled positives."
+- 口播 CN: "不止 8 条挑选过的案例：93,295 行真实依赖记录，离线对照 OSV 真实受影响区间——precision 1.0、recall 0.8749、误报率 0.0。一条命令复跑，对照的是真实 ranges，不是人工标注。"
 - 画面定格：`cd trace-lens && python -m tracelens.eval --out docs/eval-verdict.json` 的终端输出，与 `docs/eval-verdict.json` 中 `rows: 93295`、`metrics`、`fn_breakdown` 三行同屏。
-- 可判定验收点：屏幕上同时可读 `93295`、`1.0`、`0.6080`、`0.0` 四个数字；文件为 `docs/eval-verdict.json`，非口播声称；`fn_breakdown` 三桶之和为 8054。
+- 可判定验收点：屏幕上同时可读 `93295`、`1.0`、`0.8749`、`0.0` 四个数字；文件为 `docs/eval-verdict.json`，非口播声称；`fn_breakdown` 三桶之和为 2571。
 
 ## 帧 3（0:34–0:52）图是推理主体，不是存储层
 
@@ -71,7 +71,7 @@
 ## 提交前一致性检查（避免旧数字回流）
 
 - 测试数写本轮日志值（当前 214）；图写 19/19、162/175、269/296 与 11,023/50,952；批量写 8 包、真实文本写 14 条（9 模型输出 + 5 SO）。
-- 评测三指标写 `docs/eval-verdict.json`：93,295 / 1.0 / 0.6080 / 0.0；覆盖写 27,162 / 13,934；PR 写 `GHSA-9hjg-9r4m-mvj7` / `CVE-2024-47081` / `2.32.4`。
+- 评测三指标写 `docs/eval-verdict.json`：93,295 / 1.0 / 0.8749 / 0.0；覆盖写 27,162 / 13,934；PR 写 `GHSA-9hjg-9r4m-mvj7` / `CVE-2024-47081` / `2.32.4`。
 - 官方 ideas 库 385 篇（非 180）。
 - 全片只使用上方主线口径，不出现任何早期定位措辞。
 - 不声称"原创 SCA"；只声称合并前的声明窗口与图多跳判定。

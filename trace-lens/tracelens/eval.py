@@ -116,7 +116,16 @@ def run(data: Path, passport: dict[str, Any], limit: int | None = None) -> dict[
                 break
             row = json.loads(line)
             seen += 1
-            version = str(row.get("constraint_resolved_version") or row.get("version") or "")
+            # Fall back to the real installed version that PinTrace resolved
+            # when the declaration carries no explicit constraint. This is a
+            # real upstream field, not an inferred pin: it is the version the
+            # agent actually had in its environment.
+            version = str(
+                row.get("constraint_resolved_version")
+                or row.get("version")
+                or row.get("resolved_version")
+                or ""
+            )
             raw_ids = row.get("osv_ids") or []
             if raw_ids:
                 seen_with_raw_id += 1
@@ -220,9 +229,11 @@ def run(data: Path, passport: dict[str, Any], limit: int | None = None) -> dict[
             "Ground truth is PinTrace osv_ids mapped into the committed OSV full "
             "passport. Every false negative is attributed to exactly one bucket: "
             "fn_no_indexed_range (upstream id absent from the committed passport, "
-            "so no real range exists to decide from), fn_extractor_miss (no resolved "
-            "version captured upstream), fn_range_boundary (real OSV range genuinely "
-            "does not include that version). None is silently dropped. Precision "
+            "so no real range exists to decide from), fn_extractor_miss (neither an "
+            "explicit constraint nor a real resolved version captured upstream), "
+            "fn_range_boundary (a real version from the declaration or the real "
+            "resolver, but the real OSV range genuinely excludes it). None is "
+            "silently dropped. Precision "
             "is measured against OSV real ranges, not hand-labelled positives."
         ),
     }

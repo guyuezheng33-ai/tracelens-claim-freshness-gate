@@ -74,12 +74,12 @@
     "single_scenario_graph": {
       "nodes": 19,
       "relationships": 19,
-      "store_sha256": "4cd27a48eac4a3cbd7242bd1076ad9e11d50c833ef8f447e87b224e3a9c10e15"
+      "store_sha256": "8802a6d60cc2f765e84cab1bd958d11cb8eb031bc6163765a6f606dcf00cacf3"
     },
     "batch_graph": {
       "nodes": 162,
       "relationships": 175,
-      "store_sha256": "f6ac33c18bb4cb6a06f3ef9b7f80d25ffe5e8a1a06963f0ccf1b1ff2ea0b6a74"
+      "store_sha256": "79b497525bd749e8a14b5e8d6d5164666e31acbb5aba58e8ead039654e800ba9"
     },
     "osv_graph": {
       "nodes": 11023,
@@ -98,21 +98,21 @@
     "large_scale_eval": {
       "rows": 93295,
       "confusion": {
-        "tp": 12490,
+        "tp": 17973,
         "fp": 0,
         "tn": 72751,
-        "fn": 8054
+        "fn": 2571
       },
       "metrics": {
         "precision": 1.0,
-        "recall": 0.608,
-        "f1": 0.7562,
+        "recall": 0.8749,
+        "f1": 0.9333,
         "fpr": 0.0
       },
       "fn_breakdown": {
         "fn_no_indexed_range": 0,
-        "fn_range_boundary": 887,
-        "fn_extractor_miss": 7167
+        "fn_range_boundary": 2571,
+        "fn_extractor_miss": 0
       },
       "reproducible_this_run": true
     },
@@ -128,7 +128,7 @@
     },
     "published_path_hits": [],
     "full_suite_tests_passed": 214,
-    "verification_log": "logs\\award-verify-20261204T173032.log",
+    "verification_log": "logs\\award-verify-20261204T194327.log",
     "real_cases": {
       "count": 9,
       "nature": "real-agent-text",
