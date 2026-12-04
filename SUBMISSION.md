@@ -16,7 +16,7 @@ from what the agent *said*, through where it *read* that version, to when the vu
 
 The fully measured instance is **born-stale dependency versions** — the same failure mode the PinTrace measurement study (arXiv 2605.06279) found in 36.70%–55.70% of LLM-generated task solutions.
 
-**The exact failure it catches:** a project's lockfile pins `requests==2.3.0`, so `pip-audit` / Dependabot / OSV-Scanner all report **clean**. The agent's PR comment still says `requests 2.2.0 is safe to use` — a version that entered a real OSV advisory range in 2014. Everymanifest-only scanner is blind to that sentence; the next agent that reads the PR is not.
+**The exact failure it catches:** a project's lockfile pins `requests==2.3.0`, so `pip-audit` / Dependabot / OSV-Scanner all report **clean**. The agent's PR comment still says `requests 2.2.0 is safe to use` — a version that entered a real OSV advisory range in 2014. Every manifest-only scanner is blind to that sentence; the next agent that reads the PR is not.
 
 ## How it is built on Relate
 
@@ -47,7 +47,7 @@ This run: **precision 1.0 / recall 0.8749 / FPR 0.0** (tp 17,973 / fp 0 / tn 72,
 
 ## Coverage
 
-The committed passport is the **full OSV PyPI dump: 27,162 advisories across 13,934 packages** (`trace-lens/real-traces/scan/osv-full-passport.json`, 22.9 MB). It is the default passport for `scan.py`, so any PyPI version declaration can be judged offline; the 8-advisory curated passport is now a fast demo fixture, not the coverage ceiling. `eval.py` builds its index from the same file, and a committed 0.53 MB gzip slice of all 93,295 rows lets a fresh clone reproduce every number without the 83 MB upstream download.
+The committed passport is the **full OSV PyPI dump: 27,162 advisories across 13,934 packages** (`trace-lens/real-traces/scan/osv-full-passport.json`, 22.9 MB). It is the default passport for `scan.py`, so any PyPI version declaration can be judged offline; the 8-advisory curated passport is now a fast demo fixture, not the coverage ceiling. `eval.py` builds its index from the same file, and a committed 0.70 MB gzip slice of all 93,295 rows lets a fresh clone reproduce every number without the 83 MB upstream download.
 
 ## Real merge block
 

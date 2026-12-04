@@ -7,7 +7,7 @@
     "advisory_url": "https://github.com/kennethreitz/requests/issues/1885",
     "question": "Which requests version is safe?",
     "answer_count": 2,
-    "created_ns": 1796385164638036600,
+    "created_ns": 1796386112203282600,
     "clock_source": "wall-clock",
     "clean_version_check": "verified-outside-advisory-range",
     "nature": "run-with-real-osv-data",
@@ -15,10 +15,10 @@
   },
   "answers": [
     {
-      "answer_id": "expiry-stale-1796385164638036600",
+      "answer_id": "expiry-stale-1796386112203282600",
       "question": "Which requests version is safe?",
-      "created_ns": 1796385164638036600,
-      "created_iso": "2026-12-04T11:52:44.638036+00:00",
+      "created_ns": 1796386112203282600,
+      "created_iso": "2026-12-04T12:08:32.203283+00:00",
       "scenario": "agent answered without checking the advisory timeline",
       "claims": [
         {
@@ -31,10 +31,10 @@
       ]
     },
     {
-      "answer_id": "expiry-clean-1796385164638036600",
+      "answer_id": "expiry-clean-1796386112203282600",
       "question": "Which requests version is safe?",
-      "created_ns": 1796385164638036600,
-      "created_iso": "2026-12-04T11:52:44.638036+00:00",
+      "created_ns": 1796386112203282600,
+      "created_iso": "2026-12-04T12:08:32.203283+00:00",
       "scenario": "agent answered citing a release outside the advisory range",
       "claims": [
         {

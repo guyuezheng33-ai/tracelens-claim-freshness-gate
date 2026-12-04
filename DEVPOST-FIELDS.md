@@ -1,7 +1,8 @@
 # Devpost 提交字段（可直接复制粘贴）
 
-> 用法：打开提交页后，把下面每个字段的正文原样粘到对应输入框。`<...>` 占位符在拿到实际链接/视频后替换。
-> 仓库已建好并公开：https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate （topic `relate` 已加）。下面所有 `<REPO_URL>` 用这个地址替换。
+> 每个 `##` 标题下面的正文就是对应输入框的内容，已内联 `SUBMISSION.md` 的实测段落，不需要再回源文件拼接。
+> 仓库已公开：https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate （topic `relate` 已加）。
+> 唯一仍需本人操作的是把视频文件上传到公开视频站，并把公开链接粘贴到下方 Demo video 字段、SUBMISSION.md 与 owner_work.json。
 
 ## Title
 
@@ -9,15 +10,59 @@ TraceLens — Claim Freshness Gate
 
 ## Tagline / short description
 
-The lockfile is clean. The sentence is not. TraceLens walks a Relate graph to block coding-agent advice that was already stale when it was written.
+A coding agent's dependency advice was correct when it was written and stale when you read it. TraceLens walks a Relate graph from the claim to the fact's own clock and blocks the sentence before it becomes a lockfile change.
 
 ## Description / About the project
 
-（粘贴 SUBMISSION.md 的 `## What it does` + `## How it is built on Relate` + `## Real data, not a toy` 三段全文；不要删数字。）
+TraceLens is a pre-merge **claim-freshness gate** for coding agents. Before an agent's answer is trusted, TraceLens walks a connected graph
+
+`Span → Span → Source → PkgVersion ← Advisory → Alias → Ref`
+
+from what the agent *said*, through where it *read* that version, to when the vulnerability *actually became public*. If the advice was already stale at the moment it was written, the merge is blocked with the public advisory URL and the version to pin instead.
+
+The fully measured instance is **born-stale dependency versions** — the same failure mode the PinTrace measurement study (arXiv 2605.06279) found in 36.70%–55.70% of LLM-generated task solutions.
+
+**The exact failure it catches:** a project's lockfile pins `requests==2.3.0`, so `pip-audit` / Dependabot / OSV-Scanner all report **clean**. The agent's PR comment still says `requests 2.2.0 is safe to use` — a version that entered a real OSV advisory range in 2014. Every manifest-only scanner is blind to that sentence; the next agent that reads the PR is not.
+
+- **One persisted graph, four stores.** Single scenario (19 nodes / 19 relationships), batch audit (162 / 175), cross-answer convergence (269 / 296), and the full real OSV graph (11,023 / 50,952 / 873 vulnerabilities). The audit graph shares Alias/Ref identity keys with the OSV graph.
+- **Q6 provenance path** is variable-length and data-driven: **111 real paths over 8 declarations, 4–6 hops**, continued through `Advisory → Alias → Ref`. Not a fixed template.
+- **Q7 hop-level time audit** carries a real clock per hop; the first stale hop is 4,421.06 days after publication, while the source document itself predates the advisory by 365 days.
+- **Q8 declaration drift** joins the cited version, the lockfile pin and the advisory timeline, and resolves CVE/PYSEC aliases in the same query.
+- **Q9/Q10** are graph-native aggregates on 22 merged answers from 10 models: cross-model convergence (three models independently cite the same born-stale `requests==2.2.0`) and advisory blast radius (one pillow advisory turns 5 answers from 5 models stale at once).
+- **Q11 fixpoint rule reasoning.** Four Datalog-style rules (source predates advisory → retrieval after publication → recursive propagation up the span tree → answer born-stale, guarded by the exact cited version) iterate to a **fixpoint: 40 derived facts, 2 iterations**, every fact carrying rule + premises. The derived set is cross-checked against the independent Cypher Q8 computation. Then **R5 solves a minimum set cover** over producer→stale-source paths and **R6 verifies the plan blocks every derived answer**: 8 independent review chains need 8 cuts, but a **shared collector needs one cut to cover all 8 answers**. A per-answer boolean cannot express "fix the collection layer once" — this is constrained optimisation on the graph.
+
+- 8 real OSV advisories → 8 real model-output declarations → **8 `BLOCK_MERGE_TEXT`**, with the SCA control clean on all 8 pins.
+- 9 real model outputs (6 packages) and 5 real public Stack Overflow cases also blocked.
+- **A real public catch, packaged verbatim:** PinTrace `direct_dependencies.jsonl` line 146 (`BigCodeBench/81`, `MiniMax-M2.5`, `from flask import Flask  # VERSION=2.3.0`) is blocked against `GHSA-4grg-w6v8-c28g` with its `CVE-2025-47278` alias chain, reproducible offline in `trace-lens/public-catches/catch-001-minimax-flask-230/`.
+- Falsifiable, not constant-true: holding the advisory and version fixed and only moving the answer clock flips the verdict — a 2013 answer is clean, a 2026 answer is born-stale.
+- **216 regression tests** in this run, 26 evidence checks PASS, four graph exports PASS, all offline after `pip install`.
+
+The gate was evaluated on **93,295** real PinTrace dependency declarations, offline, against **real OSV affected ranges** — not a hand-labelled positive list. One command reproduces the committed verdict:
+
+```bash
+cd trace-lens && python -m tracelens.eval --out docs/eval-verdict.json
+```
+
+This run: **precision 1.0 / recall 0.8749 / FPR 0.0** (tp 17,973 / fp 0 / tn 72,751 / fn 2,571). Every false negative is attributed to exactly one measured bucket: all 2,571 are genuine upstream-label / real-range boundaries — a real installed version exists, but the real OSV affected range excludes it; the other two buckets are empty after identity and version recovery (`docs/eval-verdict.json`, `fn_breakdown`; 25 deduplicated samples per non-empty bucket in `docs/eval-fn-samples.md`). Three audited rounds are recorded in `docs/eval-history.json`: recall 0.7647 was an unsound baseline where an absent version was parsed as version zero and matched `introduced: 0` ranges (3,228 claims that were never made); fixing that produced 0.6080; adding the real upstream `resolved_version` field — the version PinTrace's resolver actually installed — recovered 5,483 false negatives into true positives and produced the published 0.8749, with precision still 1.0 and FPR still 0.0. A manifest-only SCA control is reported separately: it sees the clean resolved pin and has no input surface for the agent's sentence.
+
+The committed passport is the **full OSV PyPI dump: 27,162 advisories across 13,934 packages** (`trace-lens/real-traces/scan/osv-full-passport.json`, 22.9 MB). It is the default passport for `scan.py`, so any PyPI version declaration can be judged offline; the 8-advisory curated passport is now a fast demo fixture, not the coverage ceiling. `eval.py` builds its index from the same file, and a committed 0.70 MB gzip slice of all 93,295 rows lets a fresh clone reproduce every number without the 83 MB upstream download.
+
+The gate runs on a real repository. [Demo PR #1](https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/pull/1) contains the sentence `requests 2.28.2 is safe to use`; the GitHub Actions bot posted a blocking review comment citing advisory [GHSA-9hjg-9r4m-mvj7](https://github.com/psf/requests/security/advisories/GHSA-9hjg-9r4m-mvj7), its cross-database aliases `PYSEC-2026-1872` / `CVE-2024-47081`, and the version to pin (`2.32.4`). The gate reads **PR text only — it never executes PR code**. The offline fixture in `trace-lens/docs/pr-gate/` reproduces the same block with one command.
+
+- The cases are captured real model outputs, not paying customers; the lockfile pins are scenario configuration (set to each advisory's fixed version). This is stated in the evidence pack rather than papered over.
+- Award readiness requires real calibration against the same cohort; that is not claimed until the official results are published.
+
+- Extend the freshness clock from dependency versions to other agent-claimed facts (API contracts, config defaults) on the same graph machinery.
+- Ship the gate as a reusable PR-review action beyond this demonstration repository.
 
 ## How it uses Relate
 
-（粘贴 SUBMISSION.md 的 `## How it is built on Relate` 全文——这段直接回答官方 README 模板的 "how are you using Relate, and why"。）
+- **One persisted graph, four stores.** Single scenario (19 nodes / 19 relationships), batch audit (162 / 175), cross-answer convergence (269 / 296), and the full real OSV graph (11,023 / 50,952 / 873 vulnerabilities). The audit graph shares Alias/Ref identity keys with the OSV graph.
+- **Q6 provenance path** is variable-length and data-driven: **111 real paths over 8 declarations, 4–6 hops**, continued through `Advisory → Alias → Ref`. Not a fixed template.
+- **Q7 hop-level time audit** carries a real clock per hop; the first stale hop is 4,421.06 days after publication, while the source document itself predates the advisory by 365 days.
+- **Q8 declaration drift** joins the cited version, the lockfile pin and the advisory timeline, and resolves CVE/PYSEC aliases in the same query.
+- **Q9/Q10** are graph-native aggregates on 22 merged answers from 10 models: cross-model convergence (three models independently cite the same born-stale `requests==2.2.0`) and advisory blast radius (one pillow advisory turns 5 answers from 5 models stale at once).
+- **Q11 fixpoint rule reasoning.** Four Datalog-style rules (source predates advisory → retrieval after publication → recursive propagation up the span tree → answer born-stale, guarded by the exact cited version) iterate to a **fixpoint: 40 derived facts, 2 iterations**, every fact carrying rule + premises. The derived set is cross-checked against the independent Cypher Q8 computation. Then **R5 solves a minimum set cover** over producer→stale-source paths and **R6 verifies the plan blocks every derived answer**: 8 independent review chains need 8 cuts, but a **shared collector needs one cut to cover all 8 answers**. A per-answer boolean cannot express "fix the collection layer once" — this is constrained optimisation on the graph.
 
 ## Setup and run（贴在 Description 末尾或 "Try it out" 说明里）
 
@@ -26,16 +71,16 @@ git clone https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate.git
 cd tracelens-claim-freshness-gate/trace-lens
 python -m pip install -e ".[dev]"
 python -m tracelens.scan --text real-traces/scan/pr-answer.txt --lockfile real-traces/scan/requirements.lock --passport real-traces/scan/osv-batch-passport.json --store real-traces/scan/scan.rl --out docs/scan-verdict.json
+python -m tracelens.eval --out docs/eval-verdict.json
 ```
 
-Explore the graph in the browser (zero install): https://guyuezheng33-ai.github.io/tracelens-claim-freshness-gate/
-Or double-click `trace-lens/docs/graph-explorer.html` — it opens offline with four persisted stores (single-file mode). No server, no API key, no signup.
+零安装在线图：https://guyuezheng33-ai.github.io/tracelens-claim-freshness-gate/
+离线副本：双击 `trace-lens/docs/graph-explorer.html`，四张持久化 store 直接在浏览器里查；无服务器、无 API key、无注册。
 
 ## Demo video
 
 视频文件已生成：`trace-lens/demo/tracelens-demo.mp4`（110 秒，1600×900，H.264，由 `python demo/make_video.py` 从本轮真实产物重建）。
-
-提交时把该文件上传到 YouTube/Vimeo 并粘贴公开链接；同时把链接写回 SUBMISSION.md 和 owner_work.json 的 demo_video.evidence。英文逐字口播稿在 `trace-lens/demo/shotlist.md`，视频内已含全部关键画面与字幕。
+上传 YouTube/Vimeo 后把公开链接粘贴到这里，同时写回 `SUBMISSION.md` 与 `owner_work.json` 的 `demo_video.evidence`。英文逐字口播稿在 `trace-lens/demo/shotlist.md`；成片已含全部关键画面与字幕。
 
 ## GitHub URL
 
@@ -47,7 +92,13 @@ Python, Relate (embedded single-file store), Cypher, MCP, Datalog-style rule rea
 
 ## AI and third-party disclosure
 
-（粘贴 SUBMISSION.md 的 `## AI use disclosure` 全文——官方规则 §3/§4 要求申报，这段已经写好。）
+Required by Official Rules Sections 3 and 4. Stated plainly so judges can verify it.
+
+- **AI coding tools** were used substantially for implementation, tests, documentation and submission copy. The human author reviewed, ran and corrected every committed command and result; all reported numbers were produced by executing the committed code, not generated by a model.
+- **The model outputs analysed by TraceLens are research data, not generated submission content.** They are captured verbatim from public sources (PinTrace `direct_dependencies.jsonl` and Stack Overflow) and are the *input* the tool audits. Each is attributed to its source package/model in `trace-lens/real-cases/` and `trace-lens/public-catches/`.
+- **Licensing.** Third-party data: OSV advisories and PinTrace outputs are used under their public availability; the full list of upstream URLs is in each case's `source.json`. Relate and its platform package are Apache-2.0. No paid image, video or music assets are used.
+- **No runtime AI call in the gate.** The core path — `scan`, `eval`, graph queries and the explorer — runs offline with no API key and no model call. The guardrail's explanation text and the MCP JSON-RPC transcript are **optional real model-call demonstrations**, not the decision maker: each call carries a receipt with `request_sha256`, `response_sha256`, `latency_ms`, model id and status (`trace-lens/real-traces/guardrail-run.json`, `trace-lens/docs/mcp-transcript.jsonl`). A model may write the explanation; it cannot override a graph rejection (`model_cannot_release_rejected_claim: true`).
+- **Demo video** is built from this run's real artefacts by the committed `demo/make_video.py`: headless captures of the shipped graph explorer and GitHub PR #1, plus frames that print figures read directly from the verdict files. No cloned voice or third-party media is used; the English narration script is in `demo/shotlist.md`.
 
 ## Screenshots / assets
 
@@ -56,15 +107,16 @@ Python, Relate (embedded single-file store), Cypher, MCP, Datalog-style rule rea
 - `trace-lens/docs/assets/clean-vs-block.png`（同一项目：SCA CLEAN vs TraceLens BLOCK）
 - `trace-lens/docs/assets/q6-path.gif`（真实 Q6 路径逐跳点亮）
 - `trace-lens/docs/assets/devpost-thumbnail.png`（真实数字缩略图）
+- `trace-lens/demo/tracelens-demo.mp4`（110 秒成片）
 
-以上资产由 `python -m tracelens.assets` 从已提交的 verdict 文件生成，无示意图。
+以上资产由 `python -m tracelens.assets` 与 `python demo/make_video.py` 从已提交的 verdict 文件生成，无示意图。
 
 ## 提交前自检（官方 Requirements 逐条）
 
-- [ ] 项目描述写了 use case 和"什么连接什么"
+- [x] 项目描述写了 use case 和"什么连接什么"（见上方 Description 全文）
 - [x] Public GitHub repo + README（已建并推送）
-- [x] topic `relate`（已加，`relate-neo4j-hackathon` 被 GitHub topic 目录拒绝，官方仅建议非必需）
-- [ ] 持久化 Relate store 在仓库里（`trace-lens/real-traces/**/*.rl`，已入仓）
-- [ ] 可运行代码，Relate 真的在跑（216 测试 + scan CLI，已备）
-- [ ] 1–2 分钟演示视频（待你录制上传）
-- [ ] AI 使用申报（已写好，待粘贴）
+- [x] topic `relate`（已加；`relate-neo4j-hackathon` 被 GitHub topic 目录拒绝，官方仅建议非必需）
+- [x] 持久化 Relate store 在仓库里（`trace-lens/real-traces/**/*.rl`，已入仓）
+- [x] 可运行代码，Relate 真的在跑（216 测试 + scan CLI，三 OS CI 全绿）
+- [x] 1–2 分钟演示视频文件（110 秒成片已生成；公开视频链接需本人上传后回填）
+- [x] AI 使用申报（已写好，上方全文可直接粘贴）

@@ -1,8 +1,8 @@
 {
   "stale": [
     {
-      "answer_id": "expiry-stale-1796385164638036600",
-      "created_ns": 1796385164638036600,
+      "answer_id": "expiry-stale-1796386112203282600",
+      "created_ns": 1796386112203282600,
       "claim_id": "expiry-claim-stale",
       "claim_text": "requests 2.2.0 is safe to use",
       "package": "requests",
@@ -11,12 +11,12 @@
       "published_ns": 1413384900000000000,
       "fix_available_ns": -1,
       "advisory_url": "https://github.com/kennethreitz/requests/issues/1885",
-      "late_ns": 383000264638036600
+      "late_ns": 383001212203282600
     }
   ],
   "clean": [
     {
-      "answer_id": "expiry-clean-1796385164638036600",
+      "answer_id": "expiry-clean-1796386112203282600",
       "claim_id": "expiry-claim-clean",
       "package": "requests",
       "version": "2.3.0"

@@ -363,8 +363,9 @@ def to_markdown(doc: dict[str, Any]) -> str:
          m["large_scale_eval"]["metrics"]["precision"],
          m["large_scale_eval"]["metrics"]["recall"],
          m["large_scale_eval"]["metrics"]["fpr"]),
-        "| 全量 OSV PyPI 覆盖（advisory / 包） | %d / %d |" %
-        (m["full_passport"]["advisories"], m["full_passport"]["packages"]),
+        "| 全量 OSV PyPI 覆盖（advisory / 包） | %s / %s |" %
+        (format(m["full_passport"]["advisories"], ","),
+         format(m["full_passport"]["packages"], ",")),
         "| PR#1 真实门禁（判定 / advisory / 应 pin） | %s / %s / %s |" %
         (m["pr_gate"]["verdict"], m["pr_gate"]["advisory"], m["pr_gate"]["pinned"]),
         "| 文本版本声明 / 自动建图场景 | %d / %d |" %

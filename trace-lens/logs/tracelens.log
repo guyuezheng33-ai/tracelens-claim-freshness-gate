@@ -82,3 +82,73 @@
 {"cmd": "report", "event": "cli_done", "ts": "2026-12-04T12:03:33+00:00"}
 {"cmd": "judge", "event": "cli_start", "store": "store/demo-run.rl", "ts": "2026-12-04T12:03:33+00:00"}
 {"cmd": "judge", "event": "cli_done", "ts": "2026-12-04T12:03:33+00:00"}
+{"cmd": "import", "event": "cli_start", "store": "from-otlp.rl", "ts": "2026-12-04T12:07:05+00:00"}
+{"cmd": "import", "event": "cli_done", "ts": "2026-12-04T12:07:05+00:00"}
+{"cmd": "judge", "event": "cli_start", "store": "from-otlp.rl", "ts": "2026-12-04T12:07:06+00:00"}
+{"cmd": "judge", "event": "cli_done", "ts": "2026-12-04T12:07:06+00:00"}
+{"cmd": "query", "event": "cli_start", "store": "store/demo-run.rl", "ts": "2026-12-04T12:07:08+00:00"}
+{"cmd": "query", "event": "cli_done", "ts": "2026-12-04T12:07:08+00:00"}
+{"cmd": "judge", "event": "cli_start", "store": "store/demo-run.rl", "ts": "2026-12-04T12:07:08+00:00"}
+{"cmd": "judge", "event": "cli_done", "ts": "2026-12-04T12:07:08+00:00"}
+{"cmd": "report", "event": "cli_start", "store": "store/demo-run.rl", "ts": "2026-12-04T12:07:09+00:00"}
+{"cmd": "report", "event": "cli_done", "ts": "2026-12-04T12:07:09+00:00"}
+{"cmd": "report", "event": "cli_start", "store": "store/demo-run.rl", "ts": "2026-12-04T12:07:09+00:00"}
+{"cmd": "report", "event": "cli_done", "ts": "2026-12-04T12:07:09+00:00"}
+{"cmd": "judge", "event": "cli_start", "store": "store/demo-run.rl", "ts": "2026-12-04T12:07:10+00:00"}
+{"cmd": "judge", "event": "cli_done", "ts": "2026-12-04T12:07:10+00:00"}
+{"cmd": "import", "event": "cli_start", "store": "from-otlp.rl", "ts": "2026-12-04T12:07:29+00:00"}
+{"cmd": "import", "event": "cli_done", "ts": "2026-12-04T12:07:30+00:00"}
+{"cmd": "judge", "event": "cli_start", "store": "from-otlp.rl", "ts": "2026-12-04T12:07:30+00:00"}
+{"cmd": "judge", "event": "cli_done", "ts": "2026-12-04T12:07:30+00:00"}
+{"cmd": "query", "event": "cli_start", "store": "store/demo-run.rl", "ts": "2026-12-04T12:07:32+00:00"}
+{"cmd": "query", "event": "cli_done", "ts": "2026-12-04T12:07:32+00:00"}
+{"cmd": "judge", "event": "cli_start", "store": "store/demo-run.rl", "ts": "2026-12-04T12:07:32+00:00"}
+{"cmd": "judge", "event": "cli_done", "ts": "2026-12-04T12:07:32+00:00"}
+{"cmd": "report", "event": "cli_start", "store": "store/demo-run.rl", "ts": "2026-12-04T12:07:33+00:00"}
+{"cmd": "report", "event": "cli_done", "ts": "2026-12-04T12:07:33+00:00"}
+{"cmd": "report", "event": "cli_start", "store": "store/demo-run.rl", "ts": "2026-12-04T12:07:33+00:00"}
+{"cmd": "report", "event": "cli_done", "ts": "2026-12-04T12:07:33+00:00"}
+{"cmd": "judge", "event": "cli_start", "store": "store/demo-run.rl", "ts": "2026-12-04T12:07:33+00:00"}
+{"cmd": "judge", "event": "cli_done", "ts": "2026-12-04T12:07:33+00:00"}
+{"cmd": "import", "event": "cli_start", "store": "from-otlp.rl", "ts": "2026-12-04T12:09:03+00:00"}
+{"cmd": "import", "event": "cli_done", "ts": "2026-12-04T12:09:03+00:00"}
+{"cmd": "judge", "event": "cli_start", "store": "from-otlp.rl", "ts": "2026-12-04T12:09:03+00:00"}
+{"cmd": "judge", "event": "cli_done", "ts": "2026-12-04T12:09:03+00:00"}
+{"cmd": "query", "event": "cli_start", "store": "store/demo-run.rl", "ts": "2026-12-04T12:09:06+00:00"}
+{"cmd": "query", "event": "cli_done", "ts": "2026-12-04T12:09:06+00:00"}
+{"cmd": "judge", "event": "cli_start", "store": "store/demo-run.rl", "ts": "2026-12-04T12:09:06+00:00"}
+{"cmd": "judge", "event": "cli_done", "ts": "2026-12-04T12:09:06+00:00"}
+{"cmd": "report", "event": "cli_start", "store": "store/demo-run.rl", "ts": "2026-12-04T12:09:07+00:00"}
+{"cmd": "report", "event": "cli_done", "ts": "2026-12-04T12:09:07+00:00"}
+{"cmd": "report", "event": "cli_start", "store": "store/demo-run.rl", "ts": "2026-12-04T12:09:07+00:00"}
+{"cmd": "report", "event": "cli_done", "ts": "2026-12-04T12:09:07+00:00"}
+{"cmd": "judge", "event": "cli_start", "store": "store/demo-run.rl", "ts": "2026-12-04T12:09:07+00:00"}
+{"cmd": "judge", "event": "cli_done", "ts": "2026-12-04T12:09:07+00:00"}
+{"cmd": "import", "event": "cli_start", "store": "from-otlp.rl", "ts": "2026-12-04T12:09:41+00:00"}
+{"cmd": "import", "event": "cli_done", "ts": "2026-12-04T12:09:41+00:00"}
+{"cmd": "judge", "event": "cli_start", "store": "from-otlp.rl", "ts": "2026-12-04T12:09:41+00:00"}
+{"cmd": "judge", "event": "cli_done", "ts": "2026-12-04T12:09:41+00:00"}
+{"cmd": "query", "event": "cli_start", "store": "store/demo-run.rl", "ts": "2026-12-04T12:09:43+00:00"}
+{"cmd": "query", "event": "cli_done", "ts": "2026-12-04T12:09:43+00:00"}
+{"cmd": "judge", "event": "cli_start", "store": "store/demo-run.rl", "ts": "2026-12-04T12:09:44+00:00"}
+{"cmd": "judge", "event": "cli_done", "ts": "2026-12-04T12:09:44+00:00"}
+{"cmd": "report", "event": "cli_start", "store": "store/demo-run.rl", "ts": "2026-12-04T12:09:44+00:00"}
+{"cmd": "report", "event": "cli_done", "ts": "2026-12-04T12:09:44+00:00"}
+{"cmd": "report", "event": "cli_start", "store": "store/demo-run.rl", "ts": "2026-12-04T12:09:45+00:00"}
+{"cmd": "report", "event": "cli_done", "ts": "2026-12-04T12:09:45+00:00"}
+{"cmd": "judge", "event": "cli_start", "store": "store/demo-run.rl", "ts": "2026-12-04T12:09:45+00:00"}
+{"cmd": "judge", "event": "cli_done", "ts": "2026-12-04T12:09:45+00:00"}
+{"cmd": "import", "event": "cli_start", "store": "from-otlp.rl", "ts": "2026-12-04T12:10:05+00:00"}
+{"cmd": "import", "event": "cli_done", "ts": "2026-12-04T12:10:05+00:00"}
+{"cmd": "judge", "event": "cli_start", "store": "from-otlp.rl", "ts": "2026-12-04T12:10:05+00:00"}
+{"cmd": "judge", "event": "cli_done", "ts": "2026-12-04T12:10:06+00:00"}
+{"cmd": "query", "event": "cli_start", "store": "store/demo-run.rl", "ts": "2026-12-04T12:10:08+00:00"}
+{"cmd": "query", "event": "cli_done", "ts": "2026-12-04T12:10:08+00:00"}
+{"cmd": "judge", "event": "cli_start", "store": "store/demo-run.rl", "ts": "2026-12-04T12:10:08+00:00"}
+{"cmd": "judge", "event": "cli_done", "ts": "2026-12-04T12:10:08+00:00"}
+{"cmd": "report", "event": "cli_start", "store": "store/demo-run.rl", "ts": "2026-12-04T12:10:08+00:00"}
+{"cmd": "report", "event": "cli_done", "ts": "2026-12-04T12:10:08+00:00"}
+{"cmd": "report", "event": "cli_start", "store": "store/demo-run.rl", "ts": "2026-12-04T12:10:09+00:00"}
+{"cmd": "report", "event": "cli_done", "ts": "2026-12-04T12:10:09+00:00"}
+{"cmd": "judge", "event": "cli_start", "store": "store/demo-run.rl", "ts": "2026-12-04T12:10:09+00:00"}
+{"cmd": "judge", "event": "cli_done", "ts": "2026-12-04T12:10:09+00:00"}
