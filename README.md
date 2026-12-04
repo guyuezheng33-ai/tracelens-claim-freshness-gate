@@ -10,7 +10,9 @@
 | 真实 OSV 公告 | 8 条批量 + 873 漏洞全量图（11,023 节点 / 50,952 边） |
 | 图查询 | Q6–Q11；变长溯源 111 条路径（4–6 跳）、规则不动点 40 事实 / 2 轮 |
 | 真实输入 | 8 模型输出 + 5 Stack Overflow 问答 + 9 PinTrace 输出，全部 `BLOCK_MERGE_TEXT` |
-| 大规模实测 | PinTrace **93,295 行**：precision **1.0**、recall **0.765**、FPR **0.0**（对照 OSV 真实 ranges） |
+| 大规模实测 | PinTrace **93,295 行**：precision **1.0**、recall **0.608**、FPR **0.0**（对照 OSV 真实 ranges） |
+
+本轮 recall 从 0.7647 修订为 0.608：修正了「空版本被当作版本 0」造成的 3,228 条虚假命中，再用真实 CVE 别名补全恢复 7 条（0.6076 → 0.6080）；precision 与 FPR 未退化，逐类样本见 `trace-lens/docs/eval-fn-samples.md`，逐轮记录见 `trace-lens/docs/eval-history.json`。
 | 覆盖范围 | 全量 OSV PyPI passport：**27,162 advisory / 13,934 包**，任意 PyPI 声明可离线判 |
 | 在线图 | [浏览器直接探索 11k 节点 OSV 图](https://guyuezheng33-ai.github.io/tracelens-claim-freshness-gate/)（零安装）；离线版双击 `trace-lens/docs/graph-explorer.html` |
 

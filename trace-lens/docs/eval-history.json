@@ -1,0 +1,36 @@
+[
+  {
+    "round": "r0_baseline",
+    "config": "empty version parsed as (0,); osv-id index only",
+    "rows": 93295,
+    "confusion": {
+      "tp": 15711,
+      "fp": 0,
+      "tn": 72751,
+      "fn": 4833
+    },
+    "metrics": {
+      "precision": 1.0,
+      "recall": 0.7647,
+      "f1": 0.8667,
+      "fpr": 0.0
+    }
+  },
+  {
+    "round": "r1_corrected_and_alias",
+    "config": "empty version rejected; osv-id + CVE alias identity recovery",
+    "rows": 93295,
+    "confusion": {
+      "tp": 12490,
+      "fp": 0,
+      "tn": 72751,
+      "fn": 8054
+    },
+    "metrics": {
+      "precision": 1.0,
+      "recall": 0.608,
+      "f1": 0.7562,
+      "fpr": 0.0
+    }
+  }
+]

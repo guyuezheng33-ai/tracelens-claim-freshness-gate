@@ -27,6 +27,9 @@ def test_exact_range_decision_rejects_degenerate_cases():
     many = ranges + [{"package": "pkg", "events": [
         {"introduced": "3.0"}, {"fixed": "4.0"}]}]
     assert version_in_ranges("2.5", many) is False
+    # No declared version is not version zero: it must never match a range.
+    assert version_in_ranges("", ranges) is False
+    assert version_in_ranges("   ", ranges) is False
 
 
 def test_full_evaluation_is_falsifiable_and_clean():
@@ -57,7 +60,7 @@ def test_confusion_buckets_and_recall_denominator_are_self_consistent():
     assert sum(result["fn_breakdown"].values()) == c["fn"]
     assert all(result["self_consistency"][k] for k in (
         "confusion_sums_to_rows", "fn_breakdown_sums_to_fn",
-        "indexed_plus_no_indexed_equals_raw", "tp_plus_fn_equals_raw"))
+        "indexed_plus_alias_plus_unresolvable_equals_raw", "tp_plus_fn_equals_raw"))
 
 
 def test_committed_verdict_matches_this_round_recompute():

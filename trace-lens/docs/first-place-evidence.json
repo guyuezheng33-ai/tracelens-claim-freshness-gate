@@ -98,21 +98,21 @@
     "large_scale_eval": {
       "rows": 93295,
       "confusion": {
-        "tp": 15711,
+        "tp": 12490,
         "fp": 0,
         "tn": 72751,
-        "fn": 4833
+        "fn": 8054
       },
       "metrics": {
         "precision": 1.0,
-        "recall": 0.7647,
-        "f1": 0.8667,
+        "recall": 0.608,
+        "f1": 0.7562,
         "fpr": 0.0
       },
       "fn_breakdown": {
-        "fn_no_indexed_range": 7,
+        "fn_no_indexed_range": 0,
         "fn_range_boundary": 887,
-        "fn_extractor_miss": 3939
+        "fn_extractor_miss": 7167
       },
       "reproducible_this_run": true
     },

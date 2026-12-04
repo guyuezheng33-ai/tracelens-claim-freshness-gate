@@ -30,7 +30,14 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def version_in_ranges(version: str, ranges: list[dict[str, Any]]) -> bool:
-    """Exact decision from real ECOSYSTEM/SEMVER events, no approximation."""
+    """Exact decision from real ECOSYSTEM/SEMVER events, no approximation.
+
+    An absent version is NOT version zero. Without this guard, a row with no
+    captured declaration matched every ``introduced: 0`` range and was counted
+    as a true positive, inflating recall with a claim that was never made.
+    """
+    if not version or not str(version).strip():
+        return False
     try:
         v = parse_version(version)
     except Exception:  # noqa: BLE001 - malformed upstream version is not affected
@@ -97,6 +104,7 @@ def run(data: Path, passport: dict[str, Any], limit: int | None = None) -> dict[
     models: dict[str, dict[str, int]] = {}
     seen = 0
     skipped_no_id = 0
+    alias_recovered = 0
     seen_with_raw_id = 0
     fn_no_indexed_range = 0
     fn_range_boundary = 0
@@ -115,7 +123,18 @@ def run(data: Path, passport: dict[str, Any], limit: int | None = None) -> dict[
             osv_ids = [x for x in raw_ids if x in index]
             if not osv_ids:
                 skipped_no_id += 1
-            pred = version_in_ranges(version, [r for vid in osv_ids for r in index[vid]])
+            # Cross-database identity: upstream sometimes labels with a BIT id
+            # that the OSV PyPI dump does not carry, while its CVE alias is in
+            # the same passport. Resolve through the real alias key, exactly as
+            # the graph's Advisory -[:HAS_ALIAS]-> Alias join does. This does
+            # not relax the decision: a real version and a real affected range
+            # are still required.
+            alias_ids = [x for x in (row.get("cve_ids") or []) if x in index]
+            if not osv_ids and alias_ids:
+                alias_recovered += 1
+            decision_ids = list(dict.fromkeys(osv_ids + alias_ids))
+            pred = version_in_ranges(
+                version, [r for vid in decision_ids for r in index[vid]])
             truth = bool(row.get("osv_ids"))
             if pred and truth:
                 tp += 1
@@ -126,7 +145,7 @@ def run(data: Path, passport: dict[str, Any], limit: int | None = None) -> dict[
                 # Three mutually exclusive, actionable causes. No FN is left
                 # un-attributed, and every bucket is derived from this row's
                 # real upstream fields -- never from a hand-picked sample.
-                if not osv_ids:
+                if not decision_ids:
                     fn_no_indexed_range += 1
                 elif not version:
                     fn_extractor_miss += 1
@@ -166,14 +185,16 @@ def run(data: Path, passport: dict[str, Any], limit: int | None = None) -> dict[
         "source": rel(data),
         "rows": seen,
         "rows_with_indexed_osv_id": seen - skipped_no_id,
+        "rows_with_alias_recovered_id": alias_recovered,
         "rows_with_raw_osv_id": seen_with_raw_id,
         "confusion": {"tp": tp, "fp": fp, "tn": tn, "fn": fn},
         "fn_breakdown": fn_breakdown,
         "self_consistency": {
             "confusion_sums_to_rows": tp + fp + tn + fn == seen,
             "fn_breakdown_sums_to_fn": sum(fn_breakdown.values()) == fn,
-            "indexed_plus_no_indexed_equals_raw": (
-                (seen - skipped_no_id) + fn_no_indexed_range == seen_with_raw_id
+            "indexed_plus_alias_plus_unresolvable_equals_raw": (
+                (seen - skipped_no_id) + alias_recovered + fn_no_indexed_range
+                == seen_with_raw_id
             ),
             "tp_plus_fn_equals_raw": tp + fn == seen_with_raw_id,
             "rows_decidable_from_index": seen - fn_no_indexed_range,
@@ -207,6 +228,17 @@ def run(data: Path, passport: dict[str, Any], limit: int | None = None) -> dict[
     }
 
 
+def _load_history(result: dict[str, Any]) -> list[dict[str, Any]]:
+    """Attach the committed round history, refusing a stale last entry."""
+    path = ROOT / "docs/eval-history.json"
+    if not path.exists():
+        return []
+    history = json.loads(path.read_text(encoding="utf-8"))
+    if history and history[-1].get("metrics") != result["metrics"]:
+        raise ValueError("committed eval history does not match this run's metrics")
+    return history
+
+
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(prog="python -m tracelens.eval")
     p.add_argument("--data", type=Path,
@@ -220,6 +252,7 @@ def main(argv: list[str] | None = None) -> None:
     slice_meta = verify_slice(args.data)
     passport = json.loads(args.passport.read_text(encoding="utf-8"))
     result = run(args.data, passport, args.limit)
+    result["history"] = _load_history(result)
     if slice_meta:
         result["source_meta"] = {
             "schema": slice_meta["schema"],

@@ -43,7 +43,7 @@ The gate was evaluated on **93,295** real PinTrace dependency declarations, offl
 cd trace-lens && python -m tracelens.eval --out docs/eval-verdict.json
 ```
 
-This run: **precision 1.0 / recall 0.7647 / FPR 0.0** (tp 15,711 / fp 0 / tn 72,751 / fn 4,833). Every false negative is attributed to exactly one measured bucket: 7 carry an upstream advisory id absent from the committed OSV passport, 3,939 have no resolved version captured upstream, 887 are genuine upstream-label / real-range boundaries (`docs/eval-verdict.json`, `fn_breakdown`). A manifest-only SCA control is reported separately: it sees the clean resolved pin and has no input surface for the agent's sentence.
+This run: **precision 1.0 / recall 0.6080 / FPR 0.0** (tp 12,490 / fp 0 / tn 72,751 / fn 8,054). Every false negative is attributed to exactly one measured bucket: 7,167 have no resolved version captured upstream, 887 are genuine upstream-label / real-range boundaries, and none remain unresolvable after CVE-alias identity recovery (`docs/eval-verdict.json`, `fn_breakdown`; 25 deduplicated samples per non-empty bucket in `docs/eval-fn-samples.md`). An earlier round reported recall 0.7647 because an absent version was parsed as version zero and matched `introduced: 0` ranges — that produced 3,228 claims that were never made; the guard was fixed and the corrected number is published here. A manifest-only SCA control is reported separately: it sees the clean resolved pin and has no input surface for the agent's sentence.
 
 ## Coverage
 
