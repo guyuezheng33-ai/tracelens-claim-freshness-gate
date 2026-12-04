@@ -71,11 +71,11 @@ Required by Official Rules Sections 3 and 4. Stated plainly so judges can verify
 - **The model outputs analysed by TraceLens are research data, not generated submission content.** They are captured verbatim from public sources (PinTrace `direct_dependencies.jsonl` and Stack Overflow) and are the *input* the tool audits. Each is attributed to its source package/model in `trace-lens/real-cases/` and `trace-lens/public-catches/`.
 - **Licensing.** Third-party data: OSV advisories and PinTrace outputs are used under their public availability; the full list of upstream URLs is in each case's `source.json`. Relate and its platform package are Apache-2.0. No paid image, video or music assets are used.
 - **No runtime AI call in the gate.** The core path — `scan`, `eval`, graph queries and the explorer — runs offline with no API key and no model call. The guardrail's explanation text and the MCP JSON-RPC transcript are **optional real model-call demonstrations**, not the decision maker: each call carries a receipt with `request_sha256`, `response_sha256`, `latency_ms`, model id and status (`trace-lens/real-traces/guardrail-run.json`, `trace-lens/docs/mcp-transcript.jsonl`). A model may write the explanation; it cannot override a graph rejection (`model_cannot_release_rejected_claim: true`).
-- **Demo video** is authored and narrated by the entrant; no cloned voice or third-party media is used.
+- **Demo video** is built from this run's real artefacts by the committed `demo/make_video.py`: headless captures of the shipped graph explorer and GitHub PR #1, plus frames that print figures read directly from the verdict files. No cloned voice or third-party media is used; the English narration script is in `demo/shotlist.md`.
 
 ## Links
 
 - Repo: https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate (public, tagged `relate`)
 - Online graph: https://guyuezheng33-ai.github.io/tracelens-claim-freshness-gate/ — zero install and zero network for the viewer; the committed `trace-lens/docs/graph-explorer.html` opens offline by double-click.
-- Demo video: authored and narrated by the entrant; linked from the Devpost submission page.
+- Demo video: `trace-lens/demo/tracelens-demo.mp4` (110 s) — generated from this run; the public upload link is added by the entrant on the Devpost page.
 - Graph explorer (offline copy): `trace-lens/docs/graph-explorer.html`

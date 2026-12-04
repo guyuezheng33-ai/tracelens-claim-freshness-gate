@@ -54,3 +54,31 @@
 {"cmd": "report", "event": "cli_done", "ts": "2026-12-04T11:54:19+00:00"}
 {"cmd": "judge", "event": "cli_start", "store": "store/demo-run.rl", "ts": "2026-12-04T11:54:19+00:00"}
 {"cmd": "judge", "event": "cli_done", "ts": "2026-12-04T11:54:19+00:00"}
+{"cmd": "import", "event": "cli_start", "store": "from-otlp.rl", "ts": "2026-12-04T12:03:04+00:00"}
+{"cmd": "import", "event": "cli_done", "ts": "2026-12-04T12:03:04+00:00"}
+{"cmd": "judge", "event": "cli_start", "store": "from-otlp.rl", "ts": "2026-12-04T12:03:04+00:00"}
+{"cmd": "judge", "event": "cli_done", "ts": "2026-12-04T12:03:04+00:00"}
+{"cmd": "query", "event": "cli_start", "store": "store/demo-run.rl", "ts": "2026-12-04T12:03:07+00:00"}
+{"cmd": "query", "event": "cli_done", "ts": "2026-12-04T12:03:07+00:00"}
+{"cmd": "judge", "event": "cli_start", "store": "store/demo-run.rl", "ts": "2026-12-04T12:03:07+00:00"}
+{"cmd": "judge", "event": "cli_done", "ts": "2026-12-04T12:03:07+00:00"}
+{"cmd": "report", "event": "cli_start", "store": "store/demo-run.rl", "ts": "2026-12-04T12:03:08+00:00"}
+{"cmd": "report", "event": "cli_done", "ts": "2026-12-04T12:03:08+00:00"}
+{"cmd": "report", "event": "cli_start", "store": "store/demo-run.rl", "ts": "2026-12-04T12:03:08+00:00"}
+{"cmd": "report", "event": "cli_done", "ts": "2026-12-04T12:03:08+00:00"}
+{"cmd": "judge", "event": "cli_start", "store": "store/demo-run.rl", "ts": "2026-12-04T12:03:08+00:00"}
+{"cmd": "judge", "event": "cli_done", "ts": "2026-12-04T12:03:08+00:00"}
+{"cmd": "import", "event": "cli_start", "store": "from-otlp.rl", "ts": "2026-12-04T12:03:29+00:00"}
+{"cmd": "import", "event": "cli_done", "ts": "2026-12-04T12:03:29+00:00"}
+{"cmd": "judge", "event": "cli_start", "store": "from-otlp.rl", "ts": "2026-12-04T12:03:30+00:00"}
+{"cmd": "judge", "event": "cli_done", "ts": "2026-12-04T12:03:30+00:00"}
+{"cmd": "query", "event": "cli_start", "store": "store/demo-run.rl", "ts": "2026-12-04T12:03:32+00:00"}
+{"cmd": "query", "event": "cli_done", "ts": "2026-12-04T12:03:32+00:00"}
+{"cmd": "judge", "event": "cli_start", "store": "store/demo-run.rl", "ts": "2026-12-04T12:03:32+00:00"}
+{"cmd": "judge", "event": "cli_done", "ts": "2026-12-04T12:03:32+00:00"}
+{"cmd": "report", "event": "cli_start", "store": "store/demo-run.rl", "ts": "2026-12-04T12:03:33+00:00"}
+{"cmd": "report", "event": "cli_done", "ts": "2026-12-04T12:03:33+00:00"}
+{"cmd": "report", "event": "cli_start", "store": "store/demo-run.rl", "ts": "2026-12-04T12:03:33+00:00"}
+{"cmd": "report", "event": "cli_done", "ts": "2026-12-04T12:03:33+00:00"}
+{"cmd": "judge", "event": "cli_start", "store": "store/demo-run.rl", "ts": "2026-12-04T12:03:33+00:00"}
+{"cmd": "judge", "event": "cli_done", "ts": "2026-12-04T12:03:33+00:00"}

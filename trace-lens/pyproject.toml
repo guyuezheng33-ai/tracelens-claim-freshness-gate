@@ -12,6 +12,7 @@ dependencies = ["relate-db==1.2.0"]
 
 [project.optional-dependencies]
 dev = ["pytest==9.1.1", "ruff>=0.6"]
+video = ["Pillow>=10", "imageio-ffmpeg>=0.5"]
 
 [project.scripts]
 tracelens-scan = "tracelens.scan:main"

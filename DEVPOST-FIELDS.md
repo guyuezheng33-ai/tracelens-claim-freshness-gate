@@ -33,9 +33,9 @@ Or double-click `trace-lens/docs/graph-explorer.html` — it opens offline with 
 
 ## Demo video
 
-`<1–2 分钟视频链接>`
+视频文件已生成：`trace-lens/demo/tracelens-demo.mp4`（110 秒，1600×900，H.264，由 `python demo/make_video.py` 从本轮真实产物重建）。
 
-（录好视频后粘贴公开链接；同时把链接写回 SUBMISSION.md 和 owner_work.json 的 demo_video.evidence。）
+提交时把该文件上传到 YouTube/Vimeo 并粘贴公开链接；同时把链接写回 SUBMISSION.md 和 owner_work.json 的 demo_video.evidence。英文逐字口播稿在 `trace-lens/demo/shotlist.md`，视频内已含全部关键画面与字幕。
 
 ## GitHub URL
 
