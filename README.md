@@ -2,9 +2,9 @@
 
 [![guard (ubuntu-latest)](https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/actions/workflows/tracelens.yml/badge.svg?event=push)](https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/actions/workflows/tracelens.yml) · [![guard (macos-latest)](https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/actions/workflows/tracelens.yml/badge.svg?event=push)](https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/actions/workflows/tracelens.yml) · [![guard (windows-latest)](https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/actions/workflows/tracelens.yml/badge.svg?event=push)](https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/actions/workflows/tracelens.yml)
 
-**22 条答案，8 个事实，一张可以直接签字的仲裁表。** 把同一个依赖问题丢给十个模型，TraceLens 沿 Relate 图判定哪些答案其实在说同一件事、这件事今天还成不成立、该 pin 到哪个版本——最后给你一页：事实 / 谁说 / 证据路径 / 决定。表本身在 [`trace-lens/docs/arbitration-sheet.md`](trace-lens/docs/arbitration-sheet.md)，由下面这条命令从图里重建。
+**十个模型的 22 条答案，只有 8 个事实——一张可以直接签字的仲裁表。** 给同时用几个模型干活、又得在评审会上拍板的人：同一个依赖问题你问了十个模型，TraceLens 沿 Relate 图判定哪些答案其实在说同一件事、这件事今天还成不成立、该 pin 到哪个版本——最后给你一页：事实 / 谁说 / 证据路径 / 决定。表本身在 [`trace-lens/docs/arbitration-sheet.md`](trace-lens/docs/arbitration-sheet.md)，由下面这条命令从图里重建。
 
-多数投票在这份数据上会错。pillow 那条公告之前，五个模型给出四种版本（`9.5.0` / `10.0.0` / `10.0.1` / `11.2.1`），每种都是错的，四种说法却全落在同一条受影响区间里——投票数出四种意见，图数出一个事实。22 条答案收敛成 **17 行、8 条 advisory**，其中只有 **2 条**被一个以上的模型提到：版本级一致几乎不存在，所以对版本字符串投票，什么也定不了。pillow 一条公告，就在同一刻作废 **5 个模型的 5 条答案**。
+**它不是投票器。** 投票会把五张嘴数成一份共识，图把这五张嘴还原成一个事实。pillow 那条公告之前，五个模型给出四种版本（`9.5.0` / `10.0.0` / `10.0.1` / `11.2.1`），每种都是错的，四种说法却全落在同一条受影响区间里——投票数出四种意见，图数出一个事实。22 条答案收敛成 **17 行、8 条 advisory**，其中只有 **2 条**被一个以上的模型提到：版本级一致几乎不存在，所以对版本字符串投票，什么也定不了。pillow 一条公告，就在同一刻作废 **5 个模型的 5 条答案**。
 
 底层仍是 claim-freshness 门禁，只是退到第三段：**合并**前，Relate 图把每条 agent 说出口的**版本声明**逐跳走一遍 `span → 检索到的源 → 引用版本 → advisory → alias`，走到事实真正改变的那一刻；若写下时已过期，表里直接给出该 pin 的版本，并在合并请求上拦截。
 
