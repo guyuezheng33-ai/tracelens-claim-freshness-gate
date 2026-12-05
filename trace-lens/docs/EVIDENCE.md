@@ -29,7 +29,7 @@ The dependency file is clean, but the agent's sentence is born stale: only the g
 | 首个已过期跳点滞后 | 4421.06 天 |
 | 全量测试 | 244 passed |
 
-本轮复验日志：`logs\award-verify-20261205T162811.log`
+本轮复验日志：`logs\award-verify-20261205T164503.log`
 
 ## 反事实
 

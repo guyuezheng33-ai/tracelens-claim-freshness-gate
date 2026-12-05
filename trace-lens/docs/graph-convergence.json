@@ -3,7 +3,7 @@
   "title": "跨答案 · Q9/Q10 收敛图",
   "store": "real-traces/convergence/convergence.rl",
   "store_bytes": 94208,
-  "store_sha256": "c4b9068556dcf125c361f73338b6c8bd03b7d417801d89a72b87c25c45e0e00d",
+  "store_sha256": "46a53dddc138298054c4b46a26475ec08b0e1d16dfda1df4c8ba215067747018",
   "source": "live Cypher read-back from the persisted Relate .rl store",
   "queries": {
     "nodes": "MATCH (n) RETURN labels(n)[0] AS label, properties(n) AS props",

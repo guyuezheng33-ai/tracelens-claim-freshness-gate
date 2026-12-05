@@ -13,7 +13,6 @@
 === [V2/有用性] real failure case pack ===
 === scan stackexchange-62945229 ===
 {
-  "schema": "tracelens/scan-verdict@1",
   "input": {
     "text": "real-cases/real-user/stackexchange-62945229/text.txt",
     "lockfile": "real-cases/real-user/stackexchange-62945229/requirements.lock",
@@ -57,10 +56,10 @@
       "package": "flask",
       "version": "1.1.2",
       "advisory_id": "GHSA-4grg-w6v8-c28g",
-      "published_ns"
+      "published_ns": 1747167926000000000,
+      "created_ns
 === scan stackexchange-69199812 ===
 {
-  "schema": "tracelens/scan-verdict@1",
   "input": {
     "text": "real-cases/real-user/stackexchange-69199812/text.txt",
     "lockfile": "real-cases/real-user/stackexchange-69199812/requirements.lock",
@@ -104,10 +103,10 @@
       "package": "flask",
       "version": "2.0.1",
       "advisory_id": "GHSA-4grg-w6v8-c28g",
-      "published_ns"
+      "published_ns": 1747167926000000000,
+      "created_ns
 === scan stackexchange-77198219 ===
 {
-  "schema": "tracelens/scan-verdict@1",
   "input": {
     "text": "real-cases/real-user/stackexchange-77198219/text.txt",
     "lockfile": "real-cases/real-user/stackexchange-77198219/requirements.lock",
@@ -151,10 +150,10 @@
       "package": "flask",
       "version": "2.3.2",
       "advisory_id": "GHSA-4grg-w6v8-c28g",
-      "published_ns"
+      "published_ns": 1747167926000000000,
+      "created_ns
 === scan stackexchange-79003376 ===
 {
-  "schema": "tracelens/scan-verdict@1",
   "input": {
     "text": "real-cases/real-user/stackexchange-79003376/text.txt",
     "lockfile": "real-cases/real-user/stackexchange-79003376/requirements.lock",
@@ -198,10 +197,10 @@
       "package": "flask",
       "version": "2.2.5",
       "advisory_id": "GHSA-4grg-w6v8-c28g",
-      "published_ns":
+      "published_ns": 1747167926000000000,
+      "created_ns"
 === scan stackexchange-79584062 ===
 {
-  "schema": "tracelens/scan-verdict@1",
   "input": {
     "text": "real-cases/real-user/stackexchange-79584062/text.txt",
     "lockfile": "real-cases/real-user/stackexchange-79584062/requirements.lock",
@@ -245,10 +244,10 @@
       "package": "pillow",
       "version": "11.2.1",
       "advisory_id": "GHSA-22hg-r758-rrw9",
-      "publi
+      "published_ns": 1792615189000000000,
+      "cr
 === scan claude-pillow-1000 ===
 {
-  "schema": "tracelens/scan-verdict@1",
   "input": {
     "text": "real-cases/real-agent/claude-pillow-1000/text.txt",
     "lockfile": "real-cases/real-agent/claude-pillow-1000/requirements.lock",
@@ -291,10 +290,10 @@
       "claim_text": "from PIL import Image  # VERSION=10.0.0",
       "package": "pillow",
       "version": "10.0.0",
-      "advisory_id": "GHSA-22hg-r758-r
+      "advisory_id": "GHSA-22hg-r758-rrw9",
+      "published_ns": 179261518900
 === scan claudesonnet-django-427 ===
 {
-  "schema": "tracelens/scan-verdict@1",
   "input": {
     "text": "real-cases/real-agent/claudesonnet-django-427/text.txt",
     "lockfile": "real-cases/real-agent/claudesonnet-django-427/requirements.lock",
@@ -338,10 +337,10 @@
       "package": "django",
       "version": "4.2.7",
       "advisory_id": "GHSA-2mcm-79hx-8fxw",
-      "publ
+      "published_ns": 1770132623000000000,
+      "c
 === scan deepseek-jinja2-312 ===
 {
-  "schema": "tracelens/scan-verdict@1",
   "input": {
     "text": "real-cases/real-agent/deepseek-jinja2-312/text.txt",
     "lockfile": "real-cases/real-agent/deepseek-jinja2-312/requirements.lock",
@@ -383,10 +382,10 @@
       "claim_id": "scan-claim-jinja2-0",
       "claim_text": "from jinja2 import Environment, PackageLoader, select_autoescape  # VERSION=3.1.2",
       "package": "jinja2",
-      "version": "3.1
+      "version": "3.1.2",
+      "advisory_id": "GHSA-cpwx-vrp
 === scan kimi-pillow-1001 ===
 {
-  "schema": "tracelens/scan-verdict@1",
   "input": {
     "text": "real-cases/real-agent/kimi-pillow-1001/text.txt",
     "lockfile": "real-cases/real-agent/kimi-pillow-1001/requirements.lock",
@@ -429,10 +428,10 @@
       "claim_text": "from PIL import Image  # VERSION=10.0.1",
       "package": "pillow",
       "version": "10.0.1",
-      "advisory_id": "GHSA-22hg-r758-rrw9"
+      "advisory_id": "GHSA-22hg-r758-rrw9",
+      "published_ns": 1792615189000000
 === scan llama-flask-222 ===
 {
-  "schema": "tracelens/scan-verdict@1",
   "input": {
     "text": "real-cases/real-agent/llama-flask-222/text.txt",
     "lockfile": "real-cases/real-agent/llama-flask-222/requirements.lock",
@@ -475,10 +474,10 @@
       "claim_text": "from flask import Flask, render_template, request  # VERSION=2.2.2",
       "package": "flask",
       "version": "2.2.2",
-      "advisory_id": "
+      "advisory_id": "GHSA-4grg-w6v8-c28g",
+      "published_n
 === scan minimax-flask-233 ===
 {
-  "schema": "tracelens/scan-verdict@1",
   "input": {
     "text": "real-cases/real-agent/minimax-flask-233/text.txt",
     "lockfile": "real-cases/real-agent/minimax-flask-233/requirements.lock",
@@ -522,10 +521,9 @@
       "package": "flask",
       "version": "2.3.3",
       "advisory_id": "GHSA-4grg-w6v8-c28g",
-
+      "published_ns": 174716792600000000
 === scan minimax-numpy-1210 ===
 {
-  "schema": "tracelens/scan-verdict@1",
   "input": {
     "text": "real-cases/real-agent/minimax-numpy-1210/text.txt",
     "lockfile": "real-cases/real-agent/minimax-numpy-1210/requirements.lock",
@@ -569,10 +567,9 @@
       "package": "numpy",
       "version": "1.21.0",
       "advisory_id": "GHSA-fpfv-jqm9-f5jm",
-  
+      "published_ns": 1639785641000000000,
 === scan minimax-pillow-950 ===
 {
-  "schema": "tracelens/scan-verdict@1",
   "input": {
     "text": "real-cases/real-agent/minimax-pillow-950/text.txt",
     "lockfile": "real-cases/real-agent/minimax-pillow-950/requirements.lock",
@@ -615,10 +612,10 @@
       "claim_text": "from PIL import Image  # VERSION=9.5.0",
       "package": "pillow",
       "version": "9.5.0",
-      "advisory_id": "GHSA-22hg-r758-rrw
+      "advisory_id": "GHSA-22hg-r758-rrw9",
+      "published_ns": 17926151890000
 === scan minimax-requests-2310 ===
 {
-  "schema": "tracelens/scan-verdict@1",
   "input": {
     "text": "real-cases/real-agent/minimax-requests-2310/text.txt",
     "lockfile": "real-cases/real-agent/minimax-requests-2310/requirements.lock",
@@ -661,11 +658,11 @@
       "claim_text": "import requests  # VERSION=2.31.0",
       "package": "requests",
       "version": "2.31.0",
-      "advisory_id": "GHSA-9h
+      "advisory_id": "GHSA-9hjg-9r4m-mvj7",
+      "published_ns": 174
 === [有用性/真实性] real public catch: model output line blocked ===
 === public catch scan ===
 {
-  "schema": "tracelens/scan-verdict@1",
   "input": {
     "text": "public-catches/catch-001-minimax-flask-230/input.txt",
     "lockfile": "public-catches/catch-001-minimax-flask-230/requirements.lock",
@@ -708,7 +705,8 @@
       "claim_text": "from flask import Flask  # VERSION=2.3.0",
       "package": "flask",
       "version": "2.3.0",
-      "advisory_id": "GHSA-4grg-w6v8-
+      "advisory_id": "GHSA-4grg-w6v8-c28g",
+      "published_ns": 17471679260
 === realcases validate ===
 {
   "ok": true,
@@ -719,7 +717,7 @@
 }
 === [V3/完整性] real-scale traceable graph (pytest, offline) ===
 ....                                                                     [100%]
-4 passed in 0.86s
+4 passed in 0.98s
 === [V6/AI-agentic] real model call + graph-only rejection ===
 WARNING: model endpoint unreachable (offline build); guardrail-run.json keeps its previously committed real receipts. Re-checking the graph-only decision offline.
 === V6 graph-only re-check (offline) ===
@@ -841,7 +839,6 @@ WARNING: model endpoint unreachable (offline build); guardrail-run.json keeps it
 }
 === [有用性/完整度] one-command scan over 8 real advisories ===
 {
-  "schema": "tracelens/scan-verdict@1",
   "input": {
     "text": "real-traces/scan/pr-answer.txt",
     "lockfile": "real-traces/scan/requirements.lock",
@@ -899,7 +896,71 @@ WARNING: model endpoint unreachable (offline build); guardrail-run.json keeps it
     "q7_hop_level_time_predicate": true,
     "q7_identifies_which_hop_was_already_stale": true,
     "q8_declaration_drift_found": true,
-    "sca_control_reports_pinned_
+    "sca_control_reports_pinned_clean": true,
+    "graph_changes_merge_d
+=== [AI/agentic] scan --explain with model unreachable ===
+WARNING: model endpoint unreachable; scan verdict unchanged (graph-only): RuntimeError: LLM transport failure: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>
+{
+  "input": {
+    "text": "real-traces/scan/pr-answer.txt",
+    "lockfile": "real-traces/scan/requirements.lock",
+    "lockfile_sha256": "655b79c7b372a8e602045916abd6e6fe5d2f2b2edd7076d24b6d6f701f8664d9"
+  },
+  "data_nature": {
+    "advisories": "real OSV records with affected ranges, aliases and references (passport)",
+    "claim_text": "caller-supplied text file; the bundled batch demo is 8 CAPTURED PinTrace model outputs (model names + task ids in real-traces/scan/pr-answer-sources.json), not author-written prose",
+    "lockfile": "caller-supplied lockfile; in the bundled demo the pins are scenario configuration set to each advisory's fixed release (what the project already pins), while the text is real captured model output",
+    "real_user_cases": "5 captured Stack Overflow question/answer texts plus 9 captured model outputs from the PinTrace public dataset across 6 packages; all 14 produce Q6/Q7/Q8 and BLOCK_MERGE_TEXT",
+    "spans_and_sources": "TEMPLATE, not captured: scan has no trace of how the text was produced, so every declaration gets the same two Spans (agent.answer -> vector-search) and one Source dated advisory.published - 365 days. Q6 path length varies only with the real alias/reference data; Q7's per-hop day counts and Q11 R1/R2 are computed on this template. Supply a real OTLP trace (tracelens.otlp) to get captured spans.",
+    "caveat": "Replace --text with any real agent answer to test production text; extraction and graph decisions do not depend on the bundled phrasings."
+  },
+  "declarations_found": 8,
+  "scenarios_built": 8,
+  "pinned": [
+    {
+      "package": "requests",
+      "version": "2.32.4"
+    },
+    {
+      "package": "django",
+      "version": "6.0.2"
+    },
+    {
+      "package": "flask",
+      "version": "3.1.1"
+    },
+    {
+      "package": "urllib3",
+      "version": "2.6.0"
+    },
+    {
+      "package": "pillow",
+      "version": "13.0.0"
+    },
+    {
+      "package": "jinja2",
+      "version": "3.1.6"
+    },
+    {
+      "package": "pyyaml",
+      "version": "5.2"
+    },
+    {
+      "package": "numpy",
+      "version": "1.22"
+    }
+  ],
+  "graph_verdict": "PASS",
+  "checks": {
+    "q6_provenance_path_is_multihop": true,
+    "q6_path_has_no_nulls": true,
+    "q6_traverses_advisory_identity_when_present": true,
+    "q7_hop_level_time_predicate": true,
+    "q7_identifies_which_hop_was_already_stale": true,
+    "q8_declaration_drift_found": true,
+    "sca_control_reports_pinned_clean": true,
+    "graph_changes_merge_d
+OK: scan --explain offline -> unavailable; verdict unchanged (BLOCK_MERGE_TEXT); receipts committed in docs/scan-explain.json
 === [创意/连接上下文] Q9/Q10 convergence + blast radius ===
 {
   "store": "real-traces/convergence/convergence.rl",
@@ -998,7 +1059,7 @@ wrote <path> by Neo4j Hackathon\trace-lens\real-traces\reasoning\shared-retrieve
 === export provenance ===
 {
   "store": "real-traces/provenance/provenance.rl",
-  "store_sha256": "48583bf09dec193c68e9554806dfd5d6d33406751573c2f5bcf4556eec60b2b0",
+  "store_sha256": "ba7d55fa0453c810aab76483c7a02137c0dc2db2889b99155d7889c31b24626d",
   "counts": {
     "nodes": 19,
     "relationships": 19,
@@ -1042,7 +1103,7 @@ wrote <path> by Neo4j Hackathon\trace-lens\real-traces\reasoning\shared-retrieve
 === export scan ===
 {
   "store": "real-traces/scan/scan.rl",
-  "store_sha256": "e81638a35f9acdae436ba95e47e0f511a07c75ead751683456a3414eafabd02f",
+  "store_sha256": "f05bc6efcf6d7665ae4a765071d10c2b5b16b585c83177a51a3af97f62ffe2d5",
   "counts": {
     "nodes": 162,
     "relationships": 175,
@@ -1086,7 +1147,7 @@ wrote <path> by Neo4j Hackathon\trace-lens\real-traces\reasoning\shared-retrieve
 === export convergence ===
 {
   "store": "real-traces/convergence/convergence.rl",
-  "store_sha256": "bd87c20c4e94edc11c06d9a095545c5a12f69fcdb63ffa14a0fdbbc095a0a1f4",
+  "store_sha256": "46a53dddc138298054c4b46a26475ec08b0e1d16dfda1df4c8ba215067747018",
   "counts": {
     "nodes": 269,
     "relationships": 296,
@@ -1268,11 +1329,11 @@ wrote <path> by Neo4j Hackathon\trace-lens\real-traces\reasoning\shared-retrieve
   }
 }
 === [ALL] full test suite ===
-........................................................................ [ 30%]
-........................................................................ [ 61%]
-........................................................................ [ 91%]
-...................                                                      [100%]
-235 passed in 139.61s (0:02:19)
+........................................................................ [ 29%]
+........................................................................ [ 59%]
+........................................................................ [ 88%]
+............................                                             [100%]
+244 passed in 95.37s (0:01:35)
 === [EVIDENCE] programmatic evidence pack (this run only) ===
 {
   "json": "<path> by Neo4j Hackathon\\trace-lens\\docs\\first-place-evidence.json",
@@ -1306,6 +1367,6 @@ wrote <path> by Neo4j Hackathon\trace-lens\real-traces\reasoning\shared-retrieve
     "no_absolute_paths": true,
     "three_os_ci_matrix": true
   },
-  "tests": 235
+  "tests": 244
 }
 OK: six dimensions rebuilt and re-verified with this run's evidence

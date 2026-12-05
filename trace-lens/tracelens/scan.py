@@ -285,6 +285,28 @@ RELEASE_PHRASES = re.compile(
     re.IGNORECASE)
 
 
+def adopt_prior_calls(block: dict[str, Any], actions: list[dict[str, Any]],
+                      prior: list[dict[str, Any]] | None) -> None:
+    """Reuse only receipts whose (index, cited, pinned, advisory) still match."""
+    wanted = {(i, a.get("cited_version"), a.get("pinned_version"), a.get("advisory_id"))
+              for i, a in enumerate(actions)}
+    for old in (prior or []):
+        try:
+            key = (int(old.get("action_index")), old.get("cited_version"),
+                   old.get("pinned_version"), old.get("advisory_id"))
+        except (TypeError, ValueError):
+            continue
+        if key not in wanted or not old.get("receipt"):
+            continue
+        block["calls"].append(old)
+        block["resumed_from_prior_run"] = True
+        if RELEASE_PHRASES.search(str(old.get("model_explanation", ""))):
+            block["model_attempted_override"] = True
+        rec = old["receipt"]
+        block["model"] = rec.get("model_returned") or rec.get("model_requested")
+        block["endpoint"] = rec.get("endpoint")
+
+
 def explain_actions(actions: list[dict[str, Any]], verdict: str,
                     chat_fn: Any = None, retries: int = 3,
                     prior: list[dict[str, Any]] | None = None) -> dict[str, Any]:
@@ -322,22 +344,7 @@ def explain_actions(actions: list[dict[str, Any]], verdict: str,
     if not actions:
         block["status"] = "no-actions"
         return block
-    wanted = {(i, a.get("cited_version"), a.get("pinned_version"), a.get("advisory_id"))
-              for i, a in enumerate(actions)}
-    for old in (prior or []):
-        try:
-            key = (int(old.get("action_index")), old.get("cited_version"),
-                   old.get("pinned_version"), old.get("advisory_id"))
-        except (TypeError, ValueError):
-            continue
-        if key in wanted and old.get("receipt"):
-            block["calls"].append(old)
-            block["resumed_from_prior_run"] = True
-            if RELEASE_PHRASES.search(str(old.get("model_explanation", ""))):
-                block["model_attempted_override"] = True
-            rec = old["receipt"]
-            block["model"] = rec.get("model_returned") or rec.get("model_requested")
-            block["endpoint"] = rec.get("endpoint")
+    adopt_prior_calls(block, actions, prior)
     done = {int(c["action_index"]) for c in block["calls"]}
     for i, action in enumerate(actions):
         if i in done:
@@ -388,6 +395,26 @@ def explain_actions(actions: list[dict[str, Any]], verdict: str,
     block["calls"].sort(key=lambda c: int(c["action_index"]))
     return block
 
+def merge_actions(drift: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """One actionable row per Q8 drift, with the graph-resolved alias identity."""
+    actions = []
+    for row in drift:
+        actions.append({
+            "reject_text": row["claim_text"],
+            "cited_version": row["cited_version"],
+            "pinned_version": row["pinned_version"],
+            "action": "reject declaration; %s is already pinned, "
+                      "but the PR text would steer the next agent to a "
+                      "known-vulnerable release" % row["pinned_version"],
+            "public_evidence": row["advisory_url"],
+            # Cross-database identity resolved by the graph query itself
+            # (Advisory -[:HAS_ALIAS]-> Alias), not pasted from a table.
+            "advisory_id": row["advisory_id"],
+            "aliases": [a for a in (row.get("aliases") or []) if a],
+        })
+    return actions
+
+
 def scan(text_path: Path, lock_path: Path, passport: dict[str, Any],
          answer_ns: int, store: Path, explain: bool = False,
          explain_chat: Any = None, explain_prior: list[dict[str, Any]] | None = None
@@ -412,23 +439,7 @@ def scan(text_path: Path, lock_path: Path, passport: dict[str, Any],
         return result
 
     result = run_queries(store)
-    drift = result["Q8_declaration_drift"]
-    actions = []
-    for row in drift:
-        aliases = [a for a in (row.get("aliases") or []) if a]
-        actions.append({
-            "reject_text": row["claim_text"],
-            "cited_version": row["cited_version"],
-            "pinned_version": row["pinned_version"],
-            "action": "reject declaration; %s is already pinned, "
-                      "but the PR text would steer the next agent to a "
-                      "known-vulnerable release" % row["pinned_version"],
-            "public_evidence": row["advisory_url"],
-            # Cross-database identity resolved by the graph query itself
-            # (Advisory -[:HAS_ALIAS]-> Alias), not pasted from a table.
-            "advisory_id": row["advisory_id"],
-            "aliases": aliases,
-        })
+    actions = merge_actions(result["Q8_declaration_drift"])
     result_doc = {
         "input": {"text": rel(text_path), "lockfile": lock["path"],
                   "lockfile_sha256": lock["sha256"]},
@@ -481,7 +492,7 @@ def scan(text_path: Path, lock_path: Path, passport: dict[str, Any],
     return result_doc
 
 
-def main(argv: list[str] | None = None) -> None:
+def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="python -m tracelens.scan")
     p.add_argument("--text", required=True, help="agent answer / PR / diff text")
     p.add_argument("--lockfile", required=True, help="requirements.txt / lockfile")
@@ -503,27 +514,23 @@ def main(argv: list[str] | None = None) -> None:
                    help="reuse real receipts already present in --explain-out for the "
                         "same (cited, pinned, advisory) triple; only missing ones are "
                         "re-requested (the public endpoint rate-limits bursts)")
-    args = p.parse_args(argv)
+    return p
 
-    if args.fetch_passport:
-        pkgs = [x.strip() for x in args.fetch_passport.split(",") if x.strip()]
-        fetch_osv_passport(pkgs, Path(args.passport))
-        print(json.dumps({"passport": args.passport, "packages": pkgs}, ensure_ascii=False))
-        return
 
-    from .expiry import iso_to_ns
-    answer_ns = iso_to_ns(args.as_of)
-    passport = json.loads(Path(args.passport).read_text(encoding="utf-8"))
-    prior = None
-    if args.explain and args.explain_resume and args.explain_out:
-        prev = Path(args.explain_out)
-        if prev.exists():
-            try:
-                prior = json.loads(prev.read_text(encoding="utf-8")).get("calls") or []
-            except (json.JSONDecodeError, OSError):
-                prior = None
-    result = scan(Path(args.text), Path(args.lockfile), passport, answer_ns,
-                  Path(args.store), explain=args.explain, explain_prior=prior)
+def load_prior_receipts(args: argparse.Namespace) -> list[dict[str, Any]] | None:
+    """Prior real receipts for --explain-resume; malformed files are ignored."""
+    if not (args.explain and args.explain_resume and args.explain_out):
+        return None
+    prev = Path(args.explain_out)
+    if not prev.exists():
+        return None
+    try:
+        return json.loads(prev.read_text(encoding="utf-8")).get("calls") or []
+    except (json.JSONDecodeError, OSError):
+        return None
+
+
+def write_outputs(result: dict[str, Any], args: argparse.Namespace) -> None:
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -535,9 +542,23 @@ def main(argv: list[str] | None = None) -> None:
     if args.explain and result.get("explain", {}).get("status") in ("unavailable", "partial"):
         print("WARNING: model endpoint unreachable; scan verdict unchanged (graph-only): %s"
               % result["explain"].get("error"), file=sys.stderr)
+
+
+def main(argv: list[str] | None = None) -> None:
+    args = build_parser().parse_args(argv)
+    if args.fetch_passport:
+        pkgs = [x.strip() for x in args.fetch_passport.split(",") if x.strip()]
+        fetch_osv_passport(pkgs, Path(args.passport))
+        print(json.dumps({"passport": args.passport, "packages": pkgs}, ensure_ascii=False))
+        return
+    from .expiry import iso_to_ns
+    passport = json.loads(Path(args.passport).read_text(encoding="utf-8"))
+    result = scan(Path(args.text), Path(args.lockfile), passport, iso_to_ns(args.as_of),
+                  Path(args.store), explain=args.explain,
+                  explain_prior=load_prior_receipts(args))
+    write_outputs(result, args)
     print(json.dumps({k: v for k, v in result.items()
                       if k not in ("declarations",)}, ensure_ascii=False, indent=2)[:2500])
-
 
 if __name__ == "__main__":
     main()
