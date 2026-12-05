@@ -183,5 +183,6 @@ Devpost 图集一般只放前 5 张，按上面顺序取前 5 张即可，`clean
 - [x] topic `relate`（已加；`relate-neo4j-hackathon` 被 GitHub topic 目录拒绝，官方仅建议非必需）
 - [x] 持久化 Relate store 在仓库里（`trace-lens/real-traces/**/*.rl`，已入仓）
 - [x] 可运行代码，Relate 真的在跑（新克隆 259 测试 + scan CLI；三 OS CI 状态以仓库 Actions 页为准）
-- [x] 1–2 分钟演示视频文件（120 秒成片已生成；公开视频链接需本人上传后回填）
+- [x] 1–2 分钟演示视频文件（120.0 s / 3000 帧 / 25 fps / 8 场景成片已生成；公开视频链接需本人上传后回填）
 - [x] AI 使用申报（已写好，上方全文可直接粘贴）
+- [x] 许可证（Apache-2.0，根目录 `LICENSE`）与可复用 composite Action（根目录 `action.yml`，自测 workflow 已在 CI 跑绿）
