@@ -1,6 +1,6 @@
 # TraceLens — Ten models, one fact
 
-> **Ten models, 22 answers. 8 facts. One sheet you can sign.**
+> **Five models, four versions, every one of them wrong. One affected range. One sheet you can sign.**
 
 ## Tagline
 
@@ -8,9 +8,9 @@ Ask ten models the same dependency question and you get 22 answers that disagree
 
 ## What it does
 
-TraceLens turns a pile of model answers into one page you can act on. In the measured set, **22 answers from 10 models collapse into 17 (package, version, advisory) clusters and 8 real advisories** — and a single pillow advisory invalidates **5 answers from 5 different models at the same instant**.
+TraceLens turns a pile of model answers into one page you can act on. Before one pillow advisory landed, **five models recommended four different versions — `9.5.0`, `10.0.0`, `10.0.1`, `11.2.1` — and every one of them sat inside the same affected range.** In the measured set the 22 answers from 10 models resolve to 17 (package, version) rows over 8 real advisories, and that single pillow advisory invalidates **5 answers from 5 different models at the same instant**.
 
-Ten models, twenty-two answers, eight facts. Before one pillow advisory landed, five models recommended four different versions (`9.5.0` / `10.0.0` / `10.0.1` / `11.2.1`); every one of them was wrong, and all four claims sat inside the same affected range. Count the answers and you get four opinions; walk the graph and you get one fact that just expired. The agreement lives at the advisory, not at the version string — which is why the product is a graph and not a poll.
+Ten models, twenty-two answers, eight facts. The versions disagree; the advisory does not. Count the answers and you get four opinions; walk the graph and you get one fact that just expired — the agreement lives at the advisory, not at the version string, which is why the sheet has to come from a graph walk.
 
 The mechanism underneath is a claim-freshness gate, and it stays: the sentence in each answer is walked hop by hop
 
@@ -23,6 +23,14 @@ The fully measured instance is **born-stale dependency versions** — the same f
 **The exact failure it catches:** a project's lockfile pins `requests==2.3.0`, so `pip-audit` / Dependabot / OSV-Scanner all report **clean**. The agent's PR comment still says `requests 2.2.0 is safe to use` — a version that entered a real OSV advisory range in 2014. Every manifest-only scanner is blind to that sentence; the next agent that reads the PR is not.
 
 ## How it is built on Relate
+
+**A per-answer boolean gives you eight separate verdicts; the graph gives you one cut that covers all eight.** R5 solves a minimum set cover over the producer-to-stale-source paths of the eight real review chains: eight independent chains need eight cuts, the shared collector needs one. Two lines reproduce it, with or without `relate` installed:
+
+```bash
+python scripts/relate-vs-boolean.py
+# per-answer cuts: 8    (answers 8, provenance paths 111, source docs/scan-verdict.json)
+# shared-collector cuts: 1    (paths blocked 8, spans span:shared-ret, ...)
+```
 
 - **One persisted graph, four stores.** Single scenario (19 nodes / 19 relationships), batch audit (162 / 175), cross-answer convergence (269 / 296), and the full real OSV graph (11,023 / 50,952 / 873 vulnerabilities). The audit graph shares Alias/Ref identity keys with the OSV graph.
 - **Q6 provenance path** is variable-length and data-driven: **111 real paths over 8 declarations, 4–6 hops**, continued through `Advisory → Alias → Ref`. Not a fixed template.
@@ -37,7 +45,7 @@ The fully measured instance is **born-stale dependency versions** — the same f
 - 9 real model outputs (6 packages) and 5 real public Stack Overflow cases also blocked.
 - **A real public catch, packaged verbatim:** PinTrace `direct_dependencies.jsonl` line 146 (`BigCodeBench/81`, `MiniMax-M2.5`, `from flask import Flask  # VERSION=2.3.0`) is blocked against `GHSA-4grg-w6v8-c28g` with its `CVE-2025-47278` alias chain, reproducible offline in `trace-lens/public-catches/catch-001-minimax-flask-230/`.
 - Falsifiable, not constant-true: holding the advisory and version fixed and only moving the answer clock flips the verdict — a 2013 answer is clean, a 2026 answer is born-stale.
-- **219 regression tests** in this run, 26 evidence checks PASS, four graph exports PASS, all offline after `pip install`.
+- **223 regression tests** in this run, 26 evidence checks PASS, four graph exports PASS, all offline after `pip install`.
 
 ## Large-scale measurement
 

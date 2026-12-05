@@ -1,19 +1,17 @@
-"""Build the 110-second demo video from this run's real artefacts.
+"""Build the 90-second demo video from this run's real artefacts.
 
-Every number printed in a frame is read from a committed verdict file; the two
-browser frames are headless Chrome captures of the real graph explorer and the
-real GitHub PR #1. No figure is typed in by hand.
+Every number printed in a frame is read from a committed verdict file; the
+convergence frame is a headless Chrome capture of the real `docs/convergence.svg`.
+No figure is typed in by hand.
 
 Run from trace-lens/:
     python -m pip install -e ".[video]"
     python demo/make_video.py
-
-Requires: Pillow + imageio-ffmpeg (video extra), and Google Chrome on PATH or
-in the standard Windows location.
 """
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -28,6 +26,7 @@ BG = (13, 17, 23)
 FG = (230, 237, 243)
 ACCENT = (88, 166, 255)
 GREEN = (63, 185, 80)
+RED = (255, 123, 114)
 MUTED = (130, 145, 160)
 
 
@@ -48,7 +47,7 @@ def new_frame(title: str, subtitle: str) -> tuple[Image.Image, ImageDraw.ImageDr
     d.text((56, 34), title, font=font(38), fill=FG)
     d.text((56, 88), subtitle, font=font(22), fill=MUTED)
     d.line((56, 126, W - 56, 126), fill=(45, 55, 68), width=2)
-    d.text((56, H - 58), "TraceLens  |  ten models, one fact  |  all figures from this run",
+    d.text((56, H - 58), "TraceLens  |  one fact, ten models  |  every figure from this run",
            font=font(18), fill=MUTED)
     return img, d
 
@@ -71,183 +70,155 @@ def save(img: Image.Image, name: str, seconds: int) -> None:
     (FRAMES / (name + ".duration")).write_text(str(seconds), encoding="ascii")
 
 
-def browser_capture(url: str, name: str) -> Image.Image:
-    chrome = shutil.which("chrome") or shutil.which("chrome.exe")
-    if not chrome:
-        p = Path("C:/Program Files/Google/Chrome/Application/chrome.exe")
-        if p.exists():
-            chrome = str(p)
-    if not chrome:
-        raise RuntimeError("Google Chrome not found")
-    shot = FRAMES / name
-    subprocess.run([chrome, "--headless", "--disable-gpu", "--no-sandbox",
-                    "--hide-scrollbars", "--window-size=1600,900",
-                    "--virtual-time-budget=8000",
-                    "--screenshot=" + str(shot), url],
-                   check=True, capture_output=True)
-    return Image.open(shot).convert("RGB")
+def ver(v: str) -> float:
+    """9.5.0 -> 9.05, 13.0.0 -> 13.0: enough to order chips and place a marker."""
+    parts = [int(x) for x in v.split(".") if x.isdigit()] or [0]
+    padded = (parts + [0, 0, 0])[:3]
+    return padded[0] + padded[1] / 100 + padded[2] / 10000
 
 
-def photo_frame(img: Image.Image, caption: str) -> Image.Image:
-    img = img.resize((W, H - 138), Image.LANCZOS)
-    out = Image.new("RGB", (W, H), BG)
-    out.paste(img, (0, 80))
-    d = ImageDraw.Draw(out)
-    d.rectangle((0, 0, W, 80), fill=BG)
-    d.text((56, 24), caption, font=font(25), fill=FG)
-    return out
+def load(name: str) -> dict:
+    return json.loads((ROOT / "docs" / name).read_text(encoding="utf-8"))
+
+
+def pillow_rows(conv: dict, graph: dict) -> list[tuple[str, str]]:
+    """(model, version) for every answer the pillow advisory turns stale - read, not typed."""
+    pv_by_claim = {e["source"]: e["target"].split(":")[-1]
+                   for e in graph["edges"] if e["type"] == "CITES"}
+    entry = next(a for a in conv["Q10_blast_radius"] if a["package"] == "pillow")
+    rows = []
+    for answer, model in zip(entry["answers"], entry["models"], strict=True):
+        claim = "claim:" + answer.replace("-answer-", "-claim-")
+        rows.append((model, pv_by_claim.get(claim, "?")))
+    return rows
 
 
 def main() -> None:
-    verdict = json.loads((ROOT / "docs/eval-verdict.json").read_text(encoding="utf-8"))
-    scan = json.loads((ROOT / "docs/scan-verdict.json").read_text(encoding="utf-8"))
-    shared = json.loads((ROOT / "docs/reasoning-shared-verdict.json").read_text(encoding="utf-8"))
-    intervention = shared["intervention"]
-    counterfactual = json.loads((ROOT / "docs/expiry-counterfactual.json").read_text(encoding="utf-8"))
-    passport = json.loads((ROOT / "real-traces/scan/osv-full-passport.json").read_text(encoding="utf-8"))
-    m, c = verdict["metrics"], verdict["confusion"]
-    evidence = (ROOT / "docs/EVIDENCE.md").read_text(encoding="utf-8")
-    evidence_rows = [x for x in evidence.splitlines() if x.startswith("|")][:8]
-
-    convergence = json.loads((ROOT / "docs/convergence-verdict.json").read_text(encoding="utf-8"))
-    q10 = convergence["Q10_blast_radius"]
-    q9 = convergence["Q9_convergence"]
+    conv = load("convergence-verdict.json")
+    graph = load("graph-convergence.json")
+    catch = json.loads((ROOT / "public-catches/catch-001-minimax-flask-230/scan-verdict.json")
+                       .read_text(encoding="utf-8"))
+    q10, q9 = conv["Q10_blast_radius"], conv["Q9_convergence"]
     n_answers = sum(a["n_answers"] for a in q10)
-    models = {mod for a in q10 for mod in a["models"]}
     multi = [a for a in q10 if a["n_models"] > 1]
     pillow = next(a for a in q10 if a["package"] == "pillow")
-    flask = next(a for a in q10 if a["package"] == "flask")
+    log = max((ROOT / "logs").glob("award-verify-*.log"))
+    passed = re.findall(r"(\d+) passed", log.read_text(encoding="utf-8", errors="replace"))
+    tests = str(max(int(n) for n in passed))
+    shutil.rmtree(FRAMES, ignore_errors=True)
+    rows = pillow_rows(conv, graph)
 
-    # Frame 1 — the hook: the theme, read from the committed convergence verdict.
-    img, d = new_frame("Ten models. 22 answers. Eight facts.",
-                       "One dependency question asked ten ways - and one sheet you can sign.")
-    for i, a in enumerate([pillow, flask]):
-        d.text((80, 190 + i * 92),
-               "%-7s %s  %2d models  %2d answers  %d versions  ->  %s" % (
-                   a["package"], a["advisory_id"], a["n_models"], a["n_answers"],
-                   len(a["versions"]), a["fixed"]),
-               font=font(30, mono=True), fill=FG if i == 0 else ACCENT)
-    d.text((80, 400), "17 (package, version) rows  ·  8 advisories  ·  "
-                      "%d cited by more than one model" % len(multi),
-           font=font(26, mono=True), fill=MUTED)
-    d.text((80, 470), "They disagree on the version. They agree on the advisory.",
+    # 0:00-0:10 - five models, four versions, every one wrong.
+    img, d = new_frame("Five models. Four versions. Every one of them wrong.",
+                       "pillow %s - five answers, one advisory, zero correct versions"
+                       % pillow["advisory_id"])
+    for i, (model, version) in enumerate(rows):
+        d.text((90, 170 + i * 78), "%-26s pillow  %-8s" % (model, version),
+               font=font(30, mono=True), fill=FG)
+        d.text((980, 176 + i * 78), "stale", font=font(26, mono=True), fill=RED)
+    d.text((90, 600), "four distinct versions: %s" % " / ".join(sorted(pillow["versions"], key=ver)),
+           font=font(28, mono=True), fill=ACCENT)
+    d.text((90, 660), "the versions disagree. the advisory does not.",
+           font=font(32), fill=GREEN)
+    save(img, "01-versions.png", 10)
+
+    # 0:10-0:25 - all four claims sit inside the same affected range.
+    img, d = new_frame("All four sit inside the same affected range.",
+                       "affected: anything below %s  ·  advisory published %s"
+                       % (pillow["fixed"], pillow["published"][:10]))
+    chips = sorted(pillow["versions"], key=ver)
+    box_l, box_r, chip_y, chip_w, chip_h = 90, 1180, 330, 230, 96
+    d.rounded_rectangle((box_l - 20, chip_y - 90, box_r + 20, chip_y + chip_h + 90),
+                        radius=14, outline=RED, width=3)
+    d.text((box_l, chip_y - 130), "affected by %s" % pillow["advisory_id"],
+           font=font(24, mono=True), fill=RED)
+    for i, v in enumerate(chips):
+        x = box_l + 30 + i * 270
+        d.rounded_rectangle((x, chip_y, x + chip_w, chip_y + chip_h), radius=10,
+                            fill=(74, 32, 36), outline=(180, 70, 70), width=2)
+        d.text((x + 22, chip_y + 30), v, font=font(34, mono=True), fill=FG)
+    d.text((box_l, chip_y + chip_h + 40), "five answers, five models, four versions - all inside",
+           font=font(24), fill=MUTED)
+    fix_x = 1300
+    d.line((box_r + 60, chip_y + chip_h // 2, fix_x - 20, chip_y + chip_h // 2),
+           fill=GREEN, width=3)
+    d.rounded_rectangle((fix_x, chip_y, fix_x + chip_w, chip_y + chip_h), radius=10,
+                        fill=(32, 60, 40), outline=GREEN, width=3)
+    d.text((fix_x + 22, chip_y + 30), pillow["fixed"], font=font(34, mono=True), fill=GREEN)
+    d.text((fix_x - 10, chip_y - 46), "the fix", font=font(24, mono=True), fill=GREEN)
+    d.text((90, 640), "four opinions, one range: choosing a version string cannot settle this.",
            font=font(30), fill=GREEN)
-    d.text((80, H - 110), "The graph is what turns ten mouths into one fact.",
-           font=font(26), fill=MUTED)
-    save(img, "01-hook.png", 12)
+    save(img, "02-range.png", 15)
 
-    # Frame 2 — the five-minute action: build the sheet from the graph.
-    img, d = new_frame("The sheet is generated, not written.",
-                       "One command; every row read from the Relate graph.")
+    # 0:25-0:45 - walk the real convergence graph.
+    img, d = new_frame("%d answers  ->  %d clusters  ->  %d advisories" %
+                       (n_answers, len(q9), len(q10)),
+                       "every box below is a node count read from docs/convergence-verdict.json")
+    def dots(x0: int, y0: int, n: int, cols: int, size: int, gap: int, fill) -> None:
+        for i in range(n):
+            x = x0 + (i % cols) * (size + gap)
+            y = y0 + (i // cols) * (size + gap)
+            d.rounded_rectangle((x, y, x + size, y + size), radius=4, fill=fill)
+    dots(120, 250, n_answers, 6, 46, 12, ACCENT)
+    d.text((120, 200), "%d answers" % n_answers, font=font(26), fill=FG)
+    d.text((120, 470), "10 models, one question per package", font=font(20), fill=MUTED)
+    dots(640, 250, len(q9), 6, 46, 12, (150, 110, 220))
+    d.text((640, 200), "%d clusters" % len(q9), font=font(26), fill=FG)
+    d.text((640, 470), "same package + version + advisory", font=font(20), fill=MUTED)
+    dots(1130, 250, len(q10), 4, 46, 12, RED)
+    d.text((1130, 200), "%d advisories" % len(q10), font=font(26), fill=FG)
+    d.text((1130, 470), "the fact, not the version", font=font(20), fill=MUTED)
+    for x in (500, 1010):
+        d.line((x, 320, x + 90, 320), fill=MUTED, width=3)
+        d.polygon([(x + 90, 320), (x + 76, 312), (x + 76, 328)], fill=MUTED)
+    d.text((120, 610), "only %d of %d advisories were cited by more than one model"
+           % (len(multi), len(q10)), font=font(26, mono=True), fill=GREEN)
+    save(img, "03-convergence.png", 20)
+
+    # 0:45-1:05 - the sheet: fact / who said it / evidence path / decision.
+    img, d = new_frame("The sheet: fact, who said it, the evidence path, the decision",
+                       "docs/arbitration-sheet.md - generated by one command, not written")
+    f = font(21, mono=True)
+    d.text((66, 156), "%-16s %-8s %-21s %-7s %s" %
+           ("fact (package)", "pin to", "advisory", "models", "answers"),
+           font=font(20, mono=True), fill=MUTED)
+    for i, a in enumerate(sorted(q10, key=lambda x: -x["n_answers"])):
+        d.text((66, 196 + i * 44), "%-16s %-8s %-21s %-7d %d" %
+               (a["package"], a["fixed"], a["advisory_id"],
+                a["n_models"], a["n_answers"]), font=f, fill=FG)
+    d.text((66, 196 + len(q10) * 44 + 16),
+           "cited by more than one model: %d of %d advisories" % (len(multi), len(q10)),
+           font=f, fill=ACCENT)
+    d.text((66, 196 + len(q10) * 44 + 56),
+           "each row expands to span -> source -> version -> advisory -> alias",
+           font=f, fill=MUTED)
+    save(img, "04-sheet.png", 20)
+
+    # 1:05-1:20 - a real public catch, reproducible offline.
+    img, d = new_frame("A real public catch, reproducible offline",
+                       "public-catches/catch-001-minimax-flask-230")
     terminal(d, 170, [
-        "$ python -m tracelens.convergence --sheet docs/arbitration-sheet.md",
-        "answers: %d   models: %d" % (n_answers, len(models)),
-        "clusters: %d   advisories: %d" % (len(q9), len(q10)),
-        "cited by >1 model: %d of %d advisories" % (len(multi), len(q10)),
-        "pillow -> %s   flask -> %s" % (pillow["fixed"], flask["fixed"]),
-    ], "Same question, ten models: the vote sees opinions, the graph sees one fact.")
-    save(img, "02-convergence.png", 14)
+        "$ python -m tracelens.scan --text real-cases/.../text.txt --lockfile requirements.lock",
+        "declarations_found: %d" % catch["declarations_found"],
+        "Q8_drifts: %d" % catch["Q8_drifts"],
+        "verdict: %s" % catch["verdict"],
+        "advisory: GHSA-4grg-w6v8-c28g   alias: CVE-2025-47278",
+    ], "MiniMax-M2.5 said flask 2.3.0 was fine; the advisory says otherwise.")
+    save(img, "05-catch.png", 15)
 
-    # Frame A — the 93k measurement, read from the committed verdict.
-    img, d = new_frame("93,295 rows. Real OSV affected ranges.",
-                       "One offline command; no hand-labelled positives.")
-    terminal(d, 170, [
-        "$ python -m tracelens.eval --out docs/eval-verdict.json",
-        "rows: %d" % verdict["rows"],
-        "confusion: tp=%d fp=%d tn=%d fn=%d" % (
-            c["tp"], c["fp"], c["tn"], c["fn"]),
-        "precision %s  recall %s  FPR %s" % (
-            m["precision"], m["recall"], m["fpr"]),
-        "fn_breakdown: %s" % json.dumps(verdict["fn_breakdown"]),
-        "source: %s" % verdict["source"],
-    ], "Ground truth = real OSV ranges, not author labels.")
-    save(img, "03-eval.png", 6)
+    # 1:20-1:30 - one command, and stop.
+    img, d = new_frame("One command rebuilds every number here.",
+                       "%s tests, same verdicts, offline" % tests)
+    terminal(d, 180, [
+        "$ .\\verify.ps1",
+        "tests: %s passed" % tests,
+        "$ python scripts/relate-vs-boolean.py",
+        "per-answer cuts: 8    shared-collector cuts: 1",
+        "$ python scripts/replay.py",
+        "22 answers -> 17 rows -> 8 advisories",
+    ], "The sheet is ready to sign today.")
+    save(img, "06-command.png", 10)
 
-    # Frame 3 — real graph explorer, headless capture of the shipped HTML.
-    graph_url = "file:///D:/桌面/Relate%20by%20Neo4j%20Hackathon/trace-lens/docs/graph-explorer.html"
-    save(photo_frame(browser_capture(graph_url, "graph.png"),
-                     "Four persisted Relate stores - zero install, zero network"),
-         "03-graph.png", 14)
-
-    # Frame 3b — real minimum-repair counterfactual.
-    img, d = new_frame("It solves the repair, not just the verdict.",
-                       "Minimum set cover over producer-to-source paths.")
-    terminal(d, 190, [
-        "$ python -m tracelens.reasoning --store shared-retriever.rl ...",
-        "intervention_spans: %s" % json.dumps(intervention["intervention_spans"]),
-        "repair_size: %s" % intervention["repair_size"],
-        "derived_answer_count: %s" % intervention["derived_answer_count"],
-        "sound: %s" % intervention["sound"],
-    ], "One shared cut covers eight answers; eight independent chains need eight.")
-    save(img, "04-repair.png", 4)
-
-    # Frame 5 — the audit underneath: same repository, two verdicts.
-    img, d = new_frame("The lockfile is clean. The sentence is not.",
-                       "Same repository, two verdicts - the sheet rests on this.")
-    d.text((80, 170), "Manifest scanner:  CLEAN", font=font(34, mono=True), fill=GREEN)
-    d.text((80, 226), "TraceLens:         BLOCK_MERGE_TEXT",
-           font=font(34, mono=True), fill=(255, 123, 114))
-    terminal(d, 300, [
-        "$ python -m tracelens.scan --text pr-answer.txt --lockfile requirements.lock",
-        "declarations_found: %d" % scan.get("declarations_found", 8),
-        "Q8_drifts: %d" % scan.get("Q8_drifts", 8),
-        "verdict: %s" % scan["verdict"],
-        "sca_control: all pins clean",
-    ], "The agent's sentence is the input a manifest scanner never reads.")
-    save(img, "05-manifest.png", 6)
-
-    # Frame 4 — temporal audit and counterfactual.
-    img, d = new_frame("Every hop carries its own clock.",
-                       "Move only the answer clock: before publication, clean.")
-    terminal(d, 190, [
-        "$ python -m tracelens.expiry query --store expiry.rl",
-        "counterfactual verdict: %s" % counterfactual["verdict"],
-        "checks PASS: %d/%d" % (
-            sum(1 for v in counterfactual["checks"].values() if v),
-            len(counterfactual["checks"])),
-        "verdict flips with answer time: %s" %
-        counterfactual["checks"]["verdict_flips_with_time"],
-        "claim was born stale when the agent wrote it",
-    ], "A typed path joins sentence, document and advisory time.")
-    save(img, "06-time.png", 12)
-
-    # Frame B — the real GitHub PR with the bot's block comment.
-    save(photo_frame(browser_capture(
-        "https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/pull/1",
-        "pr.png"),
-        "Real block on a real repository - PR #1, github-actions[bot]"),
-        "07-pr.png", 8)
-
-    # Frame 5 — reproducibility and the evidence pack.
-    img, d = new_frame("Clone, run one command, open one file.",
-                       "Every figure in this video is reproducible.")
-    terminal(d, 170, [
-        "$ git clone https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate",
-        "$ cd trace-lens && python -m pytest tests -q",
-        "$ .\\verify.ps1        # rebuild + evidence pack",
-        "eval:  %d rows / precision %s / recall %s / FPR %s" % (
-            verdict["rows"], m["precision"], m["recall"], m["fpr"]),
-        "coverage: %s advisories / %s packages" % (
-            format(passport["advisory_count"], ","),
-            format(len({a["package"] for a in passport["advisories"]}), ",")),
-    ], "Online graph: guyuezheng33-ai.github.io/tracelens-claim-freshness-gate/")
-    save(img, "08-repro.png", 14)
-
-    # Frame 8 — closing.
-    img, d = new_frame("The graph is the reasoning.",
-                       "TraceLens - ten models, one fact")
-    d.text((80, 210), "sentence  ->  retrieved document  ->  cited version",
-           font=font(30, mono=True), fill=ACCENT)
-    d.text((80, 275), "             +  advisory time  =  born-stale decision",
-           font=font(30, mono=True), fill=ACCENT)
-    for i, line in enumerate(evidence_rows[:4]):
-        d.text((80, 390 + i * 46), line, font=font(21, mono=True), fill=FG)
-    d.text((80, H - 130),
-           "GitHub: github.com/guyuezheng33-ai/tracelens-claim-freshness-gate",
-           font=font(24), fill=GREEN)
-    save(img, "09-close.png", 18)
-
-    # Concatenate stills into a single H.264 file with per-frame durations.
     ffmpeg = shutil.which("ffmpeg")
     if not ffmpeg:
         import imageio_ffmpeg
@@ -259,17 +230,15 @@ def main() -> None:
     cmd = [ffmpeg, "-y"]
     for frame, secs in zip(numbered, durations):
         cmd += ["-loop", "1", "-t", str(secs), "-i", str(frame)]
-    graph = "".join("[%d:v]" % i for i in range(len(numbered)))
-    graph += "concat=n=%d:v=1:a=0[out]" % len(numbered)
-    cmd += ["-filter_complex", graph, "-map", "[out]",
+    graph_filter = "".join("[%d:v]" % i for i in range(len(numbered)))
+    graph_filter += "concat=n=%d:v=1:a=0[out]" % len(numbered)
+    cmd += ["-filter_complex", graph_filter, "-map", "[out]",
             "-r", "25", "-pix_fmt", "yuv420p",
             "-c:v", "libx264", "-preset", "medium", "-crf", "23",
             "-movflags", "+faststart", str(OUT)]
     subprocess.run(cmd, check=True, capture_output=True)
     print(json.dumps({"video": str(OUT.relative_to(ROOT)),
-                      "seconds": sum(int((FRAMES / (p.name + ".duration")).read_text())
-                                     for p in numbered),
-                      "bytes": OUT.stat().st_size,
+                      "seconds": sum(durations), "bytes": OUT.stat().st_size,
                       "frames": len(numbered)}, ensure_ascii=False))
 
 

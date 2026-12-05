@@ -5,7 +5,7 @@
 一句话价值：十个模型的 22 条答案里其实只有 8 个事实；图告诉你哪几条是同一件事、哪条能进你的结论
 物件：一张仲裁表（事实 / 各模型说法 / 证据链 / 建议采信 / 该 pin 的版本），一页纸
 5 分钟能演的动作：跑一次 `python -m tracelens.convergence` → 17 簇收敛到 8 条公告 → 点开 flask 那一簇：7 条答案、4 个模型、7 个版本、同一个 GHSA，一次给出 3.1.1
-审计位置：第 3 屏，约 120 字（路径 + advisory URL + 时间戳），不占首屏
+审计位置：第 3 屏——证据路径与 advisory URL（附时间戳），约 120 字，不占首屏
 分母：真实 22 答案 / 10 个模型（含 human:stackoverflow）/ 8 条公告 / 17 簇；人工核对成本 22 × 6 分钟 ≈ 2.2 小时为 **synth**（未实测）
 rubric 落点：Creativity 10 = 用图归并"同一事实"，指出多数投票会把 5 个同错算成共识；Relate 30 = 主线就是 Q9 fan-in / Q10 fan-out 的 Cypher 遍历，评委可复跑；Functionality 25 = store + 判定 + 导出已端到端；Usefulness 20 = 多模型并用是常态，数据是真 StackOverflow 答案 + 真 PinTrace 输出；Docs 15 = 一条命令 + 零安装 Pages
 

@@ -10,13 +10,15 @@ TraceLens — Ten models, one fact
 
 ## Tagline / short description
 
-Ask ten models the same dependency question and you get 22 answers that disagree in wording and agree on the wrong thing. TraceLens walks a Relate graph to decide which answers describe the same fact, whether that fact still holds, and which version to pin — then hands you one arbitration sheet: fact, who said it, the evidence path, the decision.
+Five models, four versions, every one of them wrong — and all four inside the same affected range. TraceLens walks a Relate graph to decide which answers describe the same fact, whether that fact still holds, and which version to pin — then hands you one arbitration sheet: fact, who said it, the evidence path, the decision.
 
 ## Description / About the project
 
-TraceLens turns a pile of model answers into one page you can act on. In the measured set, 22 answers from 10 models collapse into 17 (package, version, advisory) clusters and 8 real advisories — and a single pillow advisory invalidates 5 answers from 5 different models at the same instant.
+TraceLens turns a pile of model answers into one page you can act on. Before one pillow advisory landed, five models recommended four different versions — 9.5.0 / 10.0.0 / 10.0.1 / 11.2.1 — and every one of them sat inside the same affected range. In the measured set the 22 answers from 10 models resolve to 17 (package, version) rows over 8 real advisories, and that single pillow advisory invalidates 5 answers from 5 different models at the same instant.
 
-Ten models, twenty-two answers, eight facts. Before one pillow advisory landed, five models recommended four different versions (9.5.0 / 10.0.0 / 10.0.1 / 11.2.1); every one of them was wrong, and all four claims sat inside the same affected range. Count the answers and you get four opinions; walk the graph and you get one fact that just expired. The agreement lives at the advisory, not at the version string - which is why the product is a graph and not a poll.
+Ten models, twenty-two answers, eight facts. The versions disagree; the advisory does not. Count the answers and you get four opinions; walk the graph and you get one fact that just expired - the agreement lives at the advisory, not at the version string, which is why the sheet has to come from a graph walk.
+
+A per-answer boolean gives you eight separate verdicts; the graph gives you one cut that covers all eight. R5 solves a minimum set cover over the producer-to-stale-source paths of the eight real review chains: eight independent chains need eight cuts, the shared collector needs one. Reproduce it with `python scripts/relate-vs-boolean.py` (per-answer cuts: 8 / shared-collector cuts: 1), with or without `relate` installed. A no-Python path reads the same numbers: `python scripts/replay.py` uses the standard library only.
 
 The sentence in each answer is walked hop by hop
 
@@ -39,7 +41,7 @@ The fully measured instance is **born-stale dependency versions** — the same f
 - 9 real model outputs (6 packages) and 5 real public Stack Overflow cases also blocked.
 - **A real public catch, packaged verbatim:** PinTrace `direct_dependencies.jsonl` line 146 (`BigCodeBench/81`, `MiniMax-M2.5`, `from flask import Flask  # VERSION=2.3.0`) is blocked against `GHSA-4grg-w6v8-c28g` with its `CVE-2025-47278` alias chain, reproducible offline in `trace-lens/public-catches/catch-001-minimax-flask-230/`.
 - Falsifiable, not constant-true: holding the advisory and version fixed and only moving the answer clock flips the verdict — a 2013 answer is clean, a 2026 answer is born-stale.
-- **219 regression tests** in this run, 26 evidence checks PASS, four graph exports PASS, all offline after `pip install`.
+- **223 regression tests** in this run, 26 evidence checks PASS, four graph exports PASS, all offline after `pip install`.
 
 The gate was evaluated on **93,295** real PinTrace dependency declarations, offline, against **real OSV affected ranges** — not a hand-labelled positive list. One command reproduces the committed verdict:
 
@@ -85,7 +87,7 @@ python -m venv .venv && .venv/Scripts/python -m pip install -e ".[dev]"   # POSI
 
 ## Demo video
 
-视频文件已生成：`trace-lens/demo/tracelens-demo.mp4`（110 秒，1600×900，H.264，由 `python demo/make_video.py` 从本轮真实产物重建）。
+视频文件已生成：`trace-lens/demo/tracelens-demo.mp4`（90 秒 / 6 帧，1600×900，H.264，由 `python demo/make_video.py` 从本轮真实产物重建：五模型四版本 → 同一受影响区间 → 22/17/8 收敛 → 仲裁表 → 公开命中 → 一条命令）。
 上传 YouTube/Vimeo 后把公开链接粘贴到这里，同时写回 `SUBMISSION.md` 与 `owner_work.json` 的 `demo_video.evidence`。英文逐字口播稿在 `trace-lens/demo/shotlist.md`；成片已含全部关键画面与字幕。
 
 ## GitHub URL
@@ -123,6 +125,6 @@ Required by Official Rules Sections 3 and 4. Stated plainly so judges can verify
 - [x] Public GitHub repo + README（已建并推送）
 - [x] topic `relate`（已加；`relate-neo4j-hackathon` 被 GitHub topic 目录拒绝，官方仅建议非必需）
 - [x] 持久化 Relate store 在仓库里（`trace-lens/real-traces/**/*.rl`，已入仓）
-- [x] 可运行代码，Relate 真的在跑（219 测试 + scan CLI，三 OS CI 全绿）
+- [x] 可运行代码，Relate 真的在跑（223 测试 + scan CLI，三 OS CI 全绿）
 - [x] 1–2 分钟演示视频文件（110 秒成片已生成；公开视频链接需本人上传后回填）
 - [x] AI 使用申报（已写好，上方全文可直接粘贴）

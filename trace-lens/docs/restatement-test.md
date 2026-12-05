@@ -55,6 +55,22 @@ evidence the trade is not worth it.
 Harness: `restate_test.py` (evaluation side, not shipped) — `python restate_test.py --submission <repo>
 --api-file <keys> --out <dir>`; `--rescore <dir>` re-applies the matcher to stored answers without new calls.
 
+## 本轮修复后复测（2026-12-05，首屏换成"五个模型四种版本全错"之后）
+
+首屏重写（第一句=五个模型四种版本全错 → 同一受影响区间 → 再给仲裁表）后，同一套 20 秒盲读复述测试重跑两批：
+
+| 批次 | 读者 | 卡 a) 说出"替谁做了什么决定" | 机制读对 | 读成计票/聚合器 |
+|---|---|---|---|---|
+| C | 8（4 qwen-plus / 4 deepseek-chat） | 8/8 | 8/8 | 0 |
+| D | 24（12 / 12） | 24/24 | 21/24（87.5%） | 0 |
+| 合计 | 32 | 32/32 | 29/32（90.6%） | 0/32 |
+
+三条结论：
+
+1. 首屏换掉"十个模型的答案收敛成一张表"之后，计票误读从 4/40 掉到 **0/32**；机制读对从 33/40（82.5%）抬到 29/32（90.6%）。
+2. 剩下 3 条不是误读成投票，而是停在"工具层"：例如"一个能生成仲裁表格的命令行工具"——它说得出决定、说不出图为什么必需。这是可接受的残余，不再靠首屏继续压。
+3. 样本量仍是 32，不是统计显著；数字只用来证明方向，不做精确比例声明。两批原始 `results.json` 存在评测侧工作目录（`state/relate-hackathon/restate-C/`、`restate-D/`，不进仓库），可由 `restate_test.py` 复跑。
+
 ## Raw panels
 
 | Panel | Copy | card | mechanism | vote misread |
