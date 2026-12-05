@@ -99,7 +99,7 @@ https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate
 
 ## Built With
 
-Python, Relate (embedded single-file store), Cypher, MCP, Datalog-style rule reasoning, pytest, Ruff
+Python, Neo4j, Relate (embedded single-file store), Cypher, MCP (Model Context Protocol), OpenTelemetry (OTLP/JSON), Datalog-style rule reasoning, pytest, Ruff
 
 ## AI and third-party disclosure
 
