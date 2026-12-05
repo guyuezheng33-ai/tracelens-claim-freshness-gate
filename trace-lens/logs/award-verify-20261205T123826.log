@@ -931,7 +931,7 @@
 }
 === [V3/完整性] real-scale traceable graph (pytest, offline) ===
 ....                                                                     [100%]
-4 passed in 0.56s
+4 passed in 1.78s
 === [V6/AI-agentic] real model call + graph-only rejection ===
 {
   "out": "<path> by Neo4j Hackathon\\trace-lens\\real-traces\\guardrail-run.json",
@@ -1220,7 +1220,7 @@ wrote <path> by Neo4j Hackathon\trace-lens\real-traces\reasoning\shared-retrieve
 === export provenance ===
 {
   "store": "real-traces/provenance/provenance.rl",
-  "store_sha256": "12cf908351ea240dcd67df21c46b1b7a5d3094ac2fdfa4cff6718dfed8f74318",
+  "store_sha256": "fc8b68eaf67fd0a057ef9f75df31fc09eba4cc7c99e481c247b7a9a8c22c6cbe",
   "counts": {
     "nodes": 19,
     "relationships": 19,
@@ -1264,7 +1264,7 @@ wrote <path> by Neo4j Hackathon\trace-lens\real-traces\reasoning\shared-retrieve
 === export scan ===
 {
   "store": "real-traces/scan/scan.rl",
-  "store_sha256": "0b35fd8f35bd1a58243e66b005263e6a6ae9372105c0a79f959f136e64dde4a1",
+  "store_sha256": "6cfd5ecf00c98e017f07826c42ecc2e99003fc76a2c682429091b603f93d068e",
   "counts": {
     "nodes": 162,
     "relationships": 175,
@@ -1308,7 +1308,7 @@ wrote <path> by Neo4j Hackathon\trace-lens\real-traces\reasoning\shared-retrieve
 === export convergence ===
 {
   "store": "real-traces/convergence/convergence.rl",
-  "store_sha256": "cfb3fdcdf9f916f0d2f6635eb0a4871b3e78288ee8b0ed62ce055b069f9080fa",
+  "store_sha256": "a9812ac787b3131907ca5097bd403497a2c1c17b795848d4030bc37ca09d66d5",
   "counts": {
     "nodes": 269,
     "relationships": 296,
@@ -1410,7 +1410,7 @@ wrote <path> by Neo4j Hackathon\trace-lens\real-traces\reasoning\shared-retrieve
     "<path> by Neo4j Hackathon\\trace-lens\\docs\\scan.svg",
     "<path> by Neo4j Hackathon\\trace-lens\\docs\\convergence.svg"
   ],
-  "bytes": 9533500
+  "bytes": 9533516
 }
 === [有用性/反证] born-stale counterfactual ===
 === cf-before answers ===
@@ -1491,10 +1491,10 @@ wrote <path> by Neo4j Hackathon\trace-lens\real-traces\reasoning\shared-retrieve
 }
 === [ALL] full test suite ===
 ........................................................................ [ 32%]
-........................................................................ [ 65%]
-........................................................................ [ 98%]
-...                                                                      [100%]
-219 passed in 29.93s
+........................................................................ [ 64%]
+........................................................................ [ 96%]
+........                                                                 [100%]
+224 passed in 32.62s
 === [EVIDENCE] programmatic evidence pack (this run only) ===
 {
   "json": "<path> by Neo4j Hackathon\\trace-lens\\docs\\first-place-evidence.json",
@@ -1528,6 +1528,6 @@ wrote <path> by Neo4j Hackathon\trace-lens\real-traces\reasoning\shared-retrieve
     "no_absolute_paths": true,
     "three_os_ci_matrix": true
   },
-  "tests": 219
+  "tests": 224
 }
 OK: six dimensions rebuilt and re-verified with this run's evidence

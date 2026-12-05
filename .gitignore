@@ -42,3 +42,7 @@ trace-lens/docs/REVIEW-ROUND2.md
 
 # ---- Local backup copy (never publish) ----
 _tracelens_backup_*/
+
+# ---- Verification logs: keep only the run EVIDENCE.md cites ----
+trace-lens/logs/award-verify-*.log
+!trace-lens/logs/award-verify-20261205T123826.log
