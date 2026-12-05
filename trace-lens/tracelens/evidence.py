@@ -42,6 +42,9 @@ FILES = {
     "multiagent": ROOT / "docs/multiagent-demo.json",
     "mcp_transcript": ROOT / "docs/mcp-transcript.jsonl",
     "explain": ROOT / "docs/scan-explain.json",
+    "agent_loop": ROOT / "docs/agent-loop.json",
+    "agent_loop_otlp": ROOT / "docs/agent-loop.otlp.json",
+    "agent_loop_receipts": ROOT / "docs/agent-loop-receipts.json",
     "workflow": ROOT.parent / ".github/workflows/tracelens.yml",
 }
 
@@ -135,6 +138,14 @@ def build() -> dict[str, Any]:
             ("endpoint", "request_sha256", "response_sha256", "latency_ms"))
         for c in explain_calls
     )
+    loop = _load("agent_loop")
+    loop_receipts = _load("agent_loop_receipts")
+    loop_otlp_doc = _load("agent_loop_otlp")
+    loop_otlp_spans_list = (((loop_otlp_doc.get("resourceSpans") or [{}])[0]
+                             .get("scopeSpans") or [{}])[0].get("spans") or [])
+    loop_otlp_spans = len(loop_otlp_spans_list)
+    loop_otlp_roots = [s for s in loop_otlp_spans_list if not s.get("parentSpanId")]
+    loop_otlp_root_trace = loop_otlp_roots[0].get("traceId") if len(loop_otlp_roots) == 1 else ""
 
     checks = {
         "eight_real_advisories_loaded": len(advisories) >= 8,
@@ -246,6 +257,23 @@ def build() -> dict[str, Any]:
             and explain.get("actions_explained") == len(explain_calls)
             and len(explain_calls) >= 8
             and explain_receipt_ok
+        ),
+        "agent_loop_trace_is_real": (
+            loop.get("mode") == "live"
+            and loop.get("driver") == "model"
+            and loop.get("outcome") == "accepted"
+            and bool(loop.get("final_version"))
+            and loop.get("gate_decides") is True
+            and loop.get("model_can_override") is False
+            and loop.get("verdict_from_gate") == "ACCEPT"
+            and any(p.get("clean") is True for p in loop.get("proposals") or [])
+            and any(s.get("name") == "mcp.tools/call" for s in loop.get("spans") or [])
+            and len(loop.get("spans") or []) >= 10
+            and loop_otlp_spans == len(loop.get("spans") or [])
+            and loop.get("trace_id") == loop_otlp_root_trace
+            and all(len(t.get("request_sha256", "")) == 64
+                    and (t.get("receipt") or {}).get("status") == 200
+                    for t in (loop_receipts.get("turns") or []))
         ),
         "no_absolute_paths": not path_hits,
         "three_os_ci_matrix": all(os in workflow for os in (

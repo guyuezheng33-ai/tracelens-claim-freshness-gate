@@ -1,0 +1,719 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "tracelens-fixloop"
+            }
+          },
+          {
+            "key": "tracelens.trace_kind",
+            "value": {
+              "stringValue": "agent-fix-loop"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "tracelens.fixloop",
+            "version": "1.0.0"
+          },
+          "spans": [
+            {
+              "traceId": "82c7ca1ea9c5647064bd0d853e3ba3f4",
+              "spanId": "656ef510661209e5",
+              "parentSpanId": "",
+              "name": "tracelens.fixloop",
+              "kind": 1,
+              "startTimeUnixNano": "1796472405300856800",
+              "endTimeUnixNano": "1796472408783914000",
+              "attributes": [
+                {
+                  "key": "accepted",
+                  "value": {
+                    "boolValue": true
+                  }
+                },
+                {
+                  "key": "cited_version",
+                  "value": {
+                    "stringValue": "10.0.0"
+                  }
+                },
+                {
+                  "key": "claim_id",
+                  "value": {
+                    "stringValue": "scan-claim-pillow-1"
+                  }
+                },
+                {
+                  "key": "final_version",
+                  "value": {
+                    "stringValue": "13.0.0"
+                  }
+                },
+                {
+                  "key": "mode",
+                  "value": {
+                    "stringValue": "live"
+                  }
+                },
+                {
+                  "key": "outcome",
+                  "value": {
+                    "stringValue": "accepted"
+                  }
+                },
+                {
+                  "key": "package",
+                  "value": {
+                    "stringValue": "pillow"
+                  }
+                },
+                {
+                  "key": "rounds",
+                  "value": {
+                    "intValue": "5"
+                  }
+                },
+                {
+                  "key": "status",
+                  "value": {
+                    "stringValue": "OK"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1,
+                "message": ""
+              }
+            },
+            {
+              "traceId": "82c7ca1ea9c5647064bd0d853e3ba3f4",
+              "spanId": "44932a83bcba60c8",
+              "parentSpanId": "656ef510661209e5",
+              "name": "agent.turn",
+              "kind": 1,
+              "startTimeUnixNano": "1796472405300863300",
+              "endTimeUnixNano": "1796472405970549300",
+              "attributes": [
+                {
+                  "key": "action",
+                  "value": {
+                    "stringValue": "tool"
+                  }
+                },
+                {
+                  "key": "round",
+                  "value": {
+                    "intValue": "1"
+                  }
+                },
+                {
+                  "key": "tool",
+                  "value": {
+                    "stringValue": "tracelens_scan_claim"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1,
+                "message": ""
+              }
+            },
+            {
+              "traceId": "82c7ca1ea9c5647064bd0d853e3ba3f4",
+              "spanId": "4fed9403ca8c5665",
+              "parentSpanId": "44932a83bcba60c8",
+              "name": "llm.turn",
+              "kind": 1,
+              "startTimeUnixNano": "1796472405300924500",
+              "endTimeUnixNano": "1796472405970378800",
+              "attributes": [
+                {
+                  "key": "latency_ms",
+                  "value": {
+                    "doubleValue": 669.205
+                  }
+                },
+                {
+                  "key": "model",
+                  "value": {
+                    "stringValue": "gpt-6-luna-classic"
+                  }
+                },
+                {
+                  "key": "request_sha256",
+                  "value": {
+                    "stringValue": "f1a7c55ea26b62a15efa2b137bd0f49885ac40313eddd0611436c0ebe8c2c6a7"
+                  }
+                },
+                {
+                  "key": "response_sha256",
+                  "value": {
+                    "stringValue": "e447f3dcaf5aa2c4cc0656917963db28705f9573e1e954651e2d1f43b377a860"
+                  }
+                },
+                {
+                  "key": "round",
+                  "value": {
+                    "intValue": "1"
+                  }
+                },
+                {
+                  "key": "usage_output",
+                  "value": {
+                    "intValue": "42"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1,
+                "message": ""
+              }
+            },
+            {
+              "traceId": "82c7ca1ea9c5647064bd0d853e3ba3f4",
+              "spanId": "2615a1ba93a00a1c",
+              "parentSpanId": "44932a83bcba60c8",
+              "name": "mcp.tools/call",
+              "kind": 1,
+              "startTimeUnixNano": "1796472405970413200",
+              "endTimeUnixNano": "1796472405970544800",
+              "attributes": [
+                {
+                  "key": "args_hash",
+                  "value": {
+                    "stringValue": "e981dd556a9eee85ac8c77dc17bea13eff15910008bf62213e380b0642577b16"
+                  }
+                },
+                {
+                  "key": "ok",
+                  "value": {
+                    "boolValue": true
+                  }
+                },
+                {
+                  "key": "result_chars",
+                  "value": {
+                    "intValue": "504"
+                  }
+                },
+                {
+                  "key": "round",
+                  "value": {
+                    "intValue": "1"
+                  }
+                },
+                {
+                  "key": "status",
+                  "value": {
+                    "stringValue": "OK"
+                  }
+                },
+                {
+                  "key": "tool",
+                  "value": {
+                    "stringValue": "tracelens_scan_claim"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1,
+                "message": ""
+              }
+            },
+            {
+              "traceId": "82c7ca1ea9c5647064bd0d853e3ba3f4",
+              "spanId": "20c6f32876910ad8",
+              "parentSpanId": "656ef510661209e5",
+              "name": "agent.turn",
+              "kind": 1,
+              "startTimeUnixNano": "1796472405970552500",
+              "endTimeUnixNano": "1796472406622576800",
+              "attributes": [
+                {
+                  "key": "error",
+                  "value": {
+                    "stringValue": "Extra data: line 2 column 1 (char 59)"
+                  }
+                },
+                {
+                  "key": "round",
+                  "value": {
+                    "intValue": "2"
+                  }
+                },
+                {
+                  "key": "status",
+                  "value": {
+                    "stringValue": "ERROR"
+                  }
+                }
+              ],
+              "status": {
+                "code": 2,
+                "message": "Extra data: line 2 column 1 (char 59)"
+              }
+            },
+            {
+              "traceId": "82c7ca1ea9c5647064bd0d853e3ba3f4",
+              "spanId": "c350c2321ce6028e",
+              "parentSpanId": "20c6f32876910ad8",
+              "name": "llm.turn",
+              "kind": 1,
+              "startTimeUnixNano": "1796472405970573100",
+              "endTimeUnixNano": "1796472406622526700",
+              "attributes": [
+                {
+                  "key": "latency_ms",
+                  "value": {
+                    "doubleValue": 651.797
+                  }
+                },
+                {
+                  "key": "model",
+                  "value": {
+                    "stringValue": "gpt-6-luna-classic"
+                  }
+                },
+                {
+                  "key": "request_sha256",
+                  "value": {
+                    "stringValue": "f74548a12724660cdcaa236f3db782cafeb8cb54be7023f3c629f5f0b9ada2d5"
+                  }
+                },
+                {
+                  "key": "response_sha256",
+                  "value": {
+                    "stringValue": "c1c44fd803434088b3fb472a1186d203081810440788e4a8e5e24ac605420878"
+                  }
+                },
+                {
+                  "key": "round",
+                  "value": {
+                    "intValue": "2"
+                  }
+                },
+                {
+                  "key": "usage_output",
+                  "value": {
+                    "intValue": "54"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1,
+                "message": ""
+              }
+            },
+            {
+              "traceId": "82c7ca1ea9c5647064bd0d853e3ba3f4",
+              "spanId": "eab2a35db24abdb5",
+              "parentSpanId": "656ef510661209e5",
+              "name": "agent.turn",
+              "kind": 1,
+              "startTimeUnixNano": "1796472406622591300",
+              "endTimeUnixNano": "1796472407365297400",
+              "attributes": [
+                {
+                  "key": "action",
+                  "value": {
+                    "stringValue": "tool"
+                  }
+                },
+                {
+                  "key": "round",
+                  "value": {
+                    "intValue": "3"
+                  }
+                },
+                {
+                  "key": "tool",
+                  "value": {
+                    "stringValue": "tracelens_advisory"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1,
+                "message": ""
+              }
+            },
+            {
+              "traceId": "82c7ca1ea9c5647064bd0d853e3ba3f4",
+              "spanId": "a056f5053e36c3a5",
+              "parentSpanId": "eab2a35db24abdb5",
+              "name": "llm.turn",
+              "kind": 1,
+              "startTimeUnixNano": "1796472406622637400",
+              "endTimeUnixNano": "1796472407364247700",
+              "attributes": [
+                {
+                  "key": "latency_ms",
+                  "value": {
+                    "doubleValue": 741.373
+                  }
+                },
+                {
+                  "key": "model",
+                  "value": {
+                    "stringValue": "gpt-6-luna-classic"
+                  }
+                },
+                {
+                  "key": "request_sha256",
+                  "value": {
+                    "stringValue": "8364db577b3fdbe0cb0e34e4a6d3fb8195221b88f7f0b6d77539f72f6615f3b9"
+                  }
+                },
+                {
+                  "key": "response_sha256",
+                  "value": {
+                    "stringValue": "37439ab54dab34fd18a5b8250ec21cd012b0458b5e8cd36f7ed40828c7306694"
+                  }
+                },
+                {
+                  "key": "round",
+                  "value": {
+                    "intValue": "3"
+                  }
+                },
+                {
+                  "key": "usage_output",
+                  "value": {
+                    "intValue": "23"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1,
+                "message": ""
+              }
+            },
+            {
+              "traceId": "82c7ca1ea9c5647064bd0d853e3ba3f4",
+              "spanId": "6c64655006a9a844",
+              "parentSpanId": "eab2a35db24abdb5",
+              "name": "mcp.tools/call",
+              "kind": 1,
+              "startTimeUnixNano": "1796472407364279000",
+              "endTimeUnixNano": "1796472407365292500",
+              "attributes": [
+                {
+                  "key": "args_hash",
+                  "value": {
+                    "stringValue": "e01457623a0a44a2db581be0baf442c16e63ee64a4a29d1f5e93cd3777b67c43"
+                  }
+                },
+                {
+                  "key": "ok",
+                  "value": {
+                    "boolValue": true
+                  }
+                },
+                {
+                  "key": "result_chars",
+                  "value": {
+                    "intValue": "319"
+                  }
+                },
+                {
+                  "key": "round",
+                  "value": {
+                    "intValue": "3"
+                  }
+                },
+                {
+                  "key": "status",
+                  "value": {
+                    "stringValue": "OK"
+                  }
+                },
+                {
+                  "key": "tool",
+                  "value": {
+                    "stringValue": "tracelens_advisory"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1,
+                "message": ""
+              }
+            },
+            {
+              "traceId": "82c7ca1ea9c5647064bd0d853e3ba3f4",
+              "spanId": "fe1d115a2163497d",
+              "parentSpanId": "656ef510661209e5",
+              "name": "agent.turn",
+              "kind": 1,
+              "startTimeUnixNano": "1796472407365302600",
+              "endTimeUnixNano": "1796472408132833700",
+              "attributes": [
+                {
+                  "key": "action",
+                  "value": {
+                    "stringValue": "tool"
+                  }
+                },
+                {
+                  "key": "round",
+                  "value": {
+                    "intValue": "4"
+                  }
+                },
+                {
+                  "key": "tool",
+                  "value": {
+                    "stringValue": "tracelens_gate_check"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1,
+                "message": ""
+              }
+            },
+            {
+              "traceId": "82c7ca1ea9c5647064bd0d853e3ba3f4",
+              "spanId": "cb754c4985d26ad4",
+              "parentSpanId": "fe1d115a2163497d",
+              "name": "llm.turn",
+              "kind": 1,
+              "startTimeUnixNano": "1796472407365332200",
+              "endTimeUnixNano": "1796472408129587400",
+              "attributes": [
+                {
+                  "key": "latency_ms",
+                  "value": {
+                    "doubleValue": 764.115
+                  }
+                },
+                {
+                  "key": "model",
+                  "value": {
+                    "stringValue": "gpt-6-luna-classic"
+                  }
+                },
+                {
+                  "key": "request_sha256",
+                  "value": {
+                    "stringValue": "51f26280ecc5b9db92c9a2a210139ee66b10cfe23f2722887e3c56da2be99891"
+                  }
+                },
+                {
+                  "key": "response_sha256",
+                  "value": {
+                    "stringValue": "c42484508f7509fc4ed418345b51c300d2514f9d9373a8112d6b2e6f04c97468"
+                  }
+                },
+                {
+                  "key": "round",
+                  "value": {
+                    "intValue": "4"
+                  }
+                },
+                {
+                  "key": "usage_output",
+                  "value": {
+                    "intValue": "29"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1,
+                "message": ""
+              }
+            },
+            {
+              "traceId": "82c7ca1ea9c5647064bd0d853e3ba3f4",
+              "spanId": "3ffd44fae7d08a4b",
+              "parentSpanId": "fe1d115a2163497d",
+              "name": "mcp.tools/call",
+              "kind": 1,
+              "startTimeUnixNano": "1796472408129609900",
+              "endTimeUnixNano": "1796472408132829200",
+              "attributes": [
+                {
+                  "key": "args_hash",
+                  "value": {
+                    "stringValue": "9d2b1e14c34d9f6914b916ae56e2b97ee232c33d041f3f52eda8ddaafd723690"
+                  }
+                },
+                {
+                  "key": "ok",
+                  "value": {
+                    "boolValue": true
+                  }
+                },
+                {
+                  "key": "result_chars",
+                  "value": {
+                    "intValue": "172"
+                  }
+                },
+                {
+                  "key": "round",
+                  "value": {
+                    "intValue": "4"
+                  }
+                },
+                {
+                  "key": "status",
+                  "value": {
+                    "stringValue": "OK"
+                  }
+                },
+                {
+                  "key": "tool",
+                  "value": {
+                    "stringValue": "tracelens_gate_check"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1,
+                "message": ""
+              }
+            },
+            {
+              "traceId": "82c7ca1ea9c5647064bd0d853e3ba3f4",
+              "spanId": "a0380e4754c40814",
+              "parentSpanId": "656ef510661209e5",
+              "name": "agent.turn",
+              "kind": 1,
+              "startTimeUnixNano": "1796472408132839900",
+              "endTimeUnixNano": "1796472408783909800",
+              "attributes": [
+                {
+                  "key": "accepted",
+                  "value": {
+                    "boolValue": true
+                  }
+                },
+                {
+                  "key": "action",
+                  "value": {
+                    "stringValue": "proposal"
+                  }
+                },
+                {
+                  "key": "round",
+                  "value": {
+                    "intValue": "5"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1,
+                "message": ""
+              }
+            },
+            {
+              "traceId": "82c7ca1ea9c5647064bd0d853e3ba3f4",
+              "spanId": "883e24c33cd53999",
+              "parentSpanId": "a0380e4754c40814",
+              "name": "llm.turn",
+              "kind": 1,
+              "startTimeUnixNano": "1796472408132876500",
+              "endTimeUnixNano": "1796472408783848000",
+              "attributes": [
+                {
+                  "key": "latency_ms",
+                  "value": {
+                    "doubleValue": 650.769
+                  }
+                },
+                {
+                  "key": "model",
+                  "value": {
+                    "stringValue": "gpt-6-luna-classic"
+                  }
+                },
+                {
+                  "key": "request_sha256",
+                  "value": {
+                    "stringValue": "8f0192d5ba70a880d80cd96c5f83aa583c9d989a8acbcf13f2dcf66146400b09"
+                  }
+                },
+                {
+                  "key": "response_sha256",
+                  "value": {
+                    "stringValue": "91226dc8fa788238673fead865bdf33d575fd23bf69e66ab3ac69f297504abf7"
+                  }
+                },
+                {
+                  "key": "round",
+                  "value": {
+                    "intValue": "5"
+                  }
+                },
+                {
+                  "key": "usage_output",
+                  "value": {
+                    "intValue": "37"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1,
+                "message": ""
+              }
+            },
+            {
+              "traceId": "82c7ca1ea9c5647064bd0d853e3ba3f4",
+              "spanId": "ec81151207152833",
+              "parentSpanId": "a0380e4754c40814",
+              "name": "gate.check",
+              "kind": 1,
+              "startTimeUnixNano": "1796472408783870000",
+              "endTimeUnixNano": "1796472408783908100",
+              "attributes": [
+                {
+                  "key": "clean",
+                  "value": {
+                    "boolValue": true
+                  }
+                },
+                {
+                  "key": "package",
+                  "value": {
+                    "stringValue": "pillow"
+                  }
+                },
+                {
+                  "key": "proposed_version",
+                  "value": {
+                    "stringValue": "13.0.0"
+                  }
+                },
+                {
+                  "key": "round",
+                  "value": {
+                    "intValue": "5"
+                  }
+                },
+                {
+                  "key": "status",
+                  "value": {
+                    "stringValue": "OK"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1,
+                "message": ""
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

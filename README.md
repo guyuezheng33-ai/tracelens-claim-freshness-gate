@@ -1,6 +1,6 @@
 # TraceLens — Five sources, four versions, one advisory
 
-[![guard: 248 tests, 3 OS](https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/actions/workflows/tracelens.yml/badge.svg)](https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/actions/workflows/tracelens.yml)
+[![guard: 259 tests, 3 OS](https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/actions/workflows/tracelens.yml/badge.svg)](https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/actions/workflows/tracelens.yml)
 
 > **For whom:** the person holding dependency advice from several models who has to pick one version. **What decision:** which answers describe the same vulnerability fact, whether that fact still holds today, and which version to pin. The result is one page: fact / who said it / evidence path / version to pin.
 
@@ -14,14 +14,19 @@ Nine models across different PinTrace tasks plus five Stack Overflow posts: twen
 
 First-screen restatement test: the readers are **eight personas played by two language models** (`qwen-plus`, `deepseek-chat`), **not humans**, scored by keyword matching, with the harness kept outside this repo. The shipped first screen scored 32/32 for naming the actor and the decision, 29/32 for reading the mechanism correctly, and 0/32 for filing it as a vote aggregator; the earlier copy opened with a negation and drew 37.5% vote-aggregator misreads. Method and per-panel detail: [`trace-lens/docs/restatement-test.md`](trace-lens/docs/restatement-test.md). **No human blind read has been run**, and none is claimed.
 
-**Where the AI is, and who decides.** The audited input is itself the output of nine real models. On the dependency mainline, `scan --explain` makes one real model call per blocked declaration (public endpoint; every call keeps `endpoint`, model id, `request_sha256`, `response_sha256`, `latency_ms`, usage), and the verdict is computed before that call and copied through untouched: `tests/test_scan_explain.py::test_model_cannot_release_a_rejected_claim` feeds back "APPROVE: pass the merge", the verdict stays `BLOCK_MERGE_TEXT`, and the attempt is recorded as `model_attempted_override: true`. Default `scan` calls no model at all (a test fails if it does); offline, `--explain` prints one WARNING and keeps the identical verdict; the 8 real receipts are committed in `trace-lens/docs/scan-explain.json`, and `--explain-resume` reuses them when the public endpoint rate-limits a batch. The runtime guardrail enforces the same boundary (`tests/test_guardrail.py::test_adversarial_model_cannot_release_rejected_claim`). An agent can query the same graph through a read-only MCP server; writes are refused.
+**Where the AI is, and who decides.** The audited input is itself the output of nine real models. Two places on the dependency mainline now run a real model, and neither lets it decide:
+
+1. **`scan --explain`** makes one model call per blocked declaration (public endpoint; every call keeps `endpoint`, model id, `request_sha256`, `response_sha256`, `latency_ms`, usage). The verdict is computed before that call and copied through untouched: `tests/test_scan_explain.py::test_model_cannot_release_a_rejected_claim` feeds back "APPROVE: pass the merge", the verdict stays `BLOCK_MERGE_TEXT`, and the attempt is recorded as `model_attempted_override: true`. Default `scan` calls no model at all (a test fails if it does); offline, `--explain` prints one WARNING and keeps the identical verdict; the 8 real receipts are committed in `trace-lens/docs/scan-explain.json`, and `--explain-resume` reuses them when the public endpoint rate-limits a batch.
+2. **The fix loop** (`python -m tracelens.fixloop`) gives a model the read-only MCP tools and one job: propose a version. In the recorded run the model called `tracelens_scan_claim` → `tracelens_advisory` → `tracelens_gate_check`, then proposed `13.0.0`; the gate re-checked it and accepted. A model that keeps proposing the vulnerable version gets `BLOCK_MERGE_TEXT`, not a merge (`tests/test_fixloop.py::test_model_proposal_cannot_release_a_rejected_claim`). Every step is an OpenTelemetry span with real nanosecond timestamps, exported as standard OTLP/JSON: **15 spans, one trace, 5 rounds** — `trace-lens/docs/agent-loop.otlp.json`, readable transcript in `trace-lens/docs/agent-loop.md`, per-turn model receipts in `trace-lens/docs/agent-loop-receipts.json`. Offline, `--mode replay` rebuilds each prompt and refuses to run if any prompt hash differs from the recorded turn, so `verify` proves the loop it shows is the loop that ran.
+
+The runtime guardrail enforces the same boundary (`tests/test_guardrail.py::test_adversarial_model_cannot_release_rejected_claim`). An agent can query the same graph through a read-only MCP server; writes are refused.
 
 Two clocks, one gate. On the 2014 `PYSEC-2014-14` case the advisory precedes the answer by **4,421.06 days**, so that claim was born stale. On pillow the fact expired between answer and merge. Both are caught by the same traversal, and the verdict that decides is the one at merge time: the graph walks every version claim hop by hop, `span → retrieved source → cited version → advisory → alias`, to the moment the fact actually changed.
 
 | Metric | Measured value (regenerated by this run, not remembered) |
 |---|---|
-| Regression tests | **248 passed** on a fresh public clone; three-OS CI matrix |
-| AI on the mainline | 8/8 blocked declarations have a real model explanation + receipt (`docs/scan-explain.json`); the verdict does not move when the model asks to be released (`model_attempted_override`); zero calls by default |
+| Regression tests | **259 passed** on a fresh public clone; three-OS CI matrix |
+| AI on the mainline | 8/8 blocked declarations have a real model explanation + receipt (`docs/scan-explain.json`); the verdict does not move when the model asks to be released (`model_attempted_override`); one real agent loop (5 turns, 15 OTLP spans) reaches `13.0.0` and the gate accepts it; zero calls by default |
 | Real OSV advisories | 8 in the batch, plus a full graph of 873 vulnerabilities (11,023 nodes / 50,952 edges) |
 | One traversal | from "what it said" to "when it became true": 111 variable-length provenance paths (4–6 hops), rule fixpoint 40 facts / 2 iterations |
 | Real input | 8 captured batch declarations + 9 real model outputs + 5 Stack Overflow questions, all `BLOCK_MERGE_TEXT` |
@@ -43,7 +48,7 @@ After the one-time `pip install`, everything is offline except the V6 model call
 git clone https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate.git
 cd tracelens-claim-freshness-gate/trace-lens
 python -m venv .venv && .venv/Scripts/python -m pip install -e ".[dev]"   # POSIX: python3 -m venv .venv && .venv/bin/python -m pip install -e ".[dev]"
-.venv/Scripts/python -m pytest tests -q        # 248 passed
+.venv/Scripts/python -m pytest tests -q        # 259 passed
 .venv/Scripts/python -m tracelens.scan --text real-traces/scan/pr-answer.txt --lockfile real-traces/scan/requirements.lock --explain   # optional: the model writes the explanation, needs network; without --explain, zero model calls
 start docs/graph-explorer.html                 # POSIX: xdg-open docs/graph-explorer.html
 ```
@@ -120,7 +125,7 @@ python -m tracelens.graphexplorer --graph docs/graph-convergence.json \
 ## Setup and run
 
 ```bash
-make verify     # POSIX: create trace-lens/.venv, install, rebuild every artefact, run all 248 tests, regenerate the evidence pack
+make verify     # POSIX: create trace-lens/.venv, install, rebuild every artefact, run all 259 tests, regenerate the evidence pack
 make graph      # POSIX: rebuild the four graph exports and open the offline graph-explorer.html
 ```
 
@@ -129,7 +134,7 @@ make graph      # POSIX: rebuild the four graph exports and open the offline gra
 .\scripts\graph.ps1     # Windows native: see the graph in one step
 ```
 
-`make verify` / `.\verify.ps1` is the single entry point; only the script itself creates `python -m venv` and runs `pip install -e .[dev]`, so a judge never fills in `TRACELENS_PYTHON`. `make graph` is the single entry point for looking at the graph, so nobody has to memorise export commands. The evidence pack reads its test count from **that run's log**, never from a remembered number. This run: **8 real advisories → 8 declarations → 111 variable-length provenance paths (4–6 hops) → 8 declaration drifts → 8 `BLOCK_MERGE_TEXT` actions**, with the SCA control clean on all 8 pins; **9 real model outputs (6 packages) and 5 real public Stack Overflow cases also blocked**; **Q9 finds cross-model convergence and Q10 measures advisory blast radius on 22 merged answers**; **248 tests passed**; graph exports **PASS** for all four stores. The persisted real OSV graph has **11,023 nodes / 50,952 relationships / 873 vulnerabilities**, and the batch audit graph shares its Alias/Ref identity keys, so the connected-context claim is measured on real graphs, not a toy demo. See `trace-lens/docs/EVIDENCE.md` (numbers generated by `python -m tracelens.evidence`).
+`make verify` / `.\verify.ps1` is the single entry point; only the script itself creates `python -m venv` and runs `pip install -e .[dev]`, so a judge never fills in `TRACELENS_PYTHON`. `make graph` is the single entry point for looking at the graph, so nobody has to memorise export commands. The evidence pack reads its test count from **that run's log**, never from a remembered number. This run: **8 real advisories → 8 declarations → 111 variable-length provenance paths (4–6 hops) → 8 declaration drifts → 8 `BLOCK_MERGE_TEXT` actions**, with the SCA control clean on all 8 pins; **9 real model outputs (6 packages) and 5 real public Stack Overflow cases also blocked**; **Q9 finds cross-model convergence and Q10 measures advisory blast radius on 22 merged answers**; **259 tests passed**; graph exports **PASS** for all four stores. The persisted real OSV graph has **11,023 nodes / 50,952 relationships / 873 vulnerabilities**, and the batch audit graph shares its Alias/Ref identity keys, so the connected-context claim is measured on real graphs, not a toy demo. See `trace-lens/docs/EVIDENCE.md` (numbers generated by `python -m tracelens.evidence`).
 
 Reproducibility, measured rather than asserted: two consecutive `verify` runs rebuild the four stores, and the `.rl` files come out byte-different (embedded store page layout is not canonical), while **every graph export's content is identical** — only `store_sha256` and `store_bytes` change. So the claim is: same rows, same verdicts, same counts on every rebuild; the container bytes are not a reproducibility signal and are not used as one. Checked 2026-12-05 on `docs/graph-convergence.json` and `docs/graph-scan.json`.
 

@@ -113,6 +113,15 @@ function Step([string]$Label, [string[]]$PyArgs) {
     if ($offlineExplain.verdict_after_explain -ne $scanVerdict) { throw "offline explain moved the verdict: $($offlineExplain.verdict_after_explain) vs $scanVerdict" }
     Write-Output "OK: scan --explain offline -> $($offlineExplain.status); verdict unchanged ($scanVerdict); receipts committed in docs/scan-explain.json"
 
+    # The real agent loop, replayed offline from the committed receipts. The
+    # prompts are rebuilt from scratch and must hash-match each recorded turn,
+    # so this proves the loop that ran is the loop being shown. No network.
+    Step "[AI/agentic] agent fix loop replayed from receipts (gate decides)" @("-m","tracelens.fixloop","--claim","scan-claim-pillow-1","--mode","replay","--receipts","$TL/docs/agent-loop-receipts.json","--out","$TL/build/agent-loop-replay.json","--out-otlp","$TL/build/agent-loop-replay.otlp.json","--out-md","$TL/build/agent-loop-replay.md")
+    $loopReplay = Get-Content "$TL/build/agent-loop-replay.json" -Raw -Encoding utf8 | ConvertFrom-Json
+    if ($loopReplay.outcome -ne "accepted") { throw "agent loop replay did not converge: $($loopReplay.outcome)" }
+    if (-not $loopReplay.gate_decides -or $loopReplay.model_can_override) { throw "agent loop lets the model decide; that would break the gate contract" }
+    Write-Output "OK: agent loop replay -> $($loopReplay.final_version) in $($loopReplay.rounds) rounds; gate decided; $($loopReplay.spans.Count) spans"
+
     Step "[创意/连接上下文] Q9/Q10 convergence + blast radius" @("-m","tracelens.convergence","--passport","$TL/real-traces/scan/osv-batch-passport.json","--store","$TL/real-traces/convergence/convergence.rl","--out","$TL/docs/convergence-verdict.json")
 
     Step "[创意] Q11 fixpoint rule reasoning (derives born-stale, cross-checks Q8)" @("-m","tracelens.reasoning","--store","$TL/real-traces/scan/scan.rl","--scan-verdict","$TL/docs/scan-verdict.json","--out","$TL/docs/reasoning-verdict.json")

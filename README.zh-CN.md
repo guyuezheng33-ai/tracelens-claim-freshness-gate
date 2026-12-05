@@ -14,14 +14,19 @@
 
 首屏复述测试：受试者是**两个语言模型扮演的八个 persona**（`qwen-plus`、`deepseek-chat`），**不是真人**，按关键词匹配打分，测试台不在本仓。当前首屏 32/32 说对了"替谁、做什么决定"，29/32 读对了机制，0/32 把它当投票聚合器；改前的旧文案以否定句开头，招来 37.5% 的"投票聚合器"误读。方法与逐组明细：[`trace-lens/docs/restatement-test.md`](trace-lens/docs/restatement-test.md)。**没有做过真人盲读，也没有声称做过。**
 
-**AI 在哪，谁做决定。** 被审的输入本身就是九个真实模型的输出。在依赖主线上，`scan --explain` 对每条被拦的声明做一次真实模型调用（公共端点；每次调用都留 `endpoint`、模型 id、`request_sha256`、`response_sha256`、`latency_ms`、用量），而判定在调用之前就算完，之后原样拷贝透过：`tests/test_scan_explain.py::test_model_cannot_release_a_rejected_claim` 把"APPROVE: pass the merge"喂回去，判定仍是 `BLOCK_MERGE_TEXT`，并记下 `model_attempted_override: true`。默认的 `scan` 一次模型都不调（有测试盯着）；断网时 `--explain` 打一行 WARNING、判定不变；8 条真实回执提交在 `trace-lens/docs/scan-explain.json`，`--explain-resume` 在公共端点限流时复用它们。运行时 guardrail 守同一条边界（`tests/test_guardrail.py::test_adversarial_model_cannot_release_rejected_claim`）。agent 可以经只读 MCP server 查同一张图，写操作被拒。
+**AI 在哪，谁做决定。** 被审的输入本身就是九个真实模型的输出。依赖主线上现在有两处跑真实模型，两处都不让它做决定：
+
+1. **`scan --explain`** 对每条被拦的声明做一次真实模型调用（公共端点；每次调用都留 `endpoint`、模型 id、`request_sha256`、`response_sha256`、`latency_ms`、用量）。判定在调用之前就算完，之后原样拷贝透过：`tests/test_scan_explain.py::test_model_cannot_release_a_rejected_claim` 把"APPROVE: pass the merge"喂回去，判定仍是 `BLOCK_MERGE_TEXT`，并记下 `model_attempted_override: true`。默认的 `scan` 一次模型都不调（有测试盯着）；断网时 `--explain` 打一行 WARNING、判定不变；8 条真实回执提交在 `trace-lens/docs/scan-explain.json`，`--explain-resume` 在公共端点限流时复用它们。
+2. **修正回路**（`python -m tracelens.fixloop`）把只读 MCP 工具交给模型，只让它做一件事：提一个版本。录下来的那一轮里，模型依次调用 `tracelens_scan_claim` → `tracelens_advisory` → `tracelens_gate_check`，然后提出 `13.0.0`；闸门复核后接受。一直提漏洞版本的模型只会拿到 `BLOCK_MERGE_TEXT`，拿不到合并（`tests/test_fixloop.py::test_model_proposal_cannot_release_a_rejected_claim`）。每一步都是一个带真实纳秒时间戳的 OpenTelemetry span，导出为标准 OTLP/JSON：**15 个 span、一条 trace、5 轮**——`trace-lens/docs/agent-loop.otlp.json`，人能读的转录在 `trace-lens/docs/agent-loop.md`，逐轮模型回执在 `trace-lens/docs/agent-loop-receipts.json`。离线 `--mode replay` 会重建每条 prompt，prompt 哈希与录制不符就拒绝运行，所以 `verify` 证明了它演示的回路就是跑过的回路。
+
+运行时 guardrail 守同一条边界（`tests/test_guardrail.py::test_adversarial_model_cannot_release_rejected_claim`）。agent 可以经只读 MCP server 查同一张图，写操作被拒。
 
 两个时钟，一道闸门。2014 年那条 `PYSEC-2014-14` 案例里，公告早于答案 **4,421.06 天**，属于**生下来就过期（born stale）**；pillow 这条是**在途过期**：答案写下时是对的，合并前公告落地。两种情况由同一次遍历抓住，而真正拍板的判定是合并时刻：图沿 `span → 检索到的来源 → 引用的版本 → 公告 → 别名` 逐跳走，走到事实真正改变的那一刻。
 
 | 指标 | 本次运行重新生成的值（不是记忆里的数） |
 |---|---|
-| 回归测试 | 公开新克隆上 **248 passed**；CI 三 OS 矩阵 |
-| 主线上的 AI | 8/8 条被拦声明都有真实模型解释 + 回执（`docs/scan-explain.json`）；模型要求放行时判定不动（`model_attempted_override`）；默认零调用 |
+| 回归测试 | 公开新克隆上 **259 passed**；CI 三 OS 矩阵 |
+| 主线上的 AI | 8/8 条被拦声明都有真实模型解释 + 回执（`docs/scan-explain.json`）；模型要求放行时判定不动（`model_attempted_override`）；一条真实 agent 回路（5 轮、15 个 OTLP span）走到 `13.0.0` 并被闸门接受；默认零调用 |
 | 真实 OSV 公告 | 批量 8 条，另有整图 873 条漏洞（11,023 节点 / 50,952 边） |
 | 一次遍历 | 从"它说了什么"到"事实何时成立"：111 条不定长溯源路径（4–6 跳），规则不动点 40 事实 / 2 轮 |
 | 真实输入 | 8 条捕获的批量声明 + 9 条真实模型输出 + 5 条 Stack Overflow 提问，全部 `BLOCK_MERGE_TEXT` |
@@ -41,7 +46,7 @@
 git clone https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate.git
 cd tracelens-claim-freshness-gate/trace-lens
 python -m venv .venv && .venv/Scripts/python -m pip install -e ".[dev]"   # POSIX: python3 -m venv .venv && .venv/bin/python -m pip install -e ".[dev]"
-.venv/Scripts/python -m pytest tests -q        # 248 passed
+.venv/Scripts/python -m pytest tests -q        # 259 passed
 .venv/Scripts/python -m tracelens.scan --text real-traces/scan/pr-answer.txt --lockfile real-traces/scan/requirements.lock --explain   # 可选：模型写解释，需要联网；不加 --explain 则零模型调用
 start docs/graph-explorer.html                 # POSIX: xdg-open docs/graph-explorer.html
 ```
@@ -118,7 +123,7 @@ python -m tracelens.graphexplorer --graph docs/graph-convergence.json \
 ## 安装与运行
 
 ```bash
-make verify     # POSIX：建 trace-lens/.venv、安装、重建全部产物、跑 248 个测试、重生成证据包
+make verify     # POSIX：建 trace-lens/.venv、安装、重建全部产物、跑 259 个测试、重生成证据包
 make graph      # POSIX：重建四个图导出并打开离线 graph-explorer.html
 ```
 
@@ -127,7 +132,7 @@ make graph      # POSIX：重建四个图导出并打开离线 graph-explorer.ht
 .\scripts\graph.ps1     # Windows 原生：一行看图
 ```
 
-`make verify` / `.\verify.ps1` 是唯一入口；只有脚本自己在内部建 `python -m venv`、跑 `pip install -e .[dev]`，评委不用手填 `TRACELENS_PYTHON`。证据包的测试数从**那一次运行的日志**读，从不从记忆里取。本轮：**8 条真实公告 → 8 条声明 → 111 条不定长溯源路径（4–6 跳）→ 8 条声明漂移 → 8 个 `BLOCK_MERGE_TEXT` 动作**，同时 SCA 对照在 8 个 pin 上全部干净；**9 条真实模型输出（6 个包）和 5 个真实公开 Stack Overflow 案例也全部被拦**；**Q9 找到跨模型收敛、Q10 在 22 条合并答案上量出公告爆炸半径**；**248 tests passed**；四个 store 的图导出全部 **PASS**。持久化的真实 OSV 图有 **11,023 节点 / 50,952 关系 / 873 条漏洞**，批量审计图与它共享 Alias/Ref 身份键，所以"连接的上下文"这个说法是在真实图上量出来的，不是玩具 demo。见 `trace-lens/docs/EVIDENCE.md`（数字由 `python -m tracelens.evidence` 生成）。
+`make verify` / `.\verify.ps1` 是唯一入口；只有脚本自己在内部建 `python -m venv`、跑 `pip install -e .[dev]`，评委不用手填 `TRACELENS_PYTHON`。证据包的测试数从**那一次运行的日志**读，从不从记忆里取。本轮：**8 条真实公告 → 8 条声明 → 111 条不定长溯源路径（4–6 跳）→ 8 条声明漂移 → 8 个 `BLOCK_MERGE_TEXT` 动作**，同时 SCA 对照在 8 个 pin 上全部干净；**9 条真实模型输出（6 个包）和 5 个真实公开 Stack Overflow 案例也全部被拦**；**Q9 找到跨模型收敛、Q10 在 22 条合并答案上量出公告爆炸半径**；**259 tests passed**；四个 store 的图导出全部 **PASS**。持久化的真实 OSV 图有 **11,023 节点 / 50,952 关系 / 873 条漏洞**，批量审计图与它共享 Alias/Ref 身份键，所以"连接的上下文"这个说法是在真实图上量出来的，不是玩具 demo。见 `trace-lens/docs/EVIDENCE.md`（数字由 `python -m tracelens.evidence` 生成）。
 
 可复现性，是量出来的不是声明的：连续两次 `verify` 重建四个 store，`.rl` 文件字节不同（store 内嵌页布局不是规范化的），但**每个图导出的内容完全一致**——只有 `store_sha256` 和 `store_bytes` 变。所以结论是：每次重建，同样的行、同样的判定、同样的计数；容器字节不是可复现性信号，也没被当成信号。2026-12-05 在 `docs/graph-convergence.json` 和 `docs/graph-scan.json` 上核对过。
 

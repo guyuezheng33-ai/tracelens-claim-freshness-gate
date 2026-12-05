@@ -1,0 +1,301 @@
+{
+  "schema": "tracelens/agent-fix-loop-receipts@1",
+  "claim_id": "scan-claim-pillow-1",
+  "turns": [
+    {
+      "round": 1,
+      "request_sha256": "f1a7c55ea26b62a15efa2b137bd0f49885ac40313eddd0611436c0ebe8c2c6a7",
+      "content": "{\"tool\":\"tracelens_scan_claim\",\"args\":{\"claim_id\":\"scan-claim-pillow-1\"}} \nNdzi",
+      "receipt": {
+        "endpoint": "https://text.pollinations.ai/openai",
+        "model_requested": "openai",
+        "model_returned": "gpt-6-luna-classic",
+        "response_id": "pllns_7eacde2ea02468157de61e8f83ce7596",
+        "status": 200,
+        "latency_ms": 669.205,
+        "request_sha256": "b4bf42549db92653a91b1c4310919708c0d3d4030d8458afb2150e756cdfe7b9",
+        "response_sha256": "5e7157463e1d3389a6e3d5a26486a3a808c442c03acad30c6082ccd2ca4e11d7",
+        "prompt_messages": [
+          {
+            "role": "system",
+            "sha256": "085d68cdc075159496d13aa5c3d76bfdfb9ebaa21755d6022d23dd1db26ebab9"
+          },
+          {
+            "role": "user",
+            "sha256": "a9343cb216450e77121c9829095aca47e76dfebb0b70244f2b3c87d9b417e535"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 295,
+          "completion_tokens": 42,
+          "total_tokens": 337,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "image_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      "claim_id": "scan-claim-pillow-1"
+    },
+    {
+      "round": 2,
+      "request_sha256": "f74548a12724660cdcaa236f3db782cafeb8cb54be7023f3c629f5f0b9ada2d5",
+      "content": "{\"tool\":\"tracelens_advisory\",\"args\":{\"package\":\"pillow\"}} \n{\"tool\":\"tracelens_advisory\",\"args\":{\"package\":\"pillow\"}}",
+      "receipt": {
+        "endpoint": "https://text.pollinations.ai/openai",
+        "model_requested": "openai",
+        "model_returned": "gpt-6-luna-classic",
+        "response_id": "pllns_2a4ce10daefddefc58da8c40b1f0273f",
+        "status": 200,
+        "latency_ms": 651.797,
+        "request_sha256": "c2b58ebc6a55adc5dad9d14e254d11e4494ee26c679c8c16bdc40e16d307927c",
+        "response_sha256": "1426932832b293f2776ea1152b0e621fcfe66886bf1b5a76c3616b915f2715a5",
+        "prompt_messages": [
+          {
+            "role": "system",
+            "sha256": "085d68cdc075159496d13aa5c3d76bfdfb9ebaa21755d6022d23dd1db26ebab9"
+          },
+          {
+            "role": "user",
+            "sha256": "a9343cb216450e77121c9829095aca47e76dfebb0b70244f2b3c87d9b417e535"
+          },
+          {
+            "role": "assistant",
+            "sha256": "e447f3dcaf5aa2c4cc0656917963db28705f9573e1e954651e2d1f43b377a860"
+          },
+          {
+            "role": "user",
+            "sha256": "0401b1d7903b75c18eec27a003870bbe2ff31f28caad884860062fb8eab67571"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 506,
+          "completion_tokens": 54,
+          "total_tokens": 560,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "image_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      "claim_id": "scan-claim-pillow-1"
+    },
+    {
+      "round": 3,
+      "request_sha256": "8364db577b3fdbe0cb0e34e4a6d3fb8195221b88f7f0b6d77539f72f6615f3b9",
+      "content": "{\"tool\":\"tracelens_advisory\",\"args\":{\"package\":\"pillow\"}}",
+      "receipt": {
+        "endpoint": "https://text.pollinations.ai/openai",
+        "model_requested": "openai",
+        "model_returned": "gpt-6-luna-classic",
+        "response_id": "pllns_4f99c922037b9ed1940107fb72446d68",
+        "status": 200,
+        "latency_ms": 741.373,
+        "request_sha256": "45d2da768b088217a20dedda30f2f55c1b40347b985163efb996d087fc7c326b",
+        "response_sha256": "efa6c037d660a965fe4469c5b6461865a3c33d2027980dbe5cd455851bcffd1e",
+        "prompt_messages": [
+          {
+            "role": "system",
+            "sha256": "085d68cdc075159496d13aa5c3d76bfdfb9ebaa21755d6022d23dd1db26ebab9"
+          },
+          {
+            "role": "user",
+            "sha256": "a9343cb216450e77121c9829095aca47e76dfebb0b70244f2b3c87d9b417e535"
+          },
+          {
+            "role": "assistant",
+            "sha256": "e447f3dcaf5aa2c4cc0656917963db28705f9573e1e954651e2d1f43b377a860"
+          },
+          {
+            "role": "user",
+            "sha256": "0401b1d7903b75c18eec27a003870bbe2ff31f28caad884860062fb8eab67571"
+          },
+          {
+            "role": "assistant",
+            "sha256": "c1c44fd803434088b3fb472a1186d203081810440788e4a8e5e24ac605420878"
+          },
+          {
+            "role": "user",
+            "sha256": "411d1fed1f6100049c71f6dac5e8e12dbb0b2ddaa55f1231a4ba25e982083cf0"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 588,
+          "completion_tokens": 23,
+          "total_tokens": 611,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "image_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      "claim_id": "scan-claim-pillow-1"
+    },
+    {
+      "round": 4,
+      "request_sha256": "51f26280ecc5b9db92c9a2a210139ee66b10cfe23f2722887e3c56da2be99891",
+      "content": "{\"tool\":\"tracelens_gate_check\",\"args\":{\"package\":\"pillow\",\"version\":\"13.0.0\"}}",
+      "receipt": {
+        "endpoint": "https://text.pollinations.ai/openai",
+        "model_requested": "openai",
+        "model_returned": "gpt-6-luna-classic",
+        "response_id": "pllns_9eb8b66c1a741b8930abe1e4b71a2245",
+        "status": 200,
+        "latency_ms": 764.115,
+        "request_sha256": "ea5c19179c35d6f4409dffb616af4bc69f8729da88a3015c7eff517c2a9b5602",
+        "response_sha256": "8b48856e9adf4727380672e6335df01bf4ed6e587655a5e6309774ecc72d1216",
+        "prompt_messages": [
+          {
+            "role": "system",
+            "sha256": "085d68cdc075159496d13aa5c3d76bfdfb9ebaa21755d6022d23dd1db26ebab9"
+          },
+          {
+            "role": "user",
+            "sha256": "a9343cb216450e77121c9829095aca47e76dfebb0b70244f2b3c87d9b417e535"
+          },
+          {
+            "role": "assistant",
+            "sha256": "e447f3dcaf5aa2c4cc0656917963db28705f9573e1e954651e2d1f43b377a860"
+          },
+          {
+            "role": "user",
+            "sha256": "0401b1d7903b75c18eec27a003870bbe2ff31f28caad884860062fb8eab67571"
+          },
+          {
+            "role": "assistant",
+            "sha256": "c1c44fd803434088b3fb472a1186d203081810440788e4a8e5e24ac605420878"
+          },
+          {
+            "role": "user",
+            "sha256": "411d1fed1f6100049c71f6dac5e8e12dbb0b2ddaa55f1231a4ba25e982083cf0"
+          },
+          {
+            "role": "assistant",
+            "sha256": "37439ab54dab34fd18a5b8250ec21cd012b0458b5e8cd36f7ed40828c7306694"
+          },
+          {
+            "role": "user",
+            "sha256": "3a8e1de47f4515569f054c5b9cbd4b118b26efc53ceeb77d8bc13320b85a51a9"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 740,
+          "completion_tokens": 29,
+          "total_tokens": 769,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "image_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      "claim_id": "scan-claim-pillow-1"
+    },
+    {
+      "round": 5,
+      "request_sha256": "8f0192d5ba70a880d80cd96c5f83aa583c9d989a8acbcf13f2dcf66146400b09",
+      "content": "{\"proposal\":{\"version\":\"13.0.0\",\"note\":\"The advisory fixes the MIC n_frames infinite-loop vulnerability in Pillow 13.0.0.\"}}",
+      "receipt": {
+        "endpoint": "https://text.pollinations.ai/openai",
+        "model_requested": "openai",
+        "model_returned": "gpt-6-luna-classic",
+        "response_id": "pllns_8a2707ed863bb94b5c2dcb8afe3d757f",
+        "status": 200,
+        "latency_ms": 650.769,
+        "request_sha256": "f3b5738f5bef05feaa9d0ed8babae358a52aa6ef337c3098e4924df60e6e0fd2",
+        "response_sha256": "cbe0fe1a3e609910460fc4e7c0ce8337ba1ae8395797fb4c346d077b74393a6c",
+        "prompt_messages": [
+          {
+            "role": "system",
+            "sha256": "085d68cdc075159496d13aa5c3d76bfdfb9ebaa21755d6022d23dd1db26ebab9"
+          },
+          {
+            "role": "user",
+            "sha256": "a9343cb216450e77121c9829095aca47e76dfebb0b70244f2b3c87d9b417e535"
+          },
+          {
+            "role": "assistant",
+            "sha256": "e447f3dcaf5aa2c4cc0656917963db28705f9573e1e954651e2d1f43b377a860"
+          },
+          {
+            "role": "user",
+            "sha256": "0401b1d7903b75c18eec27a003870bbe2ff31f28caad884860062fb8eab67571"
+          },
+          {
+            "role": "assistant",
+            "sha256": "c1c44fd803434088b3fb472a1186d203081810440788e4a8e5e24ac605420878"
+          },
+          {
+            "role": "user",
+            "sha256": "411d1fed1f6100049c71f6dac5e8e12dbb0b2ddaa55f1231a4ba25e982083cf0"
+          },
+          {
+            "role": "assistant",
+            "sha256": "37439ab54dab34fd18a5b8250ec21cd012b0458b5e8cd36f7ed40828c7306694"
+          },
+          {
+            "role": "user",
+            "sha256": "3a8e1de47f4515569f054c5b9cbd4b118b26efc53ceeb77d8bc13320b85a51a9"
+          },
+          {
+            "role": "assistant",
+            "sha256": "c42484508f7509fc4ed418345b51c300d2514f9d9373a8112d6b2e6f04c97468"
+          },
+          {
+            "role": "user",
+            "sha256": "801f5cd61235d656d6f45a7db40a24eaaaeec20d4a6d1ae11bfb80282a6a6a0e"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 833,
+          "completion_tokens": 37,
+          "total_tokens": 870,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "image_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      "claim_id": "scan-claim-pillow-1"
+    }
+  ]
+}

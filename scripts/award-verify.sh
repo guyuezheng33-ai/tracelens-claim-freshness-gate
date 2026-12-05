@@ -109,6 +109,17 @@ echo "=== [有用性/完整度] one-command scan over 8 real advisories (offline
   --store "$TL/real-traces/scan/scan.rl" \
   --out "$TL/docs/scan-verdict.json"
 
+echo "=== [AI/agentic] agent fix loop replayed from receipts (gate decides) ==="
+# The prompts are rebuilt and must hash-match each recorded turn, so this
+# proves the recorded loop is the loop being shown. Offline; no model call.
+"$PY" -m tracelens.fixloop \
+  --claim scan-claim-pillow-1 \
+  --mode replay \
+  --receipts "$TL/docs/agent-loop-receipts.json" \
+  --out "$TL/build/agent-loop-replay.json" \
+  --out-otlp "$TL/build/agent-loop-replay.otlp.json" \
+  --out-md "$TL/build/agent-loop-replay.md"
+
 echo "=== [创意/连接上下文] Q9/Q10: cross-model convergence + advisory blast radius ==="
 "$PY" -m tracelens.convergence \
   --passport "$TL/real-traces/scan/osv-batch-passport.json" \

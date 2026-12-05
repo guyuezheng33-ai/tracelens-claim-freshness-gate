@@ -717,7 +717,7 @@
 }
 === [V3/完整性] real-scale traceable graph (pytest, offline) ===
 ....                                                                     [100%]
-4 passed in 0.58s
+4 passed in 0.44s
 === [V6/AI-agentic] real model call + graph-only rejection ===
 === [V5/连接上下文] graph as diagnosis + runtime constraint ===
 {
@@ -888,7 +888,6 @@
     "sca_control_reports_pinned_clean": true,
     "graph_changes_merge_d
 === [AI/agentic] scan --explain with model unreachable ===
-WARNING: model endpoint unreachable; scan verdict unchanged (graph-only): RuntimeError: LLM transport failure: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>
 {
   "input": {
     "text": "real-traces/scan/pr-answer.txt",
@@ -949,7 +948,19 @@ WARNING: model endpoint unreachable; scan verdict unchanged (graph-only): Runtim
     "q8_declaration_drift_found": true,
     "sca_control_reports_pinned_clean": true,
     "graph_changes_merge_d
+WARNING: model endpoint unreachable; scan verdict unchanged (graph-only): RuntimeError: LLM transport failure: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>
 OK: scan --explain offline -> unavailable; verdict unchanged (BLOCK_MERGE_TEXT); receipts committed in docs/scan-explain.json
+=== [AI/agentic] agent fix loop replayed from receipts (gate decides) ===
+{
+  "mode": "replay",
+  "outcome": "accepted",
+  "rounds": 5,
+  "final_version": "13.0.0",
+  "spans": 15,
+  "trace_id": "a9bbe06556a90d5236c544ce6931fcdc",
+  "otlp": "<path> by Neo4j Hackathon\\trace-lens/build/agent-loop-replay.otlp.json"
+}
+OK: agent loop replay -> 13.0.0 in 5 rounds; gate decided; 15 spans
 === [创意/连接上下文] Q9/Q10 convergence + blast radius ===
 {
   "store": "real-traces/convergence/convergence.rl",
@@ -1048,7 +1059,7 @@ wrote <path> by Neo4j Hackathon\trace-lens\real-traces\reasoning\shared-retrieve
 === export provenance ===
 {
   "store": "real-traces/provenance/provenance.rl",
-  "store_sha256": "3fc610ba911c2a1ec28ef4f9e7b87913ed05db5e2cd5b29a4d30b18760f5bfd5",
+  "store_sha256": "461e4d38af3af7577e05dc268c124af4b8e2519dc6f7004a380cda5c56e2bd53",
   "counts": {
     "nodes": 19,
     "relationships": 19,
@@ -1092,7 +1103,7 @@ wrote <path> by Neo4j Hackathon\trace-lens\real-traces\reasoning\shared-retrieve
 === export scan ===
 {
   "store": "real-traces/scan/scan.rl",
-  "store_sha256": "e4c8ab7b3da4d1d9b55622a78cac34baf028a4bbdf2a91904dd3eb2222b14055",
+  "store_sha256": "9d21dc79b9f4e45faa483aea2666b6de867844fd6d853ade1719f8d2852d36f4",
   "counts": {
     "nodes": 162,
     "relationships": 175,
@@ -1136,7 +1147,7 @@ wrote <path> by Neo4j Hackathon\trace-lens\real-traces\reasoning\shared-retrieve
 === export convergence ===
 {
   "store": "real-traces/convergence/convergence.rl",
-  "store_sha256": "7aabca45e4aea043268d7267ebe1cc919323d0c4e23ffde8820d9ee16b469146",
+  "store_sha256": "cfb428f67de036cf96bfad260a9eba8db3fb955a82c2aed2032e8194f4e0d731",
   "counts": {
     "nodes": 269,
     "relationships": 296,
@@ -1318,11 +1329,11 @@ wrote <path> by Neo4j Hackathon\trace-lens\real-traces\reasoning\shared-retrieve
   }
 }
 === [ALL] full test suite ===
-........................................................................ [ 29%]
-........................................................................ [ 58%]
-........................................................................ [ 87%]
-................................                                         [100%]
-248 passed in 60.44s (0:01:00)
+........................................................................ [ 27%]
+........................................................................ [ 55%]
+........................................................................ [ 83%]
+...........................................                              [100%]
+259 passed in 90.32s (0:01:30)
 === [EVIDENCE] programmatic evidence pack (this run only) ===
 {
   "json": "<path> by Neo4j Hackathon\\trace-lens\\docs\\first-place-evidence.json",
@@ -1354,9 +1365,10 @@ wrote <path> by Neo4j Hackathon\trace-lens\real-traces\reasoning\shared-retrieve
     "multiagent_store_is_shared": true,
     "mcp_transcript_readonly": true,
     "scan_explain_receipts_grounded": true,
+    "agent_loop_trace_is_real": true,
     "no_absolute_paths": true,
     "three_os_ci_matrix": true
   },
-  "tests": 248
+  "tests": 259
 }
 OK: six dimensions rebuilt and re-verified with this run's evidence

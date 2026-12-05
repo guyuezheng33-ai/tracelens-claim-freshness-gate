@@ -12,7 +12,7 @@
 | 4 | 0:45–1:05 | Q10 全表 | 8 行 fact / pin / advisory / models / answers |
 | 5 | 1:05–1:20 | `public-catches/catch-001-minimax-flask-230/scan-verdict.json` | `declarations_found: 1`、`Q8_drifts: 1`、`BLOCK_MERGE_TEXT`、`GHSA-4grg-w6v8-c28g` |
 | 6 | 1:20–1:35 | `docs/scan-explain.json`（8 条真实模型回执） | `real-model-receipts`、`calls: 8`、`request_sha256`、`model_attempted_override: false`、`BLOCK_MERGE_TEXT` |
-| 7 | 1:35–1:45 | 本轮 `logs/award-verify-*.log` + 两个脚本 | `248 passed`、`per-answer cuts: 8  shared-collector cuts: 1`、`22 answers -> 17 rows -> 8 advisories` |
+| 7 | 1:35–1:45 | 本轮 `logs/award-verify-*.log` + 两个脚本 | `259 passed`、`per-answer cuts: 8  shared-collector cuts: 1`、`22 answers -> 17 rows -> 8 advisories` |
 
 ## 口播（英文逐字，中文对照）
 
@@ -34,8 +34,8 @@
 **帧 6** — "The model writes the sentence; the graph writes the verdict. Eight explanations, eight receipts, and an offline run that changes nothing."
 ／模型写句子，图写判决。八条解释、八份回执；断网跑一遍，判决不动。
 
-**帧 7** — "One command rebuilds every number here: 248 tests, eight versus one, and the same sheet."
-／一条命令重建这里每个数字：248 个测试、8 比 1、同一张表。
+**帧 7** — "One command rebuilds every number here: 259 tests, eight versus one, and the same sheet."
+／一条命令重建这里每个数字：259 个测试、8 比 1、同一张表。
 
 ## 提交前一致性检查
 

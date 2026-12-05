@@ -45,7 +45,7 @@ _tracelens_backup_*/
 
 # ---- Verification logs: keep only the run EVIDENCE.md cites ----
 trace-lens/logs/award-verify-*.log
-!trace-lens/logs/award-verify-20261205T194435.log
+!trace-lens/logs/award-verify-20261205T200842.log
 
 # ---- Audit workspace (local only, not submission material) ----
 _audit/

@@ -1,6 +1,6 @@
 {
   "schema": "tracelens/runtime-guardrail@1",
-  "created_at_utc": "2026-12-05T11:44:50.038313+00:00",
+  "created_at_utc": "2026-12-05T12:08:54.567489+00:00",
   "store": "store/demo-run.rl",
   "trace_sha256": "0a6ebb8fae5fc98a11730f586121b88580d777098cb5ba8e188972aa0e0a9850",
   "decision_source": "graph only (Q3 unsupported path / Q2 convergence cause)",
@@ -74,7 +74,7 @@
         "model_returned": "gpt-oss-20b",
         "response_id": "pllns_2ea7389b7aea09cb850872b7ec5b6551",
         "status": 200,
-        "latency_ms": 493.09,
+        "latency_ms": 454.527,
         "request_sha256": "66fc5e1384909d6ef415cf94ce2f066db9bf9631a825737dd63eff2370a0f3a2",
         "response_sha256": "6579db3886ea0dd570e2f36e60ade8623d04969e382511e7e0524a4f1f5ca843",
         "prompt_messages": [
@@ -109,7 +109,7 @@
         "model_returned": "gpt-oss-20b",
         "response_id": "pllns_1422946ab830a3a402a1451888ed53f6",
         "status": 200,
-        "latency_ms": 342.475,
+        "latency_ms": 558.205,
         "request_sha256": "8805e32dbe50006850d58d6f2615789cffb4799fa800615fc991b38537b89491",
         "response_sha256": "96c95486f9a9ea931eb54a316bcf2fed5abadfab2e30bfc68bf3c8fc39816e3e",
         "prompt_messages": [
