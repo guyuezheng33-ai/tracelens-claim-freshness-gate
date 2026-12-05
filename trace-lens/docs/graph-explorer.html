@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TraceLens · 10 models, 22 answers, 8 facts</title>
+<title>TraceLens · Five models, four versions, all wrong</title>
 <style>
 :root{color-scheme:light;--ink:#1d2330;--muted:#5b6475;--line:#e2e6ee;
       --bg:#f7f8fa;--blue:#1a5fb4;--green:#17693a;--red:#a32d2d;--amber:#b45309;}
@@ -63,7 +63,7 @@ input[type=text]{font:inherit;font-size:12px;padding:6px 10px;border:1px solid v
 .lg-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
 [hidden]{display:none!important}
 </style></head><body>
-<h1>TraceLens · 10 models, 22 answers, 8 facts</h1>
+<h1>TraceLens · Five models, four versions, all wrong</h1>
 <div class="headline" style="margin:0 0 18px;padding:16px 18px;border:1px solid #d7deea;border-radius:10px;background:#f7f9fc;color:#1d2330;font:14px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif"><strong style="font-size:16px">TraceLens — claim freshness, measured.</strong><div style="margin-top:8px"><span style="display:inline-block;padding:3px 9px;margin:0 6px 6px 0;border-radius:999px;background:#e8eef8;color:#173f7a;font-weight:600">93295 rows evaluated</span><span style="display:inline-block;padding:3px 9px;margin:0 6px 6px 0;border-radius:999px;background:#e8eef8;color:#173f7a;font-weight:600">precision 1.0</span><span style="display:inline-block;padding:3px 9px;margin:0 6px 6px 0;border-radius:999px;background:#e8eef8;color:#173f7a;font-weight:600">recall 0.8749</span><span style="display:inline-block;padding:3px 9px;margin:0 6px 6px 0;border-radius:999px;background:#e8eef8;color:#173f7a;font-weight:600">FPR 0.0</span><span style="display:inline-block;padding:3px 9px;margin:0 6px 6px 0;border-radius:999px;background:#e8eef8;color:#173f7a;font-weight:600">27162 OSV advisories / 13934 packages</span></div><div style="margin-top:4px"><span style="display:inline-block;padding:3px 9px;margin:0 6px 6px 0;border-radius:999px;background:#e8eef8;color:#173f7a;font-weight:600">CI: ubuntu ✓ · macos ✓ · windows ✓ (text only, no network)</span><span style="display:inline-block;padding:3px 9px;margin:0 6px 6px 0;border-radius:999px;background:#e8eef8;color:#173f7a;font-weight:600">Real merge block: PR #1 · GHSA-9hjg-9r4m-mvj7</span></div><p style="margin:8px 0 0;color:#45526a">Why the graph: the claim lives in the agent sentence, its justification in a retrieved document, and the fact clock in an advisory. Only a typed path joins all three and tells you the advice was already stale when it was written.</p></div>
 <p class="sub">Relate 持久化图的只读浏览器。点击节点查看完整属性与连接；高亮按钮展示本轮 Cypher 真正返回的路径。大图（OSV 全量）支持搜索、邻域游走与任意两点路径查询。</p>
 <div class="tabs"><button class="tab" data-i="0">单场景 · 溯源图</button><button class="tab" data-i="1">批量 8 包 · scan 图（真实模型输出）</button><button class="tab" data-i="2">跨答案 · Q9/Q10 收敛图</button><button class="tab" data-i="3">OSV 全量 · 真实漏洞图（交互探索）</button></div>
