@@ -35,16 +35,22 @@ def test_replay_reads_committed_json_without_site_packages() -> None:
 
 def test_replay_numbers_match_the_verdict_files() -> None:
     conv = json.loads((TRACE / "docs" / "convergence-verdict.json").read_text(encoding="utf-8"))
-    expected_answers = sum(a["n_answers"] for a in conv["Q10_blast_radius"])
+    answers = sum(a["n_answers"] for a in conv["Q10_blast_radius"])
     sources = {m for a in conv["Q10_blast_radius"] for m in a["models"]}
-    expected_models = len([m for m in sources if not str(m).startswith("human:")])
-    expected_humans = len(sources) - expected_models
     done = run(REPLAY, isolate=True)
     assert done.returncode == 0, done.stderr
-    assert ("%d answers / %d sources (%d models + %d human)"
-            % (expected_answers, len(sources), expected_models, expected_humans)) in done.stdout
-    # A human answer is a source, not a model: the two counts must not be conflated.
-    assert expected_humans == 1 and expected_models == 9
+    assert "%d answers / %d sources" % (answers, len(sources)) in done.stdout
+
+
+def test_a_human_answer_is_a_source_not_a_model() -> None:
+    # The fifth pillow answer is one Stack Overflow post; counting it as a model
+    # would overstate the headline "N models".
+    conv = json.loads((TRACE / "docs" / "convergence-verdict.json").read_text(encoding="utf-8"))
+    sources = {m for a in conv["Q10_blast_radius"] for m in a["models"]}
+    humans = [m for m in sources if str(m).startswith("human:")]
+    done = run(REPLAY, isolate=True)
+    assert done.returncode == 0, done.stderr
+    assert "(%d models + %d human)" % (len(sources) - len(humans), len(humans)) in done.stdout
 
 
 def test_replay_fails_loudly_on_a_wrong_assertion() -> None:

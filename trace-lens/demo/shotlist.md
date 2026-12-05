@@ -10,7 +10,7 @@
 | 3 | 0:25–0:45 | Q10 / Q9 计数 | `22 answers`、`17 clusters`、`8 advisories`、`only 2 of 8 … more than one model` |
 | 4 | 0:45–1:05 | Q10 全表 | 8 行 fact / pin / advisory / models / answers |
 | 5 | 1:05–1:20 | `public-catches/catch-001-minimax-flask-230/scan-verdict.json` | `declarations_found: 1`、`Q8_drifts: 1`、`BLOCK_MERGE_TEXT`、`GHSA-4grg-w6v8-c28g` |
-| 6 | 1:20–1:30 | 本轮 `logs/award-verify-*.log` + 两个新脚本 | `223 passed`、`per-answer cuts: 8  shared-collector cuts: 1`、`22 answers -> 17 rows -> 8 advisories` |
+| 6 | 1:20–1:30 | 本轮 `logs/award-verify-*.log` + 两个新脚本 | `224 passed`、`per-answer cuts: 8  shared-collector cuts: 1`、`22 answers -> 17 rows -> 8 advisories` |
 
 ## 口播（英文逐字，中文对照）
 
@@ -29,7 +29,7 @@
 **帧 5** — "A real public catch: MiniMax said flask 2.3.0 was fine. The advisory says otherwise. Reproducible offline, in the repo."
 ／真实公开命中：MiniMax 说 flask 2.3.0 没问题，公告说不是。可离线复现，就在仓库里。
 
-**帧 6** — "One command rebuilds every number here: 223 tests, eight versus one, and the same sheet. The sheet is ready to sign today."
+**帧 6** — "One command rebuilds every number here: 224 tests, eight versus one, and the same sheet. The sheet is ready to sign today."
 ／一条命令重建这里每个数字：219 个测试、8 比 1、同一张表。这张表今天就能签。
 
 ## 提交前一致性检查
