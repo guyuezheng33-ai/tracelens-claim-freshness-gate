@@ -6,7 +6,7 @@
     "kind": "real-model-output",
     "verbatim_line": "from flask import Flask  # VERSION=2.3.0",
     "upstream_file": "outputs/evaluation/direct_dependencies.jsonl",
-    "upstream_url": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl",
+    "upstream_url": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl",
     "upstream_line": 146,
     "task_id": "BigCodeBench/81",
     "model": "MiniMax-M2.5",

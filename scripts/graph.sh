@@ -31,8 +31,8 @@ export PYTHONPATH=".:$TL"
 "$PY" -m tracelens.graphexport --store real-traces/osv/osv-graph.rl \
   --out docs/graph-osv.json --title "OSV 全量 · 真实漏洞图（交互探索）"
 "$PY" -m tracelens.graphexplorer \
-  --graph docs/graph-provenance.json --graph docs/graph-scan.json \
-  --graph docs/graph-convergence.json --graph docs/graph-osv.json \
+  --graph docs/graph-convergence.json --graph docs/graph-provenance.json \
+  --graph docs/graph-scan.json --graph docs/graph-osv.json \
   --out docs/graph-explorer.html
 
 "$PY" -c "import pathlib, webbrowser; p=pathlib.Path('docs/graph-explorer.html').resolve(); print(p); webbrowser.open(p.as_uri())"

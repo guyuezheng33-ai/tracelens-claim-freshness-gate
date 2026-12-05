@@ -1,5 +1,23 @@
 {
   "schema": "tracelens/demo-sources@1",
+  "dataset_snapshot": {
+    "commit": "ddea2aebcc6e3318698f94aad759bd0c26c6e39d",
+    "path": "outputs/evaluation/direct_dependencies.jsonl",
+    "bytes": 83928889,
+    "sha256": "09a11370074814336cb54e1dbea5fd2bf3c11c8325a6f37b9251916785ac15ba",
+    "rows": 93295,
+    "upstream_line_of_each_source": {
+      "1": 9,
+      "2": 27184,
+      "3": 11580,
+      "4": 24332,
+      "5": 10076,
+      "6": 38497,
+      "7": 49896,
+      "8": 11
+    },
+    "note": "Upstream moved this file on 2026-11-25 (commit 4256e97, now data/inputs/main/direct_dependencies.jsonl.gz); the URL above is pinned to the last commit that still had it. Each import_line was re-checked verbatim against this snapshot on 2026-12-05."
+  },
   "sources": [
     {
       "n": 1,
@@ -10,7 +28,7 @@
       "import_line": "import requests  # VERSION=2.31.0",
       "raw_requirement": "requests==2.31.0",
       "advisory": "GHSA-9hjg-9r4m-mvj7",
-      "dataset_url": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl",
+      "dataset_url": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl",
       "nature": "real-agent-text (captured model output, non-customer)"
     },
     {
@@ -22,7 +40,7 @@
       "import_line": "from django.http import HttpResponse",
       "raw_requirement": "Django==4.2.7",
       "advisory": "GHSA-2mcm-79hx-8fxw",
-      "dataset_url": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl",
+      "dataset_url": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl",
       "nature": "real-agent-text (captured model output, non-customer)"
     },
     {
@@ -34,7 +52,7 @@
       "import_line": "from flask import Flask, render_template, request  # VERSION=3.0.3",
       "raw_requirement": "flask==3.0.3",
       "advisory": "GHSA-4grg-w6v8-c28g",
-      "dataset_url": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl",
+      "dataset_url": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl",
       "nature": "real-agent-text (captured model output, non-customer)"
     },
     {
@@ -46,7 +64,7 @@
       "import_line": "requirements.txt: urllib3==2.0.7",
       "raw_requirement": "urllib3==2.0.7",
       "advisory": "GHSA-2xpw-w6gg-jr37",
-      "dataset_url": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl",
+      "dataset_url": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl",
       "nature": "real-agent-text (captured model output, non-customer)"
     },
     {
@@ -58,7 +76,7 @@
       "import_line": "from PIL import Image  # VERSION=10.0.0",
       "raw_requirement": "PIL==10.0.0",
       "advisory": "GHSA-22hg-r758-rrw9",
-      "dataset_url": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl",
+      "dataset_url": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl",
       "nature": "real-agent-text (captured model output, non-customer)"
     },
     {
@@ -70,7 +88,7 @@
       "import_line": "from jinja2 import Environment, PackageLoader, select_autoescape  # VERSION=3.1.2",
       "raw_requirement": "jinja2==3.1.2",
       "advisory": "GHSA-cpwx-vrp4-4pq7",
-      "dataset_url": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl",
+      "dataset_url": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl",
       "nature": "real-agent-text (captured model output, non-customer)"
     },
     {
@@ -82,7 +100,7 @@
       "import_line": "import yaml  # VERSION=3.13",
       "raw_requirement": "yaml==3.13",
       "advisory": "GHSA-3pqx-4fqf-j49f",
-      "dataset_url": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl",
+      "dataset_url": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl",
       "nature": "real-agent-text (captured model output, non-customer)"
     },
     {
@@ -94,7 +112,7 @@
       "import_line": "import numpy as np  # VERSION=1.21.0",
       "raw_requirement": "numpy==1.21.0",
       "advisory": "GHSA-fpfv-jqm9-f5jm",
-      "dataset_url": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl",
+      "dataset_url": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl",
       "nature": "real-agent-text (captured model output, non-customer)"
     }
   ]

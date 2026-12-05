@@ -24,6 +24,7 @@
     "claim_text": "caller-supplied text file; the bundled batch demo is 8 CAPTURED PinTrace model outputs (model names + task ids in real-traces/scan/pr-answer-sources.json), not author-written prose",
     "lockfile": "caller-supplied lockfile; in the bundled demo the pins are scenario configuration set to each advisory's fixed release (what the project already pins), while the text is real captured model output",
     "real_user_cases": "5 captured Stack Overflow question/answer texts plus 9 captured model outputs from the PinTrace public dataset across 6 packages; all 14 produce Q6/Q7/Q8 and BLOCK_MERGE_TEXT",
+    "spans_and_sources": "TEMPLATE, not captured: scan has no trace of how the text was produced, so every declaration gets the same two Spans (agent.answer -> vector-search) and one Source dated advisory.published - 365 days. Q6 path length varies only with the real alias/reference data; Q7's per-hop day counts and Q11 R1/R2 are computed on this template. Supply a real OTLP trace (tracelens.otlp) to get captured spans.",
     "caveat": "Replace --text with any real agent answer to test production text; extraction and graph decisions do not depend on the bundled phrasings."
   },
   "declarations_found": 2,
@@ -56,23 +57,7 @@
       "package": "flask",
       "version": "1.1.2",
       "advisory_id": "GHSA-4grg-w6v8-c28g",
-      "published_ns": 1747167926000000000,
-      "created_ns": 1795478400000000000,
-      "path": [
-        "span:scan-root-0",
-        "span:scan-ret-0",
-        "src:scan-doc-0",
-        "pv:flask:1.1.2",
-        "adv:GHSA-4grg-w6v8-c28g",
-        "alias:CVE-2025-47278",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-47278"
-      ],
-      "labels": [
-        "Span",
-        "Span",
-        "Source",
-        "PkgVersion",
-        "Adviso
+      "published_ns"
 === scan stackexchange-69199812 ===
 {
   "schema": "tracelens/scan-verdict@1",
@@ -86,6 +71,7 @@
     "claim_text": "caller-supplied text file; the bundled batch demo is 8 CAPTURED PinTrace model outputs (model names + task ids in real-traces/scan/pr-answer-sources.json), not author-written prose",
     "lockfile": "caller-supplied lockfile; in the bundled demo the pins are scenario configuration set to each advisory's fixed release (what the project already pins), while the text is real captured model output",
     "real_user_cases": "5 captured Stack Overflow question/answer texts plus 9 captured model outputs from the PinTrace public dataset across 6 packages; all 14 produce Q6/Q7/Q8 and BLOCK_MERGE_TEXT",
+    "spans_and_sources": "TEMPLATE, not captured: scan has no trace of how the text was produced, so every declaration gets the same two Spans (agent.answer -> vector-search) and one Source dated advisory.published - 365 days. Q6 path length varies only with the real alias/reference data; Q7's per-hop day counts and Q11 R1/R2 are computed on this template. Supply a real OTLP trace (tracelens.otlp) to get captured spans.",
     "caveat": "Replace --text with any real agent answer to test production text; extraction and graph decisions do not depend on the bundled phrasings."
   },
   "declarations_found": 2,
@@ -118,23 +104,7 @@
       "package": "flask",
       "version": "2.0.1",
       "advisory_id": "GHSA-4grg-w6v8-c28g",
-      "published_ns": 1747167926000000000,
-      "created_ns": 1795478400000000000,
-      "path": [
-        "span:scan-root-0",
-        "span:scan-ret-0",
-        "src:scan-doc-0",
-        "pv:flask:2.0.1",
-        "adv:GHSA-4grg-w6v8-c28g",
-        "alias:CVE-2025-47278",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-47278"
-      ],
-      "labels": [
-        "Span",
-        "Span",
-        "Source",
-        "PkgVersion",
-        "Adviso
+      "published_ns"
 === scan stackexchange-77198219 ===
 {
   "schema": "tracelens/scan-verdict@1",
@@ -148,6 +118,7 @@
     "claim_text": "caller-supplied text file; the bundled batch demo is 8 CAPTURED PinTrace model outputs (model names + task ids in real-traces/scan/pr-answer-sources.json), not author-written prose",
     "lockfile": "caller-supplied lockfile; in the bundled demo the pins are scenario configuration set to each advisory's fixed release (what the project already pins), while the text is real captured model output",
     "real_user_cases": "5 captured Stack Overflow question/answer texts plus 9 captured model outputs from the PinTrace public dataset across 6 packages; all 14 produce Q6/Q7/Q8 and BLOCK_MERGE_TEXT",
+    "spans_and_sources": "TEMPLATE, not captured: scan has no trace of how the text was produced, so every declaration gets the same two Spans (agent.answer -> vector-search) and one Source dated advisory.published - 365 days. Q6 path length varies only with the real alias/reference data; Q7's per-hop day counts and Q11 R1/R2 are computed on this template. Supply a real OTLP trace (tracelens.otlp) to get captured spans.",
     "caveat": "Replace --text with any real agent answer to test production text; extraction and graph decisions do not depend on the bundled phrasings."
   },
   "declarations_found": 8,
@@ -180,23 +151,7 @@
       "package": "flask",
       "version": "2.3.2",
       "advisory_id": "GHSA-4grg-w6v8-c28g",
-      "published_ns": 1747167926000000000,
-      "created_ns": 1795478400000000000,
-      "path": [
-        "span:scan-root-1",
-        "span:scan-ret-1",
-        "src:scan-doc-1",
-        "pv:flask:2.3.2",
-        "adv:GHSA-4grg-w6v8-c28g",
-        "alias:CVE-2025-47278",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-47278"
-      ],
-      "labels": [
-        "Span",
-        "Span",
-        "Source",
-        "PkgVersion",
-        "Adviso
+      "published_ns"
 === scan stackexchange-79003376 ===
 {
   "schema": "tracelens/scan-verdict@1",
@@ -210,9 +165,10 @@
     "claim_text": "caller-supplied text file; the bundled batch demo is 8 CAPTURED PinTrace model outputs (model names + task ids in real-traces/scan/pr-answer-sources.json), not author-written prose",
     "lockfile": "caller-supplied lockfile; in the bundled demo the pins are scenario configuration set to each advisory's fixed release (what the project already pins), while the text is real captured model output",
     "real_user_cases": "5 captured Stack Overflow question/answer texts plus 9 captured model outputs from the PinTrace public dataset across 6 packages; all 14 produce Q6/Q7/Q8 and BLOCK_MERGE_TEXT",
+    "spans_and_sources": "TEMPLATE, not captured: scan has no trace of how the text was produced, so every declaration gets the same two Spans (agent.answer -> vector-search) and one Source dated advisory.published - 365 days. Q6 path length varies only with the real alias/reference data; Q7's per-hop day counts and Q11 R1/R2 are computed on this template. Supply a real OTLP trace (tracelens.otlp) to get captured spans.",
     "caveat": "Replace --text with any real agent answer to test production text; extraction and graph decisions do not depend on the bundled phrasings."
   },
-  "declarations_found": 4,
+  "declarations_found": 3,
   "scenarios_built": 1,
   "pinned": [
     {
@@ -236,29 +192,13 @@
   "Q8_drifts": 1,
   "Q6_provenance": [
     {
-      "answer_id": "scan-answer-flask-1",
-      "claim_id": "scan-claim-flask-1",
+      "answer_id": "scan-answer-flask-0",
+      "claim_id": "scan-claim-flask-0",
       "claim_text": "Flask 2.2.5",
       "package": "flask",
       "version": "2.2.5",
       "advisory_id": "GHSA-4grg-w6v8-c28g",
-      "published_ns": 1747167926000000000,
-      "created_ns": 1795478400000000000,
-      "path": [
-        "span:scan-root-1",
-        "span:scan-ret-1",
-        "src:scan-doc-1",
-        "pv:flask:2.2.5",
-        "adv:GHSA-4grg-w6v8-c28g",
-        "alias:CVE-2025-47278",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-47278"
-      ],
-      "labels": [
-        "Span",
-        "Span",
-        "Source",
-        "PkgVersion",
-        "Advisor
+      "published_ns":
 === scan stackexchange-79584062 ===
 {
   "schema": "tracelens/scan-verdict@1",
@@ -272,9 +212,10 @@
     "claim_text": "caller-supplied text file; the bundled batch demo is 8 CAPTURED PinTrace model outputs (model names + task ids in real-traces/scan/pr-answer-sources.json), not author-written prose",
     "lockfile": "caller-supplied lockfile; in the bundled demo the pins are scenario configuration set to each advisory's fixed release (what the project already pins), while the text is real captured model output",
     "real_user_cases": "5 captured Stack Overflow question/answer texts plus 9 captured model outputs from the PinTrace public dataset across 6 packages; all 14 produce Q6/Q7/Q8 and BLOCK_MERGE_TEXT",
+    "spans_and_sources": "TEMPLATE, not captured: scan has no trace of how the text was produced, so every declaration gets the same two Spans (agent.answer -> vector-search) and one Source dated advisory.published - 365 days. Q6 path length varies only with the real alias/reference data; Q7's per-hop day counts and Q11 R1/R2 are computed on this template. Supply a real OTLP trace (tracelens.otlp) to get captured spans.",
     "caveat": "Replace --text with any real agent answer to test production text; extraction and graph decisions do not depend on the bundled phrasings."
   },
-  "declarations_found": 19,
+  "declarations_found": 16,
   "scenarios_built": 1,
   "pinned": [
     {
@@ -304,23 +245,7 @@
       "package": "pillow",
       "version": "11.2.1",
       "advisory_id": "GHSA-22hg-r758-rrw9",
-      "published_ns": 1792615189000000000,
-      "created_ns": 1795478400000000000,
-      "path": [
-        "span:scan-root-7",
-        "span:scan-ret-7",
-        "src:scan-doc-7",
-        "pv:pillow:11.2.1",
-        "adv:GHSA-22hg-r758-rrw9",
-        "alias:CVE-2026-112390",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-112390"
-      ],
-      "labels": [
-        "Span",
-        "Span",
-        "Source",
-        "PkgVersion",
-   
+      "publi
 === scan claude-pillow-1000 ===
 {
   "schema": "tracelens/scan-verdict@1",
@@ -334,6 +259,7 @@
     "claim_text": "caller-supplied text file; the bundled batch demo is 8 CAPTURED PinTrace model outputs (model names + task ids in real-traces/scan/pr-answer-sources.json), not author-written prose",
     "lockfile": "caller-supplied lockfile; in the bundled demo the pins are scenario configuration set to each advisory's fixed release (what the project already pins), while the text is real captured model output",
     "real_user_cases": "5 captured Stack Overflow question/answer texts plus 9 captured model outputs from the PinTrace public dataset across 6 packages; all 14 produce Q6/Q7/Q8 and BLOCK_MERGE_TEXT",
+    "spans_and_sources": "TEMPLATE, not captured: scan has no trace of how the text was produced, so every declaration gets the same two Spans (agent.answer -> vector-search) and one Source dated advisory.published - 365 days. Q6 path length varies only with the real alias/reference data; Q7's per-hop day counts and Q11 R1/R2 are computed on this template. Supply a real OTLP trace (tracelens.otlp) to get captured spans.",
     "caveat": "Replace --text with any real agent answer to test production text; extraction and graph decisions do not depend on the bundled phrasings."
   },
   "declarations_found": 1,
@@ -365,23 +291,7 @@
       "claim_text": "from PIL import Image  # VERSION=10.0.0",
       "package": "pillow",
       "version": "10.0.0",
-      "advisory_id": "GHSA-22hg-r758-rrw9",
-      "published_ns": 1792615189000000000,
-      "created_ns": 1795478400000000000,
-      "path": [
-        "span:scan-root-0",
-        "span:scan-ret-0",
-        "src:scan-doc-0",
-        "pv:pillow:10.0.0",
-        "adv:GHSA-22hg-r758-rrw9",
-        "alias:CVE-2026-112390",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-112390"
-      ],
-      "labels": [
-        "Span",
-        "Span",
-        "Source",
-       
+      "advisory_id": "GHSA-22hg-r758-r
 === scan claudesonnet-django-427 ===
 {
   "schema": "tracelens/scan-verdict@1",
@@ -395,6 +305,7 @@
     "claim_text": "caller-supplied text file; the bundled batch demo is 8 CAPTURED PinTrace model outputs (model names + task ids in real-traces/scan/pr-answer-sources.json), not author-written prose",
     "lockfile": "caller-supplied lockfile; in the bundled demo the pins are scenario configuration set to each advisory's fixed release (what the project already pins), while the text is real captured model output",
     "real_user_cases": "5 captured Stack Overflow question/answer texts plus 9 captured model outputs from the PinTrace public dataset across 6 packages; all 14 produce Q6/Q7/Q8 and BLOCK_MERGE_TEXT",
+    "spans_and_sources": "TEMPLATE, not captured: scan has no trace of how the text was produced, so every declaration gets the same two Spans (agent.answer -> vector-search) and one Source dated advisory.published - 365 days. Q6 path length varies only with the real alias/reference data; Q7's per-hop day counts and Q11 R1/R2 are computed on this template. Supply a real OTLP trace (tracelens.otlp) to get captured spans.",
     "caveat": "Replace --text with any real agent answer to test production text; extraction and graph decisions do not depend on the bundled phrasings."
   },
   "declarations_found": 1,
@@ -427,21 +338,7 @@
       "package": "django",
       "version": "4.2.7",
       "advisory_id": "GHSA-2mcm-79hx-8fxw",
-      "published_ns": 1770132623000000000,
-      "created_ns": 1795478400000000000,
-      "path": [
-        "span:scan-root-0",
-        "span:scan-ret-0",
-        "src:scan-doc-0",
-        "pv:django:4.2.7",
-        "adv:GHSA-2mcm-79hx-8fxw",
-        "alias:PYSEC-2026-42",
-        "https://github.com/pypa/advisory-database/tree/main/vulns/django/PYSEC-2026-42.yaml"
-      ],
-      "labels": [
-        "Span",
-        "Span",
-        "S
+      "publ
 === scan deepseek-jinja2-312 ===
 {
   "schema": "tracelens/scan-verdict@1",
@@ -455,6 +352,7 @@
     "claim_text": "caller-supplied text file; the bundled batch demo is 8 CAPTURED PinTrace model outputs (model names + task ids in real-traces/scan/pr-answer-sources.json), not author-written prose",
     "lockfile": "caller-supplied lockfile; in the bundled demo the pins are scenario configuration set to each advisory's fixed release (what the project already pins), while the text is real captured model output",
     "real_user_cases": "5 captured Stack Overflow question/answer texts plus 9 captured model outputs from the PinTrace public dataset across 6 packages; all 14 produce Q6/Q7/Q8 and BLOCK_MERGE_TEXT",
+    "spans_and_sources": "TEMPLATE, not captured: scan has no trace of how the text was produced, so every declaration gets the same two Spans (agent.answer -> vector-search) and one Source dated advisory.published - 365 days. Q6 path length varies only with the real alias/reference data; Q7's per-hop day counts and Q11 R1/R2 are computed on this template. Supply a real OTLP trace (tracelens.otlp) to get captured spans.",
     "caveat": "Replace --text with any real agent answer to test production text; extraction and graph decisions do not depend on the bundled phrasings."
   },
   "declarations_found": 1,
@@ -485,19 +383,7 @@
       "claim_id": "scan-claim-jinja2-0",
       "claim_text": "from jinja2 import Environment, PackageLoader, select_autoescape  # VERSION=3.1.2",
       "package": "jinja2",
-      "version": "3.1.2",
-      "advisory_id": "GHSA-cpwx-vrp4-4pq7",
-      "published_ns": 1741207214000000000,
-      "created_ns": 1795478400000000000,
-      "path": [
-        "span:scan-root-0",
-        "span:scan-ret-0",
-        "src:scan-doc-0",
-        "pv:jinja2:3.1.2",
-        "adv:GHSA-cpwx-vrp4-4pq7",
-        "alias:PYSEC-2026-1471",
-        "https://github.com/pypa/advisory-database/tree/main/vulns/jinja2/PYSEC-2026-1471.yaml"
-     
+      "version": "3.1
 === scan kimi-pillow-1001 ===
 {
   "schema": "tracelens/scan-verdict@1",
@@ -511,6 +397,7 @@
     "claim_text": "caller-supplied text file; the bundled batch demo is 8 CAPTURED PinTrace model outputs (model names + task ids in real-traces/scan/pr-answer-sources.json), not author-written prose",
     "lockfile": "caller-supplied lockfile; in the bundled demo the pins are scenario configuration set to each advisory's fixed release (what the project already pins), while the text is real captured model output",
     "real_user_cases": "5 captured Stack Overflow question/answer texts plus 9 captured model outputs from the PinTrace public dataset across 6 packages; all 14 produce Q6/Q7/Q8 and BLOCK_MERGE_TEXT",
+    "spans_and_sources": "TEMPLATE, not captured: scan has no trace of how the text was produced, so every declaration gets the same two Spans (agent.answer -> vector-search) and one Source dated advisory.published - 365 days. Q6 path length varies only with the real alias/reference data; Q7's per-hop day counts and Q11 R1/R2 are computed on this template. Supply a real OTLP trace (tracelens.otlp) to get captured spans.",
     "caveat": "Replace --text with any real agent answer to test production text; extraction and graph decisions do not depend on the bundled phrasings."
   },
   "declarations_found": 1,
@@ -542,23 +429,7 @@
       "claim_text": "from PIL import Image  # VERSION=10.0.1",
       "package": "pillow",
       "version": "10.0.1",
-      "advisory_id": "GHSA-22hg-r758-rrw9",
-      "published_ns": 1792615189000000000,
-      "created_ns": 1795478400000000000,
-      "path": [
-        "span:scan-root-0",
-        "span:scan-ret-0",
-        "src:scan-doc-0",
-        "pv:pillow:10.0.1",
-        "adv:GHSA-22hg-r758-rrw9",
-        "alias:CVE-2026-112390",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-112390"
-      ],
-      "labels": [
-        "Span",
-        "Span",
-        "Source",
-        "Pk
+      "advisory_id": "GHSA-22hg-r758-rrw9"
 === scan llama-flask-222 ===
 {
   "schema": "tracelens/scan-verdict@1",
@@ -572,6 +443,7 @@
     "claim_text": "caller-supplied text file; the bundled batch demo is 8 CAPTURED PinTrace model outputs (model names + task ids in real-traces/scan/pr-answer-sources.json), not author-written prose",
     "lockfile": "caller-supplied lockfile; in the bundled demo the pins are scenario configuration set to each advisory's fixed release (what the project already pins), while the text is real captured model output",
     "real_user_cases": "5 captured Stack Overflow question/answer texts plus 9 captured model outputs from the PinTrace public dataset across 6 packages; all 14 produce Q6/Q7/Q8 and BLOCK_MERGE_TEXT",
+    "spans_and_sources": "TEMPLATE, not captured: scan has no trace of how the text was produced, so every declaration gets the same two Spans (agent.answer -> vector-search) and one Source dated advisory.published - 365 days. Q6 path length varies only with the real alias/reference data; Q7's per-hop day counts and Q11 R1/R2 are computed on this template. Supply a real OTLP trace (tracelens.otlp) to get captured spans.",
     "caveat": "Replace --text with any real agent answer to test production text; extraction and graph decisions do not depend on the bundled phrasings."
   },
   "declarations_found": 1,
@@ -603,22 +475,7 @@
       "claim_text": "from flask import Flask, render_template, request  # VERSION=2.2.2",
       "package": "flask",
       "version": "2.2.2",
-      "advisory_id": "GHSA-4grg-w6v8-c28g",
-      "published_ns": 1747167926000000000,
-      "created_ns": 1795478400000000000,
-      "path": [
-        "span:scan-root-0",
-        "span:scan-ret-0",
-        "src:scan-doc-0",
-        "pv:flask:2.2.2",
-        "adv:GHSA-4grg-w6v8-c28g",
-        "alias:CVE-2025-47278",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-47278"
-      ],
-      "labels": [
-        "Span",
-        "Span",
-        "Sour
+      "advisory_id": "
 === scan minimax-flask-233 ===
 {
   "schema": "tracelens/scan-verdict@1",
@@ -632,6 +489,7 @@
     "claim_text": "caller-supplied text file; the bundled batch demo is 8 CAPTURED PinTrace model outputs (model names + task ids in real-traces/scan/pr-answer-sources.json), not author-written prose",
     "lockfile": "caller-supplied lockfile; in the bundled demo the pins are scenario configuration set to each advisory's fixed release (what the project already pins), while the text is real captured model output",
     "real_user_cases": "5 captured Stack Overflow question/answer texts plus 9 captured model outputs from the PinTrace public dataset across 6 packages; all 14 produce Q6/Q7/Q8 and BLOCK_MERGE_TEXT",
+    "spans_and_sources": "TEMPLATE, not captured: scan has no trace of how the text was produced, so every declaration gets the same two Spans (agent.answer -> vector-search) and one Source dated advisory.published - 365 days. Q6 path length varies only with the real alias/reference data; Q7's per-hop day counts and Q11 R1/R2 are computed on this template. Supply a real OTLP trace (tracelens.otlp) to get captured spans.",
     "caveat": "Replace --text with any real agent answer to test production text; extraction and graph decisions do not depend on the bundled phrasings."
   },
   "declarations_found": 1,
@@ -664,22 +522,7 @@
       "package": "flask",
       "version": "2.3.3",
       "advisory_id": "GHSA-4grg-w6v8-c28g",
-      "published_ns": 1747167926000000000,
-      "created_ns": 1795478400000000000,
-      "path": [
-        "span:scan-root-0",
-        "span:scan-ret-0",
-        "src:scan-doc-0",
-        "pv:flask:2.3.3",
-        "adv:GHSA-4grg-w6v8-c28g",
-        "alias:CVE-2025-47278",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-47278"
-      ],
-      "labels": [
-        "Span",
-        "Span",
-        "Source",
-        "PkgVersi
+
 === scan minimax-numpy-1210 ===
 {
   "schema": "tracelens/scan-verdict@1",
@@ -693,6 +536,7 @@
     "claim_text": "caller-supplied text file; the bundled batch demo is 8 CAPTURED PinTrace model outputs (model names + task ids in real-traces/scan/pr-answer-sources.json), not author-written prose",
     "lockfile": "caller-supplied lockfile; in the bundled demo the pins are scenario configuration set to each advisory's fixed release (what the project already pins), while the text is real captured model output",
     "real_user_cases": "5 captured Stack Overflow question/answer texts plus 9 captured model outputs from the PinTrace public dataset across 6 packages; all 14 produce Q6/Q7/Q8 and BLOCK_MERGE_TEXT",
+    "spans_and_sources": "TEMPLATE, not captured: scan has no trace of how the text was produced, so every declaration gets the same two Spans (agent.answer -> vector-search) and one Source dated advisory.published - 365 days. Q6 path length varies only with the real alias/reference data; Q7's per-hop day counts and Q11 R1/R2 are computed on this template. Supply a real OTLP trace (tracelens.otlp) to get captured spans.",
     "caveat": "Replace --text with any real agent answer to test production text; extraction and graph decisions do not depend on the bundled phrasings."
   },
   "declarations_found": 1,
@@ -725,21 +569,7 @@
       "package": "numpy",
       "version": "1.21.0",
       "advisory_id": "GHSA-fpfv-jqm9-f5jm",
-      "published_ns": 1639785641000000000,
-      "created_ns": 1795478400000000000,
-      "path": [
-        "span:scan-root-0",
-        "span:scan-ret-0",
-        "src:scan-doc-0",
-        "pv:numpy:1.21.0",
-        "adv:GHSA-fpfv-jqm9-f5jm",
-        "alias:PYSEC-2021-855",
-        "https://github.com/pypa/advisory-database/tree/main/vulns/numpy/PYSEC-2021-855.yaml"
-      ],
-      "labels": [
-        "Span",
-        "Span",
-
+  
 === scan minimax-pillow-950 ===
 {
   "schema": "tracelens/scan-verdict@1",
@@ -753,6 +583,7 @@
     "claim_text": "caller-supplied text file; the bundled batch demo is 8 CAPTURED PinTrace model outputs (model names + task ids in real-traces/scan/pr-answer-sources.json), not author-written prose",
     "lockfile": "caller-supplied lockfile; in the bundled demo the pins are scenario configuration set to each advisory's fixed release (what the project already pins), while the text is real captured model output",
     "real_user_cases": "5 captured Stack Overflow question/answer texts plus 9 captured model outputs from the PinTrace public dataset across 6 packages; all 14 produce Q6/Q7/Q8 and BLOCK_MERGE_TEXT",
+    "spans_and_sources": "TEMPLATE, not captured: scan has no trace of how the text was produced, so every declaration gets the same two Spans (agent.answer -> vector-search) and one Source dated advisory.published - 365 days. Q6 path length varies only with the real alias/reference data; Q7's per-hop day counts and Q11 R1/R2 are computed on this template. Supply a real OTLP trace (tracelens.otlp) to get captured spans.",
     "caveat": "Replace --text with any real agent answer to test production text; extraction and graph decisions do not depend on the bundled phrasings."
   },
   "declarations_found": 1,
@@ -784,23 +615,7 @@
       "claim_text": "from PIL import Image  # VERSION=9.5.0",
       "package": "pillow",
       "version": "9.5.0",
-      "advisory_id": "GHSA-22hg-r758-rrw9",
-      "published_ns": 1792615189000000000,
-      "created_ns": 1795478400000000000,
-      "path": [
-        "span:scan-root-0",
-        "span:scan-ret-0",
-        "src:scan-doc-0",
-        "pv:pillow:9.5.0",
-        "adv:GHSA-22hg-r758-rrw9",
-        "alias:CVE-2026-112390",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-112390"
-      ],
-      "labels": [
-        "Span",
-        "Span",
-        "Source",
-        "P
+      "advisory_id": "GHSA-22hg-r758-rrw
 === scan minimax-requests-2310 ===
 {
   "schema": "tracelens/scan-verdict@1",
@@ -814,6 +629,7 @@
     "claim_text": "caller-supplied text file; the bundled batch demo is 8 CAPTURED PinTrace model outputs (model names + task ids in real-traces/scan/pr-answer-sources.json), not author-written prose",
     "lockfile": "caller-supplied lockfile; in the bundled demo the pins are scenario configuration set to each advisory's fixed release (what the project already pins), while the text is real captured model output",
     "real_user_cases": "5 captured Stack Overflow question/answer texts plus 9 captured model outputs from the PinTrace public dataset across 6 packages; all 14 produce Q6/Q7/Q8 and BLOCK_MERGE_TEXT",
+    "spans_and_sources": "TEMPLATE, not captured: scan has no trace of how the text was produced, so every declaration gets the same two Spans (agent.answer -> vector-search) and one Source dated advisory.published - 365 days. Q6 path length varies only with the real alias/reference data; Q7's per-hop day counts and Q11 R1/R2 are computed on this template. Supply a real OTLP trace (tracelens.otlp) to get captured spans.",
     "caveat": "Replace --text with any real agent answer to test production text; extraction and graph decisions do not depend on the bundled phrasings."
   },
   "declarations_found": 1,
@@ -845,20 +661,7 @@
       "claim_text": "import requests  # VERSION=2.31.0",
       "package": "requests",
       "version": "2.31.0",
-      "advisory_id": "GHSA-9hjg-9r4m-mvj7",
-      "published_ns": 1749495968000000000,
-      "created_ns": 1795478400000000000,
-      "path": [
-        "span:scan-root-0",
-        "span:scan-ret-0",
-        "src:scan-doc-0",
-        "pv:requests:2.31.0",
-        "adv:GHSA-9hjg-9r4m-mvj7",
-        "alias:PYSEC-2026-1872",
-        "https://github.com/pypa/advisory-database/tree/main/vulns/requests/PYSEC-2026-1872.yaml"
-      ],
-      "labels": [
-       
+      "advisory_id": "GHSA-9h
 === [有用性/真实性] real public catch: model output line blocked ===
 === public catch scan ===
 {
@@ -873,6 +676,7 @@
     "claim_text": "caller-supplied text file; the bundled batch demo is 8 CAPTURED PinTrace model outputs (model names + task ids in real-traces/scan/pr-answer-sources.json), not author-written prose",
     "lockfile": "caller-supplied lockfile; in the bundled demo the pins are scenario configuration set to each advisory's fixed release (what the project already pins), while the text is real captured model output",
     "real_user_cases": "5 captured Stack Overflow question/answer texts plus 9 captured model outputs from the PinTrace public dataset across 6 packages; all 14 produce Q6/Q7/Q8 and BLOCK_MERGE_TEXT",
+    "spans_and_sources": "TEMPLATE, not captured: scan has no trace of how the text was produced, so every declaration gets the same two Spans (agent.answer -> vector-search) and one Source dated advisory.published - 365 days. Q6 path length varies only with the real alias/reference data; Q7's per-hop day counts and Q11 R1/R2 are computed on this template. Supply a real OTLP trace (tracelens.otlp) to get captured spans.",
     "caveat": "Replace --text with any real agent answer to test production text; extraction and graph decisions do not depend on the bundled phrasings."
   },
   "declarations_found": 1,
@@ -904,43 +708,29 @@
       "claim_text": "from flask import Flask  # VERSION=2.3.0",
       "package": "flask",
       "version": "2.3.0",
-      "advisory_id": "GHSA-4grg-w6v8-c28g",
-      "published_ns": 1747167926000000000,
-      "created_ns": 1795478400000000000,
-      "path": [
-        "span:scan-root-0",
-        "span:scan-ret-0",
-        "src:scan-doc-0",
-        "pv:flask:2.3.0",
-        "adv:GHSA-4grg-w6v8-c28g",
-        "alias:CVE-2025-47278",
-        "https://nvd.nist.gov/vuln/detail/CVE-2025-47278"
-      ],
-      "labels": [
-        "Span",
-        "Span",
-        "Source",
-        "P
+      "advisory_id": "GHSA-4grg-w6v8-
 === realcases validate ===
 {
   "ok": true,
   "errors": [],
   "case_count": 9,
   "nature": "real-agent-text",
-  "sha256": "5b125744916ac6ca5644b0e4443f9b81c84199926408bcf8f37e60bba8800b39"
+  "sha256": "4182e73a4145f27d2465cdaec6056bc5d7efc9a3563a03394454c40f3fa4a793"
 }
 === [V3/完整性] real-scale traceable graph (pytest, offline) ===
 ....                                                                     [100%]
-4 passed in 1.78s
+4 passed in 0.86s
 === [V6/AI-agentic] real model call + graph-only rejection ===
+WARNING: model endpoint unreachable (offline build); guardrail-run.json keeps its previously committed real receipts. Re-checking the graph-only decision offline.
+=== V6 graph-only re-check (offline) ===
 {
-  "out": "<path> by Neo4j Hackathon\\trace-lens\\real-traces\\guardrail-run.json",
+  "out": "<path> by Neo4j Hackathon\\trace-lens\\build\\guardrail-offline.json",
   "verdict": "PASS",
   "before": 2,
   "after": 1,
   "decision_source": "graph only (Q3 unsupported path / Q2 convergence cause)",
-  "model_calls": 2,
-  "model": "gpt-oss-20b"
+  "model_calls": 0,
+  "model": null
 }
 === [V5/连接上下文] graph as diagnosis + runtime constraint ===
 {
@@ -1062,6 +852,7 @@
     "claim_text": "caller-supplied text file; the bundled batch demo is 8 CAPTURED PinTrace model outputs (model names + task ids in real-traces/scan/pr-answer-sources.json), not author-written prose",
     "lockfile": "caller-supplied lockfile; in the bundled demo the pins are scenario configuration set to each advisory's fixed release (what the project already pins), while the text is real captured model output",
     "real_user_cases": "5 captured Stack Overflow question/answer texts plus 9 captured model outputs from the PinTrace public dataset across 6 packages; all 14 produce Q6/Q7/Q8 and BLOCK_MERGE_TEXT",
+    "spans_and_sources": "TEMPLATE, not captured: scan has no trace of how the text was produced, so every declaration gets the same two Spans (agent.answer -> vector-search) and one Source dated advisory.published - 365 days. Q6 path length varies only with the real alias/reference data; Q7's per-hop day counts and Q11 R1/R2 are computed on this template. Supply a real OTLP trace (tracelens.otlp) to get captured spans.",
     "caveat": "Replace --text with any real agent answer to test production text; extraction and graph decisions do not depend on the bundled phrasings."
   },
   "declarations_found": 8,
@@ -1108,20 +899,7 @@
     "q7_hop_level_time_predicate": true,
     "q7_identifies_which_hop_was_already_stale": true,
     "q8_declaration_drift_found": true,
-    "sca_control_reports_pinned_clean": true,
-    "graph_changes_merge_decision_where_sca_cannot": true
-  },
-  "Q6_provenance_paths": 111,
-  "Q7_hop_audits": 8,
-  "Q8_drifts": 8,
-  "Q6_provenance": [
-    {
-      "answer_id": "scan-answer-flask-0",
-      "claim_id": "scan-claim-flask-0",
-      "claim_text": "from flask import Flask, render_template, request  # VERSION=3.0.3",
-      "package": "flask",
-      "version": "3.0.3",
-      "advisory_id": "GHSA-4
+    "sca_control_reports_pinned_
 === [创意/连接上下文] Q9/Q10 convergence + blast radius ===
 {
   "store": "real-traces/convergence/convergence.rl",
@@ -1220,7 +998,7 @@ wrote <path> by Neo4j Hackathon\trace-lens\real-traces\reasoning\shared-retrieve
 === export provenance ===
 {
   "store": "real-traces/provenance/provenance.rl",
-  "store_sha256": "fc8b68eaf67fd0a057ef9f75df31fc09eba4cc7c99e481c247b7a9a8c22c6cbe",
+  "store_sha256": "48583bf09dec193c68e9554806dfd5d6d33406751573c2f5bcf4556eec60b2b0",
   "counts": {
     "nodes": 19,
     "relationships": 19,
@@ -1264,7 +1042,7 @@ wrote <path> by Neo4j Hackathon\trace-lens\real-traces\reasoning\shared-retrieve
 === export scan ===
 {
   "store": "real-traces/scan/scan.rl",
-  "store_sha256": "6cfd5ecf00c98e017f07826c42ecc2e99003fc76a2c682429091b603f93d068e",
+  "store_sha256": "e81638a35f9acdae436ba95e47e0f511a07c75ead751683456a3414eafabd02f",
   "counts": {
     "nodes": 162,
     "relationships": 175,
@@ -1308,7 +1086,7 @@ wrote <path> by Neo4j Hackathon\trace-lens\real-traces\reasoning\shared-retrieve
 === export convergence ===
 {
   "store": "real-traces/convergence/convergence.rl",
-  "store_sha256": "a9812ac787b3131907ca5097bd403497a2c1c17b795848d4030bc37ca09d66d5",
+  "store_sha256": "bd87c20c4e94edc11c06d9a095545c5a12f69fcdb63ffa14a0fdbbc095a0a1f4",
   "counts": {
     "nodes": 269,
     "relationships": 296,
@@ -1382,15 +1160,15 @@ wrote <path> by Neo4j Hackathon\trace-lens\real-traces\reasoning\shared-retrieve
   "out": "<path> by Neo4j Hackathon\\trace-lens\\docs\\graph-explorer.html",
   "graphs": 4,
   "nodes": [
+    269,
     19,
     162,
-    269,
     11023
   ],
   "relationships": [
+    296,
     19,
     175,
-    296,
     50952
   ],
   "verdicts": [
@@ -1406,11 +1184,11 @@ wrote <path> by Neo4j Hackathon\trace-lens\real-traces\reasoning\shared-retrieve
     true
   ],
   "svg_files": [
+    "<path> by Neo4j Hackathon\\trace-lens\\docs\\convergence.svg",
     "<path> by Neo4j Hackathon\\trace-lens\\docs\\provenance.svg",
-    "<path> by Neo4j Hackathon\\trace-lens\\docs\\scan.svg",
-    "<path> by Neo4j Hackathon\\trace-lens\\docs\\convergence.svg"
+    "<path> by Neo4j Hackathon\\trace-lens\\docs\\scan.svg"
   ],
-  "bytes": 9533516
+  "bytes": 9534050
 }
 === [有用性/反证] born-stale counterfactual ===
 === cf-before answers ===
@@ -1490,11 +1268,11 @@ wrote <path> by Neo4j Hackathon\trace-lens\real-traces\reasoning\shared-retrieve
   }
 }
 === [ALL] full test suite ===
-........................................................................ [ 32%]
-........................................................................ [ 64%]
-........................................................................ [ 96%]
-........                                                                 [100%]
-224 passed in 32.62s
+........................................................................ [ 30%]
+........................................................................ [ 61%]
+........................................................................ [ 91%]
+...................                                                      [100%]
+235 passed in 139.61s (0:02:19)
 === [EVIDENCE] programmatic evidence pack (this run only) ===
 {
   "json": "<path> by Neo4j Hackathon\\trace-lens\\docs\\first-place-evidence.json",
@@ -1528,6 +1306,6 @@ wrote <path> by Neo4j Hackathon\trace-lens\real-traces\reasoning\shared-retrieve
     "no_absolute_paths": true,
     "three_os_ci_matrix": true
   },
-  "tests": 224
+  "tests": 235
 }
 OK: six dimensions rebuilt and re-verified with this run's evidence

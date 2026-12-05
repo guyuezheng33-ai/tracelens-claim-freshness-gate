@@ -21,7 +21,7 @@ Step @("-m","tracelens.graphexport","--store","real-traces/provenance/provenance
 Step @("-m","tracelens.graphexport","--store","real-traces/scan/scan.rl","--verdict","docs/scan-verdict.json","--out","docs/graph-scan.json","--title","批量 8 包 · scan 图（真实模型输出）")
 Step @("-m","tracelens.graphexport","--store","real-traces/convergence/convergence.rl","--verdict","docs/convergence-verdict.json","--out","docs/graph-convergence.json","--title","跨答案 · Q9/Q10 收敛图")
 Step @("-m","tracelens.graphexport","--store","real-traces/osv/osv-graph.rl","--out","docs/graph-osv.json","--title","OSV 全量 · 真实漏洞图（交互探索）")
-Step @("-m","tracelens.graphexplorer","--graph","docs/graph-provenance.json","--graph","docs/graph-scan.json","--graph","docs/graph-convergence.json","--graph","docs/graph-osv.json","--out","docs/graph-explorer.html")
+Step @("-m","tracelens.graphexplorer","--graph","docs/graph-convergence.json","--graph","docs/graph-provenance.json","--graph","docs/graph-scan.json","--graph","docs/graph-osv.json","--out","docs/graph-explorer.html")
 $p = (Resolve-Path "docs/graph-explorer.html").Path
 Write-Output $p
 Start-Process $p

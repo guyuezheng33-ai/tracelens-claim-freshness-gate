@@ -2,7 +2,7 @@
 
 > 每个 `##` 标题下面的正文就是对应输入框的内容，已内联 `SUBMISSION.md` 的实测段落，不需要再回源文件拼接。
 > 仓库已公开：https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate （topic `relate` 已加）。
-> 唯一仍需本人操作的是把视频文件上传到公开视频站，并把公开链接粘贴到下方 Demo video 字段、SUBMISSION.md 与 owner_work.json。
+> 仍需本人操作的事项见根目录 `OWNER-TODO.md`（视频上传、冻结口径裁决、Devpost 提交等）。
 
 ## Title
 
@@ -14,11 +14,13 @@ Five answers, four versions, every one of them wrong — and all four inside the
 
 ## Description / About the project
 
-TraceLens turns a pile of model answers into one page you can act on. Before one pillow advisory landed, four models and one Stack Overflow answer returned four different versions — 9.5.0 / 10.0.0 / 10.0.1 / 11.2.1 — and every one of them sat inside the same affected range. In the measured set the 22 answers from nine models plus one human answer resolve to 17 (package, version) rows over 8 real advisories, and that single pillow advisory invalidates five answers at the same instant — four models and one human.
+TraceLens turns a pile of model answers into one page you can act on. Before one pillow advisory landed, four models (on different PinTrace tasks) and one Stack Overflow question's install log showed four different versions — 9.5.0 / 10.0.0 / 10.0.1 / 11.2.1 — and every one of them sat inside the same affected range. In the measured set the 22 answers (18 distinct upstream records; 4 appear both in the batch demo and as standalone cases) from nine models plus five Stack Overflow posts resolve to 17 (package, version) rows over 8 real advisories, and that single pillow advisory invalidates five captured texts at the same instant: four model outputs and one Stack Overflow question.
 
-Nine models plus one human, twenty-two answers, eight facts. The versions disagree; the advisory does not. Count the answers and you get four opinions; walk the graph and you get one fact that just expired - the agreement lives at the advisory, not at the version string, which is why the sheet has to come from a graph walk.
+Nine models plus Stack Overflow, twenty-two answers, eight facts. The versions disagree; the advisory does not. Count the answers and you get four opinions; walk the graph and you get one fact that just expired - the agreement lives at the advisory, not at the version string, which is why the sheet has to come from a graph walk.
 
-A per-answer boolean gives you eight separate verdicts; the graph gives you one cut that covers all eight. R5 solves a minimum set cover over the producer-to-stale-source paths of the eight real review chains: eight independent chains need eight cuts, the shared collector needs one. Reproduce it with `python scripts/relate-vs-boolean.py` (per-answer cuts: 8 / shared-collector cuts: 1), with or without `relate` installed. A no-Python path reads the same numbers: `python scripts/replay.py` uses the standard library only.
+**Where the AI is, and who decides.** The audited input is the output of nine real models (captured verbatim from PinTrace). At run time a real model (`gpt-oss-20b` on a public endpoint, every call receipted with request/response sha256 and latency) writes the explanation for each decision, and the graph alone decides admit or block: `tests/test_guardrail.py::test_adversarial_model_cannot_release_rejected_claim` makes the model ask for release, and the graph still rejects (`model_cannot_release_rejected_claim: true`). That is the agentic pattern this entry is built on: the model is inside the decision loop, but its authority is bounded by a queryable graph, and a test enforces the boundary. An agent can query the same store through a read-only MCP server; writes are refused. Today this explain-then-veto loop runs on the `store/demo-run.rl` diagnostic scenario; wiring it into the dependency scan is the next step.
+
+A per-answer boolean gives you eight separate verdicts; the graph gives you one cut that covers all eight. R5 solves a minimum set cover over the producer-to-stale-source paths of the eight review chains (real claims and advisories; the span and source layers are a template, stated in `scan-verdict.json` → `data_nature.spans_and_sources`): eight independent chains need eight cuts, the shared collector needs one. Reproduce it with `python scripts/relate-vs-boolean.py` (per-answer cuts: 8 / shared-collector cuts: 1), with or without `relate` installed. A no-Python path reads the same numbers: `python scripts/replay.py` uses the standard library only.
 
 The sentence in each answer is walked hop by hop
 
@@ -28,20 +30,20 @@ from what the agent *said*, through where it *read* that version, to when the vu
 
 The fully measured instance is **born-stale dependency versions** — the same failure mode the PinTrace measurement study (arXiv 2605.06279) found in 36.70%–55.70% of LLM-generated task solutions.
 
-**The exact failure it catches:** a project's lockfile pins `requests==2.3.0`, so `pip-audit` / Dependabot / OSV-Scanner all report **clean**. The agent's PR comment still says `requests 2.2.0 is safe to use` — a version that entered a real OSV advisory range in 2014. Every manifest-only scanner is blind to that sentence; the next agent that reads the PR is not.
+**The exact failure it catches (author-written scenario on a real advisory):** a project's lockfile pins `requests==2.3.0`, so `pip-audit` / Dependabot / OSV-Scanner all report **clean**. The agent's PR comment still says `requests 2.2.0 is safe to use` — a version that entered a real OSV advisory range in 2014. Every manifest-only scanner is blind to that sentence; the next agent that reads the PR is not.
 
 - **One persisted graph, four stores.** Single scenario (19 nodes / 19 relationships), batch audit (162 / 175), cross-answer convergence (269 / 296), and the full real OSV graph (11,023 / 50,952 / 873 vulnerabilities). The audit graph shares Alias/Ref identity keys with the OSV graph.
 - **Provenance path (Q6)** is variable-length and data-driven: **111 real paths over 8 declarations, 4–6 hops**, continued through `Advisory → Alias → Ref`. Not a fixed template.
-- **Hop-level time audit (Q7)** carries a real clock per hop; the first stale hop is 4,421.06 days after publication, while the source document itself predates the advisory by 365 days.
+- **Hop-level time audit (Q7)** carries a real clock per hop; the first stale hop is 4,421.06 days after the real advisory publication. The source document's −365 days is a template constant (Source dated `published − 365 d`), not a measured document date.
 - **Declaration drift (Q8)** joins the cited version, the lockfile pin and the advisory timeline, and resolves CVE/PYSEC aliases in the same query.
-- **Convergence and blast radius (Q9/Q10)** are graph-native aggregates on 22 merged answers from nine models plus one human answer: cross-model convergence (two models independently cite the same born-stale `pillow==10.0.0`) and advisory blast radius (one pillow advisory turns five answers stale at once — four models and one human answer).
+- **Convergence and blast radius (Q9/Q10)** are graph-native aggregates on 22 merged answers from nine models plus five Stack Overflow posts: cross-model convergence (two models independently cite the same born-stale `pillow==10.0.0`) and advisory blast radius (one pillow advisory turns five captured texts stale at once: four model outputs and one Stack Overflow question).
 - **Fixpoint rule reasoning (Q11).** Four Datalog-style rules (source predates advisory → retrieval after publication → recursive propagation up the span tree → answer born-stale, guarded by the exact cited version) iterate to a **fixpoint: 40 derived facts, 2 iterations**, every fact carrying rule + premises. The derived set is cross-checked against the independent Cypher Q8 computation. Then **R5 solves a minimum set cover** over producer→stale-source paths and **R6 verifies the plan blocks every derived answer**: 8 independent review chains need 8 cuts, but a **shared collector needs one cut to cover all 8 answers**. A per-answer boolean cannot express "fix the collection layer once" — this is constrained optimisation on the graph.
 
 - 8 real OSV advisories → 8 real model-output declarations → **8 `BLOCK_MERGE_TEXT`**, with the SCA control clean on all 8 pins.
 - 9 real model outputs (6 packages) and 5 real public Stack Overflow cases also blocked.
 - **A real public catch, packaged verbatim:** PinTrace `direct_dependencies.jsonl` line 146 (`BigCodeBench/81`, `MiniMax-M2.5`, `from flask import Flask  # VERSION=2.3.0`) is blocked against `GHSA-4grg-w6v8-c28g` with its `CVE-2025-47278` alias chain, reproducible offline in `trace-lens/public-catches/catch-001-minimax-flask-230/`.
 - Falsifiable, not constant-true: holding the advisory and version fixed and only moving the answer clock flips the verdict — a 2013 answer is clean, a 2026 answer is born-stale.
-- **224 regression tests** in this run, 26 evidence checks PASS, four graph exports PASS, all offline after `pip install`.
+- **235 regression tests** on a fresh public clone, 26 evidence checks PASS, four graph exports PASS, all offline after `pip install` (only the optional V6 model-explanation step uses the network, and it falls back to a graph-only re-check when offline).
 
 The gate was evaluated on **93,295** real PinTrace dependency declarations, offline, against **real OSV affected ranges** — not a hand-labelled positive list. One command reproduces the committed verdict:
 
@@ -49,7 +51,7 @@ The gate was evaluated on **93,295** real PinTrace dependency declarations, offl
 cd trace-lens && .venv/Scripts/python -m tracelens.eval --out docs/eval-verdict.json   # POSIX: .venv/bin/python -m tracelens.eval --out docs/eval-verdict.json
 ```
 
-This run: **precision 1.0 / recall 0.8749 / FPR 0.0** (tp 17,973 / fp 0 / tn 72,751 / fn 2,571). Every false negative is attributed to exactly one measured bucket: all 2,571 are genuine upstream-label / real-range boundaries — a real installed version exists, but the real OSV affected range excludes it; the other two buckets are empty after identity and version recovery (`docs/eval-verdict.json`, `fn_breakdown`; 25 deduplicated samples per non-empty bucket in `docs/eval-fn-samples.md`). Three audited rounds are recorded in `docs/eval-history.json`: recall 0.7647 was an unsound baseline where an absent version was parsed as version zero and matched `introduced: 0` ranges (3,228 claims that were never made); fixing that produced 0.6080; adding the real upstream `resolved_version` field — the version PinTrace's resolver actually installed — recovered 5,483 false negatives into true positives and produced the published 0.8749, with precision still 1.0 and FPR still 0.0. A manifest-only SCA control is reported separately: it sees the clean resolved pin and has no input surface for the agent's sentence.
+This run: **recall 0.8749 against PinTrace's own CVE labels** (tp 17,973 / fn 2,571 over the 20,544 labelled rows). Precision 1.0 / FPR 0.0 (fp 0 / tn 72,751) are not an independent measurement: the evaluator only checks advisories that a row's upstream label names, so an unlabelled row cannot be predicted positive (`eval-verdict.json` → `decision_scope`). A label-free cross-check that decides every row against all advisories for its package is reported in `package_scope_check`. Every false negative is attributed to exactly one measured bucket: all 2,571 are genuine upstream-label / real-range boundaries — a real installed version exists, but the real OSV affected range excludes it; the other two buckets are empty after identity and version recovery (`docs/eval-verdict.json`, `fn_breakdown`; 25 deduplicated samples per non-empty bucket in `docs/eval-fn-samples.md`). Three audited rounds are recorded in `docs/eval-history.json`: recall 0.7647 was an unsound baseline where an absent version was parsed as version zero and matched `introduced: 0` ranges (3,228 claims that were never made); fixing that produced 0.6080; adding the real upstream `resolved_version` field — the version PinTrace's resolver actually installed — recovered 5,483 false negatives into true positives and produced the published 0.8749; precision and FPR stayed 1.0 and 0.0 in every round, for the structural reason above. A manifest-only SCA control is reported separately: it sees the clean resolved pin and has no input surface for the agent's sentence.
 
 The committed passport is the **full OSV PyPI dump: 27,162 advisories across 13,934 packages** (`trace-lens/real-traces/scan/osv-full-passport.json`, 22.9 MB). It is the default passport for `scan.py`, so any PyPI version declaration can be judged offline; the 8-advisory curated passport is now a fast demo fixture, not the coverage ceiling. `eval.py` builds its index from the same file, and a committed 0.70 MB gzip slice of all 93,295 rows lets a fresh clone reproduce every number without the 83 MB upstream download.
 
@@ -65,9 +67,9 @@ The gate runs on a real repository. [Demo PR #1](https://github.com/guyuezheng33
 
 - **One persisted graph, four stores.** Single scenario (19 nodes / 19 relationships), batch audit (162 / 175), cross-answer convergence (269 / 296), and the full real OSV graph (11,023 / 50,952 / 873 vulnerabilities). The audit graph shares Alias/Ref identity keys with the OSV graph.
 - **Provenance path (Q6)** is variable-length and data-driven: **111 real paths over 8 declarations, 4–6 hops**, continued through `Advisory → Alias → Ref`. Not a fixed template.
-- **Hop-level time audit (Q7)** carries a real clock per hop; the first stale hop is 4,421.06 days after publication, while the source document itself predates the advisory by 365 days.
+- **Hop-level time audit (Q7)** carries a real clock per hop; the first stale hop is 4,421.06 days after the real advisory publication. The source document's −365 days is a template constant (Source dated `published − 365 d`), not a measured document date.
 - **Declaration drift (Q8)** joins the cited version, the lockfile pin and the advisory timeline, and resolves CVE/PYSEC aliases in the same query.
-- **Convergence and blast radius (Q9/Q10)** are graph-native aggregates on 22 merged answers from nine models plus one human answer: cross-model convergence (two models independently cite the same born-stale `pillow==10.0.0`) and advisory blast radius (one pillow advisory turns five answers stale at once — four models and one human answer).
+- **Convergence and blast radius (Q9/Q10)** are graph-native aggregates on 22 merged answers from nine models plus five Stack Overflow posts: cross-model convergence (two models independently cite the same born-stale `pillow==10.0.0`) and advisory blast radius (one pillow advisory turns five captured texts stale at once: four model outputs and one Stack Overflow question).
 - **Fixpoint rule reasoning (Q11).** Four Datalog-style rules (source predates advisory → retrieval after publication → recursive propagation up the span tree → answer born-stale, guarded by the exact cited version) iterate to a **fixpoint: 40 derived facts, 2 iterations**, every fact carrying rule + premises. The derived set is cross-checked against the independent Cypher Q8 computation. Then **R5 solves a minimum set cover** over producer→stale-source paths and **R6 verifies the plan blocks every derived answer**: 8 independent review chains need 8 cuts, but a **shared collector needs one cut to cover all 8 answers**. A per-answer boolean cannot express "fix the collection layer once" — this is constrained optimisation on the graph.
 
 ## Setup and run（贴在 Description 末尾或 "Try it out" 说明里）
@@ -87,8 +89,8 @@ python -m venv .venv && .venv/Scripts/python -m pip install -e ".[dev]"   # POSI
 
 ## Demo video
 
-视频文件已生成：`trace-lens/demo/tracelens-demo.mp4`（90 秒 / 6 帧，1600×900，H.264，由 `python demo/make_video.py` 从本轮真实产物重建：五模型四版本 → 同一受影响区间 → 22/17/8 收敛 → 仲裁表 → 公开命中 → 一条命令）。
-上传 YouTube/Vimeo 后把公开链接粘贴到这里，同时写回 `SUBMISSION.md` 与 `owner_work.json` 的 `demo_video.evidence`。英文逐字口播稿在 `trace-lens/demo/shotlist.md`；成片已含全部关键画面与字幕。
+视频文件已生成：`trace-lens/demo/tracelens-demo.mp4`（90 秒 / 6 帧，1600×900，H.264，**无音轨**，由 `python demo/make_video.py` 从本轮真实产物重建：四个模型输出 + 一个 SO 提问、四个版本 → 同一受影响区间 → 22/17/8 收敛 → 仲裁表 → 公开命中 → 一条命令）。
+上传 YouTube/Vimeo 后把公开链接粘贴到这里，同时写回 `SUBMISSION.md` 与 `owner_work.json` 的 `demo_video.evidence`。英文逐字口播稿在 `trace-lens/demo/shotlist.md`。成片含全部关键画面和屏幕文字，但没有声音。
 
 ## GitHub URL
 
@@ -105,14 +107,14 @@ Required by Official Rules Sections 3 and 4. Stated plainly so judges can verify
 - **AI coding tools** were used substantially for implementation, tests, documentation and submission copy. The human author reviewed, ran and corrected every committed command and result; all reported numbers were produced by executing the committed code, not generated by a model.
 - **The model outputs analysed by TraceLens are research data, not generated submission content.** They are captured verbatim from public sources (PinTrace `direct_dependencies.jsonl` and Stack Overflow) and are the *input* the tool audits. Each is attributed to its source package/model in `trace-lens/real-cases/` and `trace-lens/public-catches/`.
 - **Licensing.** Third-party data: OSV advisories and PinTrace outputs are used under their public availability; the full list of upstream URLs is in each case's `source.json`. Relate and its platform package are Apache-2.0. No paid image, video or music assets are used.
-- **No runtime AI call in the gate.** The core path — `scan`, `eval`, graph queries and the explorer — runs offline with no API key and no model call. The guardrail's explanation text and the MCP JSON-RPC transcript are **optional real model-call demonstrations**, not the decision maker: each call carries a receipt with `request_sha256`, `response_sha256`, `latency_ms`, model id and status (`trace-lens/real-traces/guardrail-run.json`, `trace-lens/docs/mcp-transcript.jsonl`). A model may write the explanation; it cannot override a graph rejection (`model_cannot_release_rejected_claim: true`).
+- **No runtime AI call in the gate.** The core path — `scan`, `eval`, graph queries and the explorer — runs offline with no API key and no model call. The guardrail's explanation text is a **real model call** (public endpoint, `gpt-oss-20b`), not the decision maker: each call carries a receipt with `request_sha256`, `response_sha256`, `latency_ms`, model id and status (`trace-lens/real-traces/guardrail-run.json`). It currently runs on the `store/demo-run.rl` diagnostic scenario, not on the dependency scan. The MCP JSON-RPC transcript (`trace-lens/docs/mcp-transcript.jsonl`) is a scripted client calling the real read-only server; no model drives it. A model may write the explanation; it cannot override a graph rejection (`model_cannot_release_rejected_claim: true`).
 - **Demo video** is built from this run's real artefacts by the committed `demo/make_video.py`: headless captures of the shipped graph explorer and GitHub PR #1, plus frames that print figures read directly from the verdict files. No cloned voice or third-party media is used; the English narration script is in `demo/shotlist.md`.
 
 ## Screenshots / assets（Devpost 图集，按此顺序上传）
 
 五个文件都在仓库里，全部是本轮实跑产出的真实截图，没有示意图：
 
-1. `trace-lens/docs/assets/devpost-thumbnail.png`（1200×630 缩略图，三个真实计数：27,162 advisory / 93,295 声明 / precision 1.00）
+1. `trace-lens/docs/assets/devpost-thumbnail.png`（1200×630 缩略图，三个真实计数：27,162 advisory / 93,295 声明 / recall vs labels 0.8749）
 2. `trace-lens/docs/assets/devpost-01-graph.png`（在线图页首屏：19 节点 19 关系 + 导出自检 PASS）
 3. `trace-lens/docs/assets/devpost-02-pr-block.png`（真实 PR #1：bot 贴出 advisory、别名链与要 pin 的版本）
 4. `trace-lens/docs/assets/devpost-03-one-cut.png`（最小集合覆盖：`repair_size: 1`、`derived_answer_count: 8`）
@@ -128,6 +130,6 @@ Required by Official Rules Sections 3 and 4. Stated plainly so judges can verify
 - [x] Public GitHub repo + README（已建并推送）
 - [x] topic `relate`（已加；`relate-neo4j-hackathon` 被 GitHub topic 目录拒绝，官方仅建议非必需）
 - [x] 持久化 Relate store 在仓库里（`trace-lens/real-traces/**/*.rl`，已入仓）
-- [x] 可运行代码，Relate 真的在跑（224 测试 + scan CLI，三 OS CI 全绿）
+- [x] 可运行代码，Relate 真的在跑（新克隆 235 测试 + scan CLI；三 OS CI 状态以仓库 Actions 页为准）
 - [x] 1–2 分钟演示视频文件（90 秒成片已生成；公开视频链接需本人上传后回填）
 - [x] AI 使用申报（已写好，上方全文可直接粘贴）

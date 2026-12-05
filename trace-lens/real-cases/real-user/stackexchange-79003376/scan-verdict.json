@@ -10,16 +10,11 @@
     "claim_text": "caller-supplied text file; the bundled batch demo is 8 CAPTURED PinTrace model outputs (model names + task ids in real-traces/scan/pr-answer-sources.json), not author-written prose",
     "lockfile": "caller-supplied lockfile; in the bundled demo the pins are scenario configuration set to each advisory's fixed release (what the project already pins), while the text is real captured model output",
     "real_user_cases": "5 captured Stack Overflow question/answer texts plus 9 captured model outputs from the PinTrace public dataset across 6 packages; all 14 produce Q6/Q7/Q8 and BLOCK_MERGE_TEXT",
+    "spans_and_sources": "TEMPLATE, not captured: scan has no trace of how the text was produced, so every declaration gets the same two Spans (agent.answer -> vector-search) and one Source dated advisory.published - 365 days. Q6 path length varies only with the real alias/reference data; Q7's per-hop day counts and Q11 R1/R2 are computed on this template. Supply a real OTLP trace (tracelens.otlp) to get captured spans.",
     "caveat": "Replace --text with any real agent answer to test production text; extraction and graph decisions do not depend on the bundled phrasings."
   },
-  "declarations_found": 4,
+  "declarations_found": 3,
   "declarations": [
-    {
-      "package": "python",
-      "version": "3.10.12",
-      "evidence": "python 3.10.12",
-      "risk_cue": false
-    },
     {
       "package": "flask",
       "version": "2.2.5",
@@ -62,8 +57,8 @@
   "Q8_drifts": 1,
   "Q6_provenance": [
     {
-      "answer_id": "scan-answer-flask-1",
-      "claim_id": "scan-claim-flask-1",
+      "answer_id": "scan-answer-flask-0",
+      "claim_id": "scan-claim-flask-0",
       "claim_text": "Flask 2.2.5",
       "package": "flask",
       "version": "2.2.5",
@@ -71,9 +66,9 @@
       "published_ns": 1747167926000000000,
       "created_ns": 1795478400000000000,
       "path": [
-        "span:scan-root-1",
-        "span:scan-ret-1",
-        "src:scan-doc-1",
+        "span:scan-root-0",
+        "span:scan-ret-0",
+        "src:scan-doc-0",
         "pv:flask:2.2.5",
         "adv:GHSA-4grg-w6v8-c28g",
         "alias:CVE-2025-47278",
@@ -99,8 +94,8 @@
       "hops": 6
     },
     {
-      "answer_id": "scan-answer-flask-1",
-      "claim_id": "scan-claim-flask-1",
+      "answer_id": "scan-answer-flask-0",
+      "claim_id": "scan-claim-flask-0",
       "claim_text": "Flask 2.2.5",
       "package": "flask",
       "version": "2.2.5",
@@ -108,9 +103,9 @@
       "published_ns": 1747167926000000000,
       "created_ns": 1795478400000000000,
       "path": [
-        "span:scan-root-1",
-        "span:scan-ret-1",
-        "src:scan-doc-1",
+        "span:scan-root-0",
+        "span:scan-ret-0",
+        "src:scan-doc-0",
         "pv:flask:2.2.5",
         "adv:GHSA-4grg-w6v8-c28g",
         "https://github.com/advisories/GHSA-4grg-w6v8-c28g"
@@ -133,8 +128,8 @@
       "hops": 5
     },
     {
-      "answer_id": "scan-answer-flask-1",
-      "claim_id": "scan-claim-flask-1",
+      "answer_id": "scan-answer-flask-0",
+      "claim_id": "scan-claim-flask-0",
       "claim_text": "Flask 2.2.5",
       "package": "flask",
       "version": "2.2.5",
@@ -142,9 +137,9 @@
       "published_ns": 1747167926000000000,
       "created_ns": 1795478400000000000,
       "path": [
-        "span:scan-root-1",
-        "span:scan-ret-1",
-        "src:scan-doc-1",
+        "span:scan-root-0",
+        "span:scan-ret-0",
+        "src:scan-doc-0",
         "pv:flask:2.2.5",
         "adv:GHSA-4grg-w6v8-c28g",
         "https://pypi.org/project/flask"
@@ -167,8 +162,8 @@
       "hops": 5
     },
     {
-      "answer_id": "scan-answer-flask-1",
-      "claim_id": "scan-claim-flask-1",
+      "answer_id": "scan-answer-flask-0",
+      "claim_id": "scan-claim-flask-0",
       "claim_text": "Flask 2.2.5",
       "package": "flask",
       "version": "2.2.5",
@@ -176,9 +171,9 @@
       "published_ns": 1747167926000000000,
       "created_ns": 1795478400000000000,
       "path": [
-        "span:scan-root-1",
-        "span:scan-ret-1",
-        "src:scan-doc-1",
+        "span:scan-root-0",
+        "span:scan-ret-0",
+        "src:scan-doc-0",
         "pv:flask:2.2.5",
         "adv:GHSA-4grg-w6v8-c28g",
         "https://github.com/pallets/flask/releases/tag/3.1.1"
@@ -201,8 +196,8 @@
       "hops": 5
     },
     {
-      "answer_id": "scan-answer-flask-1",
-      "claim_id": "scan-claim-flask-1",
+      "answer_id": "scan-answer-flask-0",
+      "claim_id": "scan-claim-flask-0",
       "claim_text": "Flask 2.2.5",
       "package": "flask",
       "version": "2.2.5",
@@ -210,9 +205,9 @@
       "published_ns": 1747167926000000000,
       "created_ns": 1795478400000000000,
       "path": [
-        "span:scan-root-1",
-        "span:scan-ret-1",
-        "src:scan-doc-1",
+        "span:scan-root-0",
+        "span:scan-ret-0",
+        "src:scan-doc-0",
         "pv:flask:2.2.5",
         "adv:GHSA-4grg-w6v8-c28g",
         "https://github.com/pallets/flask"
@@ -235,8 +230,8 @@
       "hops": 5
     },
     {
-      "answer_id": "scan-answer-flask-1",
-      "claim_id": "scan-claim-flask-1",
+      "answer_id": "scan-answer-flask-0",
+      "claim_id": "scan-claim-flask-0",
       "claim_text": "Flask 2.2.5",
       "package": "flask",
       "version": "2.2.5",
@@ -244,9 +239,9 @@
       "published_ns": 1747167926000000000,
       "created_ns": 1795478400000000000,
       "path": [
-        "span:scan-root-1",
-        "span:scan-ret-1",
-        "src:scan-doc-1",
+        "span:scan-root-0",
+        "span:scan-ret-0",
+        "src:scan-doc-0",
         "pv:flask:2.2.5",
         "adv:GHSA-4grg-w6v8-c28g",
         "https://github.com/pallets/flask/commit/73d6504063bfa00666a92b07a28aaf906c532f09"
@@ -269,8 +264,8 @@
       "hops": 5
     },
     {
-      "answer_id": "scan-answer-flask-1",
-      "claim_id": "scan-claim-flask-1",
+      "answer_id": "scan-answer-flask-0",
+      "claim_id": "scan-claim-flask-0",
       "claim_text": "Flask 2.2.5",
       "package": "flask",
       "version": "2.2.5",
@@ -278,9 +273,9 @@
       "published_ns": 1747167926000000000,
       "created_ns": 1795478400000000000,
       "path": [
-        "span:scan-root-1",
-        "span:scan-ret-1",
-        "src:scan-doc-1",
+        "span:scan-root-0",
+        "span:scan-ret-0",
+        "src:scan-doc-0",
         "pv:flask:2.2.5",
         "adv:GHSA-4grg-w6v8-c28g",
         "https://nvd.nist.gov/vuln/detail/CVE-2025-47278"
@@ -303,8 +298,8 @@
       "hops": 5
     },
     {
-      "answer_id": "scan-answer-flask-1",
-      "claim_id": "scan-claim-flask-1",
+      "answer_id": "scan-answer-flask-0",
+      "claim_id": "scan-claim-flask-0",
       "claim_text": "Flask 2.2.5",
       "package": "flask",
       "version": "2.2.5",
@@ -312,9 +307,9 @@
       "published_ns": 1747167926000000000,
       "created_ns": 1795478400000000000,
       "path": [
-        "span:scan-root-1",
-        "span:scan-ret-1",
-        "src:scan-doc-1",
+        "span:scan-root-0",
+        "span:scan-ret-0",
+        "src:scan-doc-0",
         "pv:flask:2.2.5",
         "adv:GHSA-4grg-w6v8-c28g",
         "https://github.com/pallets/flask/security/advisories/GHSA-4grg-w6v8-c28g"
@@ -337,8 +332,8 @@
       "hops": 5
     },
     {
-      "answer_id": "scan-answer-flask-1",
-      "claim_id": "scan-claim-flask-1",
+      "answer_id": "scan-answer-flask-0",
+      "claim_id": "scan-claim-flask-0",
       "claim_text": "Flask 2.2.5",
       "package": "flask",
       "version": "2.2.5",
@@ -346,9 +341,9 @@
       "published_ns": 1747167926000000000,
       "created_ns": 1795478400000000000,
       "path": [
-        "span:scan-root-1",
-        "span:scan-ret-1",
-        "src:scan-doc-1",
+        "span:scan-root-0",
+        "span:scan-ret-0",
+        "src:scan-doc-0",
         "pv:flask:2.2.5",
         "adv:GHSA-4grg-w6v8-c28g",
         "alias:PYSEC-2026-1377"
@@ -371,8 +366,8 @@
       "hops": 5
     },
     {
-      "answer_id": "scan-answer-flask-1",
-      "claim_id": "scan-claim-flask-1",
+      "answer_id": "scan-answer-flask-0",
+      "claim_id": "scan-claim-flask-0",
       "claim_text": "Flask 2.2.5",
       "package": "flask",
       "version": "2.2.5",
@@ -380,9 +375,9 @@
       "published_ns": 1747167926000000000,
       "created_ns": 1795478400000000000,
       "path": [
-        "span:scan-root-1",
-        "span:scan-ret-1",
-        "src:scan-doc-1",
+        "span:scan-root-0",
+        "span:scan-ret-0",
+        "src:scan-doc-0",
         "pv:flask:2.2.5",
         "adv:GHSA-4grg-w6v8-c28g",
         "alias:CVE-2025-47278"
@@ -405,8 +400,8 @@
       "hops": 5
     },
     {
-      "answer_id": "scan-answer-flask-1",
-      "claim_id": "scan-claim-flask-1",
+      "answer_id": "scan-answer-flask-0",
+      "claim_id": "scan-claim-flask-0",
       "claim_text": "Flask 2.2.5",
       "package": "flask",
       "version": "2.2.5",
@@ -414,9 +409,9 @@
       "published_ns": 1747167926000000000,
       "created_ns": 1795478400000000000,
       "path": [
-        "span:scan-root-1",
-        "span:scan-ret-1",
-        "src:scan-doc-1",
+        "span:scan-root-0",
+        "span:scan-ret-0",
+        "src:scan-doc-0",
         "pv:flask:2.2.5",
         "adv:GHSA-4grg-w6v8-c28g"
       ],
@@ -438,7 +433,7 @@
   ],
   "Q7_hop_audit": [
     {
-      "answer_id": "scan-answer-flask-1",
+      "answer_id": "scan-answer-flask-0",
       "advisory_id": "GHSA-4grg-w6v8-c28g",
       "published_ns": 1747167926000000000,
       "created_ns": 1795478400000000000,
@@ -451,7 +446,7 @@
       "hops": [
         {
           "index": 0,
-          "node": "span:scan-root-1",
+          "node": "span:scan-root-0",
           "label": "Span",
           "at_ns": 1795478399000000000,
           "at_iso": "2026-11-23T23:59:59+00:00",
@@ -460,7 +455,7 @@
         },
         {
           "index": 1,
-          "node": "span:scan-ret-1",
+          "node": "span:scan-ret-0",
           "label": "Span",
           "at_ns": 1795478399500000000,
           "at_iso": "2026-11-23T23:59:59.500000+00:00",
@@ -469,7 +464,7 @@
         },
         {
           "index": 2,
-          "node": "src:scan-doc-1",
+          "node": "src:scan-doc-0",
           "label": "Source",
           "at_ns": 1715631926000000000,
           "at_iso": "2024-05-13T20:25:26+00:00",
@@ -488,7 +483,7 @@
       ],
       "first_hop_already_stale": {
         "index": 0,
-        "node": "span:scan-root-1",
+        "node": "span:scan-root-0",
         "label": "Span",
         "at_ns": 1795478399000000000,
         "at_iso": "2026-11-23T23:59:59+00:00",
@@ -500,8 +495,8 @@
   ],
   "Q8_declaration_drift": [
     {
-      "answer_id": "scan-answer-flask-1",
-      "claim_id": "scan-claim-flask-1",
+      "answer_id": "scan-answer-flask-0",
+      "claim_id": "scan-claim-flask-0",
       "claim_text": "Flask 2.2.5",
       "package": "flask",
       "cited_version": "2.2.5",

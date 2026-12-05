@@ -3,7 +3,7 @@
   "title": "跨答案 · Q9/Q10 收敛图",
   "store": "real-traces/convergence/convergence.rl",
   "store_bytes": 94208,
-  "store_sha256": "9c7da8a70b90ce9a6227e679f3d50316b3f550c690afcc823c82de6ab510620c",
+  "store_sha256": "bd87c20c4e94edc11c06d9a095545c5a12f69fcdb63ffa14a0fdbbc095a0a1f4",
   "source": "live Cypher read-back from the persisted Relate .rl store",
   "queries": {
     "nodes": "MATCH (n) RETURN labels(n)[0] AS label, properties(n) AS props",
@@ -401,59 +401,59 @@
       }
     },
     {
-      "id": "run:stackexchange-79003376-scan-1",
+      "id": "run:stackexchange-79003376-scan-0",
       "label": "Run",
       "props": {
-        "node_id": "run:stackexchange-79003376-scan-1",
-        "run_id": "stackexchange-79003376-scan-1",
+        "node_id": "run:stackexchange-79003376-scan-0",
+        "run_id": "stackexchange-79003376-scan-0",
         "started_ns": 1795478398000000000
       }
     },
     {
-      "id": "ans:stackexchange-79003376-scan-answer-flask-1",
+      "id": "ans:stackexchange-79003376-scan-answer-flask-0",
       "label": "Answer",
       "props": {
-        "answer_id": "stackexchange-79003376-scan-answer-flask-1",
+        "answer_id": "stackexchange-79003376-scan-answer-flask-0",
         "created_ns": 1795478400000000000,
         "model": "human:stackoverflow",
-        "node_id": "ans:stackexchange-79003376-scan-answer-flask-1",
+        "node_id": "ans:stackexchange-79003376-scan-answer-flask-0",
         "question": "Flask Blueprint with socketio configuration",
-        "run_id": "stackexchange-79003376-scan-1",
+        "run_id": "stackexchange-79003376-scan-0",
         "text": "Flask 2.2.5"
       }
     },
     {
-      "id": "span:stackexchange-79003376-scan-root-1",
+      "id": "span:stackexchange-79003376-scan-root-0",
       "label": "Span",
       "props": {
         "at_ns": 1795478399000000000,
         "kind": "AGENT",
         "name": "agent.answer",
-        "node_id": "span:stackexchange-79003376-scan-root-1",
-        "run_id": "stackexchange-79003376-scan-1",
-        "span_id": "stackexchange-79003376-scan-root-1"
+        "node_id": "span:stackexchange-79003376-scan-root-0",
+        "run_id": "stackexchange-79003376-scan-0",
+        "span_id": "stackexchange-79003376-scan-root-0"
       }
     },
     {
-      "id": "span:stackexchange-79003376-scan-ret-1",
+      "id": "span:stackexchange-79003376-scan-ret-0",
       "label": "Span",
       "props": {
         "at_ns": 1795478399500000000,
         "kind": "RETRIEVER",
         "name": "vector-search",
-        "node_id": "span:stackexchange-79003376-scan-ret-1",
-        "run_id": "stackexchange-79003376-scan-1",
-        "span_id": "stackexchange-79003376-scan-ret-1"
+        "node_id": "span:stackexchange-79003376-scan-ret-0",
+        "run_id": "stackexchange-79003376-scan-0",
+        "span_id": "stackexchange-79003376-scan-ret-0"
       }
     },
     {
-      "id": "src:stackexchange-79003376-scan-doc-1",
+      "id": "src:stackexchange-79003376-scan-doc-0",
       "label": "Source",
       "props": {
         "at_ns": 1715631926000000000,
-        "doc_id": "stackexchange-79003376-scan-doc-1",
-        "node_id": "src:stackexchange-79003376-scan-doc-1",
-        "source_id": "src:stackexchange-79003376-scan-doc-1",
+        "doc_id": "stackexchange-79003376-scan-doc-0",
+        "node_id": "src:stackexchange-79003376-scan-doc-0",
+        "source_id": "src:stackexchange-79003376-scan-doc-0",
         "uri": "https://stackoverflow.com/a/79017722"
       }
     },
@@ -467,11 +467,11 @@
       }
     },
     {
-      "id": "claim:stackexchange-79003376-scan-claim-flask-1",
+      "id": "claim:stackexchange-79003376-scan-claim-flask-0",
       "label": "Claim",
       "props": {
-        "claim_id": "stackexchange-79003376-scan-claim-flask-1",
-        "node_id": "claim:stackexchange-79003376-scan-claim-flask-1",
+        "claim_id": "stackexchange-79003376-scan-claim-flask-0",
+        "node_id": "claim:stackexchange-79003376-scan-claim-flask-0",
         "text": "Flask 2.2.5"
       }
     },
@@ -704,7 +704,7 @@
         "doc_id": "claude-pillow-1000-scan-doc-0",
         "node_id": "src:claude-pillow-1000-scan-doc-0",
         "source_id": "src:claude-pillow-1000-scan-doc-0",
-        "uri": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl"
+        "uri": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl"
       }
     },
     {
@@ -789,7 +789,7 @@
         "doc_id": "claudesonnet-django-427-scan-doc-0",
         "node_id": "src:claudesonnet-django-427-scan-doc-0",
         "source_id": "src:claudesonnet-django-427-scan-doc-0",
-        "uri": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl"
+        "uri": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl"
       }
     },
     {
@@ -994,7 +994,7 @@
         "doc_id": "deepseek-jinja2-312-scan-doc-0",
         "node_id": "src:deepseek-jinja2-312-scan-doc-0",
         "source_id": "src:deepseek-jinja2-312-scan-doc-0",
-        "uri": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl"
+        "uri": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl"
       }
     },
     {
@@ -1199,7 +1199,7 @@
         "doc_id": "kimi-pillow-1001-scan-doc-0",
         "node_id": "src:kimi-pillow-1001-scan-doc-0",
         "source_id": "src:kimi-pillow-1001-scan-doc-0",
-        "uri": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl"
+        "uri": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl"
       }
     },
     {
@@ -1284,7 +1284,7 @@
         "doc_id": "llama-flask-222-scan-doc-0",
         "node_id": "src:llama-flask-222-scan-doc-0",
         "source_id": "src:llama-flask-222-scan-doc-0",
-        "uri": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl"
+        "uri": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl"
       }
     },
     {
@@ -1369,7 +1369,7 @@
         "doc_id": "minimax-flask-233-scan-doc-0",
         "node_id": "src:minimax-flask-233-scan-doc-0",
         "source_id": "src:minimax-flask-233-scan-doc-0",
-        "uri": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl"
+        "uri": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl"
       }
     },
     {
@@ -1454,7 +1454,7 @@
         "doc_id": "minimax-numpy-1210-scan-doc-0",
         "node_id": "src:minimax-numpy-1210-scan-doc-0",
         "source_id": "src:minimax-numpy-1210-scan-doc-0",
-        "uri": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl"
+        "uri": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl"
       }
     },
     {
@@ -1635,7 +1635,7 @@
         "doc_id": "minimax-pillow-950-scan-doc-0",
         "node_id": "src:minimax-pillow-950-scan-doc-0",
         "source_id": "src:minimax-pillow-950-scan-doc-0",
-        "uri": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl"
+        "uri": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl"
       }
     },
     {
@@ -1720,7 +1720,7 @@
         "doc_id": "minimax-requests-2310-scan-doc-0",
         "node_id": "src:minimax-requests-2310-scan-doc-0",
         "source_id": "src:minimax-requests-2310-scan-doc-0",
-        "uri": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl"
+        "uri": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl"
       }
     },
     {
@@ -1973,7 +1973,7 @@
         "doc_id": "demo-flask-scan-doc-0",
         "node_id": "src:demo-flask-scan-doc-0",
         "source_id": "src:demo-flask-scan-doc-0",
-        "uri": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl"
+        "uri": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl"
       }
     },
     {
@@ -2058,7 +2058,7 @@
         "doc_id": "demo-pillow-scan-doc-1",
         "node_id": "src:demo-pillow-scan-doc-1",
         "source_id": "src:demo-pillow-scan-doc-1",
-        "uri": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl"
+        "uri": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl"
       }
     },
     {
@@ -2124,7 +2124,7 @@
         "doc_id": "demo-jinja2-scan-doc-2",
         "node_id": "src:demo-jinja2-scan-doc-2",
         "source_id": "src:demo-jinja2-scan-doc-2",
-        "uri": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl"
+        "uri": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl"
       }
     },
     {
@@ -2190,7 +2190,7 @@
         "doc_id": "demo-requests-scan-doc-3",
         "node_id": "src:demo-requests-scan-doc-3",
         "source_id": "src:demo-requests-scan-doc-3",
-        "uri": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl"
+        "uri": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl"
       }
     },
     {
@@ -2256,7 +2256,7 @@
         "doc_id": "demo-pyyaml-scan-doc-4",
         "node_id": "src:demo-pyyaml-scan-doc-4",
         "source_id": "src:demo-pyyaml-scan-doc-4",
-        "uri": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl"
+        "uri": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl"
       }
     },
     {
@@ -2451,7 +2451,7 @@
         "doc_id": "demo-numpy-scan-doc-5",
         "node_id": "src:demo-numpy-scan-doc-5",
         "source_id": "src:demo-numpy-scan-doc-5",
-        "uri": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl"
+        "uri": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl"
       }
     },
     {
@@ -2517,7 +2517,7 @@
         "doc_id": "demo-django-scan-doc-6",
         "node_id": "src:demo-django-scan-doc-6",
         "source_id": "src:demo-django-scan-doc-6",
-        "uri": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl"
+        "uri": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl"
       }
     },
     {
@@ -2583,7 +2583,7 @@
         "doc_id": "demo-urllib3-scan-doc-7",
         "node_id": "src:demo-urllib3-scan-doc-7",
         "source_id": "src:demo-urllib3-scan-doc-7",
-        "uri": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl"
+        "uri": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl"
       }
     },
     {
@@ -2916,37 +2916,37 @@
       "type": "PINS"
     },
     {
-      "source": "run:stackexchange-79003376-scan-1",
-      "target": "span:stackexchange-79003376-scan-root-1",
+      "source": "run:stackexchange-79003376-scan-0",
+      "target": "span:stackexchange-79003376-scan-root-0",
       "type": "CONTAINS"
     },
     {
-      "source": "ans:stackexchange-79003376-scan-answer-flask-1",
-      "target": "claim:stackexchange-79003376-scan-claim-flask-1",
+      "source": "ans:stackexchange-79003376-scan-answer-flask-0",
+      "target": "claim:stackexchange-79003376-scan-claim-flask-0",
       "type": "ASSERTS"
     },
     {
-      "source": "span:stackexchange-79003376-scan-root-1",
-      "target": "span:stackexchange-79003376-scan-ret-1",
+      "source": "span:stackexchange-79003376-scan-root-0",
+      "target": "span:stackexchange-79003376-scan-ret-0",
       "type": "PARENT_OF"
     },
     {
-      "source": "span:stackexchange-79003376-scan-root-1",
-      "target": "ans:stackexchange-79003376-scan-answer-flask-1",
+      "source": "span:stackexchange-79003376-scan-root-0",
+      "target": "ans:stackexchange-79003376-scan-answer-flask-0",
       "type": "PRODUCED"
     },
     {
-      "source": "span:stackexchange-79003376-scan-ret-1",
-      "target": "src:stackexchange-79003376-scan-doc-1",
+      "source": "span:stackexchange-79003376-scan-ret-0",
+      "target": "src:stackexchange-79003376-scan-doc-0",
       "type": "RETRIEVED_FROM"
     },
     {
-      "source": "src:stackexchange-79003376-scan-doc-1",
+      "source": "src:stackexchange-79003376-scan-doc-0",
       "target": "pv:flask:2.2.5",
       "type": "MENTIONS"
     },
     {
-      "source": "claim:stackexchange-79003376-scan-claim-flask-1",
+      "source": "claim:stackexchange-79003376-scan-claim-flask-0",
       "target": "pv:flask:2.2.5",
       "type": "CITES"
     },
@@ -4387,7 +4387,7 @@
         "advisory_id": "GHSA-4grg-w6v8-c28g",
         "fixed": "3.1.1",
         "answers": [
-          "stackexchange-79003376-scan-answer-flask-1"
+          "stackexchange-79003376-scan-answer-flask-0"
         ],
         "models": [
           "human:stackoverflow"
@@ -4395,8 +4395,8 @@
         "nodes": [
           "pv:flask:2.2.5",
           "adv:GHSA-4grg-w6v8-c28g",
-          "ans:stackexchange-79003376-scan-answer-flask-1",
-          "claim:stackexchange-79003376-scan-claim-flask-1"
+          "ans:stackexchange-79003376-scan-answer-flask-0",
+          "claim:stackexchange-79003376-scan-claim-flask-0"
         ],
         "n_answers": 1,
         "n_models": 1,
@@ -4622,7 +4622,7 @@
           "demo-flask-scan-answer-flask-0",
           "minimax-flask-233-scan-answer-flask-0",
           "llama-flask-222-scan-answer-flask-0",
-          "stackexchange-79003376-scan-answer-flask-1",
+          "stackexchange-79003376-scan-answer-flask-0",
           "stackexchange-77198219-scan-answer-flask-1",
           "stackexchange-69199812-scan-answer-flask-0",
           "stackexchange-62945229-scan-answer-flask-0"
@@ -4650,7 +4650,7 @@
           "pv:flask:2.3.3",
           "ans:llama-flask-222-scan-answer-flask-0",
           "pv:flask:2.2.2",
-          "ans:stackexchange-79003376-scan-answer-flask-1",
+          "ans:stackexchange-79003376-scan-answer-flask-0",
           "pv:flask:2.2.5",
           "ans:stackexchange-77198219-scan-answer-flask-1",
           "pv:flask:2.3.2",

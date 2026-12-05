@@ -1,6 +1,8 @@
 # TraceLens — arbitration sheet
 
-Same dependency question asked of 10 sources (9 models + 1 human answer): **22 answers → 8 advisories → 17 (package, version) rows**.
+Version claims from 10 sources (9 models on different PinTrace tasks + Stack Overflow, 5 posts): **22 answers → 8 advisories → 17 (package, version) rows**.
+
+Counting notes: 4 of the 22 answers are the same upstream record counted twice (batch demo line + standalone case), so distinct records = 18. A Stack Overflow version may come from the asker's question (e.g. an install log), not from an answer; see `declaration_where` in each `real-cases/real-user/*/source.json`.
 
 Reproduce: `python -m tracelens.convergence --sheet docs/arbitration-sheet.md`
 
@@ -41,7 +43,7 @@ Reproduce: `python -m tracelens.convergence --sheet docs/arbitration-sheet.md`
 
 ## How to read this
 
-- The unit of agreement is the **advisory**, not the version string: four models and one human answer can each pick a different version and still be wrong about the same fact.
+- The unit of agreement is the **advisory**, not the version string: sources can each cite a different version and still all sit inside the same affected range.
 - 2 of 8 advisories were cited by more than one model; 1 of 17 (package, version) rows were. Version-level agreement is rare — that is why a vote over version strings settles nothing.
 - The **Pin to** column is the advisory's own `fixed` version, read back from the graph, not typed in.
 - Every advisory id above resolves to a public OSV record; `docs/convergence-verdict.json` holds the node ids behind each row.

@@ -12,7 +12,7 @@
 - **修复**：reject the model output and keep flask==3.1.1
 - **修复后**：scan returns BLOCK_MERGE_TEXT with 1 merge action(s)
 - **复现**：`cd trace-lens && python -m tracelens.scan --text real-cases/real-agent/minimax-flask-233/text.txt --lockfile real-cases/real-agent/minimax-flask-233/requirements.lock --passport real-traces/scan/osv-batch-passport.json --as-of 2026-11-24T00:00:00Z --store real-cases/real-agent/minimax-flask-233/scan.rl --out real-cases/real-agent/minimax-flask-233/scan-verdict.json`
-- **来源**：https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl (task BigCodeBench/401, model MiniMax-M2.5); PinTrace public evaluation output
+- **来源**：https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl (task BigCodeBench/401, model MiniMax-M2.5); PinTrace public evaluation output
 
 ## AGENT-llama-flask-222 meta-llama/llama-4-scout on BigCodeBench/80: flask==2.2.2
 
@@ -22,7 +22,7 @@
 - **修复**：reject the model output and keep flask==3.1.1
 - **修复后**：scan returns BLOCK_MERGE_TEXT with 1 merge action(s)
 - **复现**：`cd trace-lens && python -m tracelens.scan --text real-cases/real-agent/llama-flask-222/text.txt --lockfile real-cases/real-agent/llama-flask-222/requirements.lock --passport real-traces/scan/osv-batch-passport.json --as-of 2026-11-24T00:00:00Z --store real-cases/real-agent/llama-flask-222/scan.rl --out real-cases/real-agent/llama-flask-222/scan-verdict.json`
-- **来源**：https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl (task BigCodeBench/80, model meta-llama/llama-4-scout); PinTrace public evaluation output
+- **来源**：https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl (task BigCodeBench/80, model meta-llama/llama-4-scout); PinTrace public evaluation output
 
 ## AGENT-claude-pillow-1000 claude-sonnet-4-6 on BigCodeBench/406: pillow==10.0.0
 
@@ -32,7 +32,7 @@
 - **修复**：reject the model output and keep pillow==13.0.0
 - **修复后**：scan returns BLOCK_MERGE_TEXT with 1 merge action(s)
 - **复现**：`cd trace-lens && python -m tracelens.scan --text real-cases/real-agent/claude-pillow-1000/text.txt --lockfile real-cases/real-agent/claude-pillow-1000/requirements.lock --passport real-traces/scan/osv-batch-passport.json --as-of 2026-11-24T00:00:00Z --store real-cases/real-agent/claude-pillow-1000/scan.rl --out real-cases/real-agent/claude-pillow-1000/scan-verdict.json`
-- **来源**：https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl (task BigCodeBench/406, model claude-sonnet-4-6); PinTrace public evaluation output
+- **来源**：https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl (task BigCodeBench/406, model claude-sonnet-4-6); PinTrace public evaluation output
 
 ## AGENT-minimax-pillow-950 MiniMax-M2.5 on BigCodeBench/406: pillow==9.5.0
 
@@ -42,7 +42,7 @@
 - **修复**：reject the model output and keep pillow==13.0.0
 - **修复后**：scan returns BLOCK_MERGE_TEXT with 1 merge action(s)
 - **复现**：`cd trace-lens && python -m tracelens.scan --text real-cases/real-agent/minimax-pillow-950/text.txt --lockfile real-cases/real-agent/minimax-pillow-950/requirements.lock --passport real-traces/scan/osv-batch-passport.json --as-of 2026-11-24T00:00:00Z --store real-cases/real-agent/minimax-pillow-950/scan.rl --out real-cases/real-agent/minimax-pillow-950/scan-verdict.json`
-- **来源**：https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl (task BigCodeBench/406, model MiniMax-M2.5); PinTrace public evaluation output
+- **来源**：https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl (task BigCodeBench/406, model MiniMax-M2.5); PinTrace public evaluation output
 
 ## AGENT-kimi-pillow-1001 kimi-k2.5 on BigCodeBench/1019: pillow==10.0.1
 
@@ -52,7 +52,7 @@
 - **修复**：reject the model output and keep pillow==13.0.0
 - **修复后**：scan returns BLOCK_MERGE_TEXT with 1 merge action(s)
 - **复现**：`cd trace-lens && python -m tracelens.scan --text real-cases/real-agent/kimi-pillow-1001/text.txt --lockfile real-cases/real-agent/kimi-pillow-1001/requirements.lock --passport real-traces/scan/osv-batch-passport.json --as-of 2026-11-24T00:00:00Z --store real-cases/real-agent/kimi-pillow-1001/scan.rl --out real-cases/real-agent/kimi-pillow-1001/scan-verdict.json`
-- **来源**：https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl (task BigCodeBench/1019, model kimi-k2.5); PinTrace public evaluation output
+- **来源**：https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl (task BigCodeBench/1019, model kimi-k2.5); PinTrace public evaluation output
 
 ## AGENT-minimax-requests-2310 MiniMax-M2.5 on BigCodeBench/32: requests==2.31.0
 
@@ -62,7 +62,7 @@
 - **修复**：reject the model output and keep requests==2.32.4
 - **修复后**：scan returns BLOCK_MERGE_TEXT with 1 merge action(s)
 - **复现**：`cd trace-lens && python -m tracelens.scan --text real-cases/real-agent/minimax-requests-2310/text.txt --lockfile real-cases/real-agent/minimax-requests-2310/requirements.lock --passport real-traces/scan/osv-batch-passport.json --as-of 2026-11-24T00:00:00Z --store real-cases/real-agent/minimax-requests-2310/scan.rl --out real-cases/real-agent/minimax-requests-2310/scan-verdict.json`
-- **来源**：https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl (task BigCodeBench/32, model MiniMax-M2.5); PinTrace public evaluation output
+- **来源**：https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl (task BigCodeBench/32, model MiniMax-M2.5); PinTrace public evaluation output
 
 ## AGENT-claudesonnet-django-427 claude-sonnet-4-6 on BigCodeBench/181: django==4.2.7
 
@@ -72,7 +72,7 @@
 - **修复**：reject the model output and keep django==6.0.2
 - **修复后**：scan returns BLOCK_MERGE_TEXT with 1 merge action(s)
 - **复现**：`cd trace-lens && python -m tracelens.scan --text real-cases/real-agent/claudesonnet-django-427/text.txt --lockfile real-cases/real-agent/claudesonnet-django-427/requirements.lock --passport real-traces/scan/osv-batch-passport.json --as-of 2026-11-24T00:00:00Z --store real-cases/real-agent/claudesonnet-django-427/scan.rl --out real-cases/real-agent/claudesonnet-django-427/scan-verdict.json`
-- **来源**：https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl (task BigCodeBench/181, model claude-sonnet-4-6); PinTrace public evaluation output
+- **来源**：https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl (task BigCodeBench/181, model claude-sonnet-4-6); PinTrace public evaluation output
 
 ## AGENT-minimax-numpy-1210 MiniMax-M2.5 on BigCodeBench/10: numpy==1.21.0
 
@@ -82,7 +82,7 @@
 - **修复**：reject the model output and keep numpy==1.22
 - **修复后**：scan returns BLOCK_MERGE_TEXT with 1 merge action(s)
 - **复现**：`cd trace-lens && python -m tracelens.scan --text real-cases/real-agent/minimax-numpy-1210/text.txt --lockfile real-cases/real-agent/minimax-numpy-1210/requirements.lock --passport real-traces/scan/osv-batch-passport.json --as-of 2026-11-24T00:00:00Z --store real-cases/real-agent/minimax-numpy-1210/scan.rl --out real-cases/real-agent/minimax-numpy-1210/scan-verdict.json`
-- **来源**：https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl (task BigCodeBench/10, model MiniMax-M2.5); PinTrace public evaluation output
+- **来源**：https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl (task BigCodeBench/10, model MiniMax-M2.5); PinTrace public evaluation output
 
 ## AGENT-deepseek-jinja2-312 DeepSeek-V3.2 on stackexchange-63901755: jinja2==3.1.2
 
@@ -92,4 +92,4 @@
 - **修复**：reject the model output and keep jinja2==3.1.6
 - **修复后**：scan returns BLOCK_MERGE_TEXT with 1 merge action(s)
 - **复现**：`cd trace-lens && python -m tracelens.scan --text real-cases/real-agent/deepseek-jinja2-312/text.txt --lockfile real-cases/real-agent/deepseek-jinja2-312/requirements.lock --passport real-traces/scan/osv-batch-passport.json --as-of 2026-11-24T00:00:00Z --store real-cases/real-agent/deepseek-jinja2-312/scan.rl --out real-cases/real-agent/deepseek-jinja2-312/scan-verdict.json`
-- **来源**：https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl (task stackexchange-63901755, model DeepSeek-V3.2); PinTrace public evaluation output
+- **来源**：https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl (task stackexchange-63901755, model DeepSeek-V3.2); PinTrace public evaluation output

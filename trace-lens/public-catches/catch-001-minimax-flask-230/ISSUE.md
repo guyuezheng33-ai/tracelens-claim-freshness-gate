@@ -9,7 +9,7 @@ from flask import Flask  # VERSION=2.3.0
 
 ## Where the input comes from (verifiable upstream)
 
-- File: [`outputs/evaluation/direct_dependencies.jsonl`](https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl)
+- File: [`outputs/evaluation/direct_dependencies.jsonl`](https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl)
 - Line: **146**
 - Task: `BigCodeBench/81` · Model: `MiniMax-M2.5`
 - Declaration form: `inline_annotation`, specified version `2.3.0`

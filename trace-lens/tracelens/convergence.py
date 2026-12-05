@@ -237,13 +237,24 @@ def render_sheet(doc: dict) -> str:
                        str(b.get("advisory_id"))),
     )
     models = g.get("distinct_models") or []
+    human_posts = [i for i in (g.get("inputs") or []) if str(i.get("model", "")).startswith("human:")]
+    # Same model, same version, once from the batch demo and once as a standalone
+    # case: in the committed data each such pair is ONE upstream PinTrace record.
+    dup_pairs = sum(
+        1 for c in clusters
+        if int(c.get("n_models") or 0) == 1 and int(c.get("n_answers") or 0) == 2
+        and sum(1 for a in (c.get("answers") or []) if str(a).startswith("demo-")) == 1
+    )
+    answers = int(g.get("answers") or 0)
     lines = [
         "# TraceLens — arbitration sheet",
         "",
-        "Same dependency question asked of %d sources (%d models + %d human answer): **%d answers → %d advisories → %d (package, version) rows**."
+        "Version claims from %d sources (%d models on different PinTrace tasks + Stack Overflow, %d posts): **%d answers → %d advisories → %d (package, version) rows**."
         % (len(models), len([m for m in models if not str(m).startswith("human:")]),
-           len([m for m in models if str(m).startswith("human:")]),
-           int(g.get("answers") or 0), len(radii), len(clusters)),
+           len(human_posts), answers, len(radii), len(clusters)),
+        "",
+        "Counting notes: %d of the %d answers are the same upstream record counted twice (batch demo line + standalone case), so distinct records = %d. A Stack Overflow version may come from the asker's question (e.g. an install log), not from an answer; see `declaration_where` in each `real-cases/real-user/*/source.json`."
+        % (dup_pairs, answers, answers - dup_pairs),
         "",
         "Reproduce: `python -m tracelens.convergence --sheet docs/arbitration-sheet.md`",
         "",
@@ -280,7 +291,7 @@ def render_sheet(doc: dict) -> str:
         "",
         "## How to read this",
         "",
-        "- The unit of agreement is the **advisory**, not the version string: four models and one human answer can each pick a different version and still be wrong about the same fact.",
+        "- The unit of agreement is the **advisory**, not the version string: sources can each cite a different version and still all sit inside the same affected range.",
         "- %d of %d advisories were cited by more than one model; %d of %d (package, version) rows were. Version-level agreement is rare — that is why a vote over version strings settles nothing."
         % (multi_adv, len(radii), multi_row, len(clusters)),
         "- The **Pin to** column is the advisory's own `fixed` version, read back from the graph, not typed in.",

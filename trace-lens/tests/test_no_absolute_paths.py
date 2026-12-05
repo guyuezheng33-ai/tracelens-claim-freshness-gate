@@ -7,6 +7,7 @@ opening stay absolute internally; only published fields are constrained here.
 from __future__ import annotations
 
 import re
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -25,6 +26,31 @@ CHECKOUT_PATH = re.compile(
 )
 
 
+def _git_ignored(paths: set[Path]) -> set[Path]:
+    """Paths the repo's .gitignore excludes, i.e. never published.
+
+    Without this filter the parametrised test count depended on which local
+    drafts happened to sit in docs/ (author machine 224, fresh clone 222).
+    Every published artefact is still checked. If git is unavailable the
+    filter is a no-op, so the gate can only get stricter, never looser.
+    """
+    if not paths:
+        return set()
+    try:
+        # -z: NUL-separated, unquoted output (non-ASCII checkout paths stay intact)
+        out = subprocess.run(
+            ["git", "check-ignore", "-z", "--stdin"], cwd=ROOT, capture_output=True, check=False,
+            input="\0".join(p.relative_to(ROOT).as_posix() for p in sorted(paths)).encode("utf-8"),
+            timeout=30,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return set()
+    if out.returncode not in (0, 1):  # 128 = not a git checkout
+        return set()
+    names = out.stdout.decode("utf-8", errors="replace").split("\0")
+    return {(ROOT / n).resolve() for n in names if n}
+
+
 def _text_artifacts() -> list[Path]:
     files = set(ROOT.glob("*.md"))
     files |= set((ROOT / "docs").glob("*.json"))
@@ -33,7 +59,8 @@ def _text_artifacts() -> list[Path]:
     files |= set((ROOT / "docs").glob("*.svg"))
     files |= set(ROOT.glob("real-cases/**/scan-verdict.json"))
     files |= set(ROOT.glob("public-catches/**/scan-verdict.json"))
-    return sorted(files)
+    ignored = _git_ignored(files)
+    return sorted(p for p in files if p.resolve() not in ignored)
 
 
 def _stores() -> list[Path]:

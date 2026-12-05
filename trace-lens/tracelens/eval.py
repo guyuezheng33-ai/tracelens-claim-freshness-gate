@@ -10,8 +10,12 @@ range. Report precision / recall / FPR and the SCA control.
         --passport real-traces/scan/osv-full-passport.json \
         --out docs/eval-verdict.json
 
-The evaluator is falsifiable: tests/test_eval.py fails if precision < 1.0,
-FPR > 0, or the SCA control is not clean. No number is hardcoded here.
+Scope (measured 2026-12-05): the decision only consults advisories named in the
+row's own label, so precision 1.0 / FPR 0.0 follow by construction whenever
+``decision_scope.label_empty_but_decidable_rows`` is 0. Recall is the
+meaningful number: agreement between upstream labels and real OSV ranges.
+``package_scope_check`` reports the label-free decision for comparison.
+No number is hardcoded here.
 """
 
 from __future__ import annotations
@@ -97,6 +101,13 @@ def verify_slice(data: Path) -> dict[str, Any] | None:
     return meta
 
 
+def _metrics(c: dict[str, int]) -> dict[str, float]:
+    p = c["tp"] / (c["tp"] + c["fp"]) if c["tp"] + c["fp"] else 0.0
+    r = c["tp"] / (c["tp"] + c["fn"]) if c["tp"] + c["fn"] else 0.0
+    return {"precision": round(p, 4), "recall": round(r, 4),
+            "fpr": round(c["fp"] / (c["fp"] + c["tn"]), 4) if c["fp"] + c["tn"] else 0.0}
+
+
 def run(data: Path, passport: dict[str, Any], limit: int | None = None) -> dict[str, Any]:
     index = build_index(passport)
     tp = fp = tn = fn = 0
@@ -110,6 +121,12 @@ def run(data: Path, passport: dict[str, Any], limit: int | None = None) -> dict[
     fn_range_boundary = 0
     fn_extractor_miss = 0
     upstream_clean = 0
+    label_empty_but_decidable = 0
+    by_pkg: dict[str, list[dict[str, Any]]] = {}
+    for adv in passport.get("advisories", []):
+        by_pkg.setdefault(str(adv.get("package") or "").lower(), []).extend(
+            adv.get("affected_ranges") or [])
+    pkg_scope = {"tp": 0, "fp": 0, "tn": 0, "fn": 0}
     with open_rows(data) as fh:
         for line in fh:
             if limit is not None and seen >= limit:
@@ -145,6 +162,14 @@ def run(data: Path, passport: dict[str, Any], limit: int | None = None) -> dict[
             pred = version_in_ranges(
                 version, [r for vid in decision_ids for r in index[vid]])
             truth = bool(row.get("osv_ids"))
+            if not truth and decision_ids:
+                label_empty_but_decidable += 1
+            # Independent check: every advisory the passport lists for this
+            # package, ignoring the row's label entirely.
+            pkg_pred = version_in_ranges(
+                version, by_pkg.get(str(row.get("pypi_name") or "").lower(), []))
+            pkg_scope["tp" if pkg_pred and truth else "fp" if pkg_pred
+                      else "fn" if truth else "tn"] += 1
             if pred and truth:
                 tp += 1
             elif pred and not truth:
@@ -225,6 +250,27 @@ def run(data: Path, passport: dict[str, Any], limit: int | None = None) -> dict[
                     "while TraceLens still blocks the claim (sca_control_reports_pinned_clean).",
         },
         "by_model": models,
+        # What the headline metrics can and cannot mean. The decision only
+        # consults advisories the row's own upstream label names, so a row with
+        # an empty label can never be predicted positive: fp == 0 and
+        # precision == 1.0 hold by construction whenever this count is 0.
+        "decision_scope": {
+            "mode": "label-scoped",
+            "label_empty_but_decidable_rows": label_empty_but_decidable,
+            "precision_and_fpr_are_structural": label_empty_but_decidable == 0,
+            "what_recall_means": "of the rows PinTrace labels vulnerable, the share whose "
+                                 "version the real OSV affected range of that labelled "
+                                 "advisory also covers (agreement with upstream labels)",
+        },
+        "package_scope_check": {
+            "confusion": pkg_scope,
+            "metrics": _metrics(pkg_scope),
+            "note": "Same rows, decided against every advisory the passport lists for the "
+                    "package, ignoring the label. Disagreements include advisories newer "
+                    "than PinTrace's labels and package-name normalisation gaps, so this "
+                    "is a cross-check that precision 1.0 is label-scoped, not a second "
+                    "headline accuracy.",
+        },
         "caveat": (
             "Ground truth is PinTrace osv_ids mapped into the committed OSV full "
             "passport. Every false negative is attributed to exactly one bucket: "
@@ -233,8 +279,9 @@ def run(data: Path, passport: dict[str, Any], limit: int | None = None) -> dict[
             "explicit constraint nor a real resolved version captured upstream), "
             "fn_range_boundary (a real version from the declaration or the real "
             "resolver, but the real OSV range genuinely excludes it). None is "
-            "silently dropped. Precision "
-            "is measured against OSV real ranges, not hand-labelled positives."
+            "silently dropped. Precision and FPR are label-scoped (see "
+            "decision_scope): only recall is an independent agreement measure; "
+            "package_scope_check reports the label-free decision."
         ),
     }
 

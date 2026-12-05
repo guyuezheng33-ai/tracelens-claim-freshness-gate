@@ -2,9 +2,11 @@
 # Six competition dimensions, each with its own reproducible command and artefact.
 # Run from anywhere. The script finds or creates trace-lens/.venv automatically;
 # TRACELENS_PYTHON is an optional override, never a requirement.
-# After the one-time `pip install -e .[dev]`, EVERY step below runs offline from
-# committed snapshots (osv-batch-passport.json, osv-graph.rl, real-cases texts):
-# no OSV network fetch, no API key, no author-written demo prose.
+# After the one-time `pip install -e .[dev]`, every step below runs offline from
+# committed snapshots (osv-batch-passport.json, osv-graph.rl, real-cases texts)
+# except V6, which calls a public model endpoint (no API key) to write an
+# explanation; when that endpoint is unreachable V6 falls back to a graph-only
+# re-check and says so, so the whole script still passes offline.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -52,10 +54,21 @@ echo "=== [V3/完整性] real-scale traceable graph (pytest, offline) ==="
 "$PY" -m pytest "$TL/tests/test_realgraph.py" -q
 
 echo "=== [V6/AI-agentic] real model call + graph-only rejection ==="
-"$PY" -m tracelens.guardrail --store "$TL/store/demo-run.rl" \
+# The only networked step: a real model writes the explanation (public endpoint,
+# no key). If unreachable we do NOT fake a response: the graph-only decision is
+# re-checked into a scratch file and the committed receipts are left untouched.
+if "$PY" -m tracelens.guardrail --store "$TL/store/demo-run.rl" \
   --answer-before "$TL/real-traces/answer-before-fixture.json" \
   --trace "$TL/real-traces/self-run-1.otlp.json" \
-  --out "$TL/real-traces/guardrail-run.json"
+  --out "$TL/build/guardrail-live.json"; then
+  cp "$TL/build/guardrail-live.json" "$TL/real-traces/guardrail-run.json"
+else
+  echo "WARNING: model endpoint unreachable; guardrail-run.json keeps its previously committed real receipts. Re-checking the graph-only decision offline."
+  "$PY" -m tracelens.guardrail --store "$TL/store/demo-run.rl" \
+    --answer-before "$TL/real-traces/answer-before-fixture.json" \
+    --trace "$TL/real-traces/self-run-1.otlp.json" \
+    --out "$TL/build/guardrail-offline.json" --no-model
+fi
 
 echo "=== [V5/连接上下文] graph as diagnosis + runtime constraint ==="
 "$PY" -m tracelens.contextproof --store "$TL/store/demo-run.rl" \
@@ -130,8 +143,8 @@ echo "=== [连接上下文/清晰度] see your graph: live Cypher read-back -> s
 "$PY" -m tracelens.graphexport --store "$TL/real-traces/osv/osv-graph.rl" \
   --out "$TL/docs/graph-osv.json" --title "OSV 全量 · 真实漏洞图（交互探索）"
 "$PY" -m tracelens.graphexplorer \
-  --graph "$TL/docs/graph-provenance.json" --graph "$TL/docs/graph-scan.json" \
-  --graph "$TL/docs/graph-convergence.json" --graph "$TL/docs/graph-osv.json" \
+  --graph "$TL/docs/graph-convergence.json" --graph "$TL/docs/graph-provenance.json" \
+  --graph "$TL/docs/graph-scan.json" --graph "$TL/docs/graph-osv.json" \
   --out "$TL/docs/graph-explorer.html"
 
 echo "=== [有用性/反证] born-stale counterfactual: same version, time flips verdict ==="

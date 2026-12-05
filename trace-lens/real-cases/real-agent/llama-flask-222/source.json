@@ -8,6 +8,6 @@
   "raw_requirement": "flask==2.2.2",
   "import_line": "from flask import Flask, render_template, request  # VERSION=2.2.2",
   "nature": "real-agent-text",
-  "dataset_url": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl",
+  "dataset_url": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl",
   "dataset_note": "PinTrace public evaluation output; model-generated code with inline version annotation, not customer data"
 }

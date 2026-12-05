@@ -526,22 +526,21 @@ def headline_html() -> str:
         '<strong style="font-size:16px">TraceLens — claim freshness, measured.</strong>'
         '<div style="margin-top:8px">'
         '<span style="%s">%s rows evaluated</span>'
-        '<span style="%s">precision %s</span>'
-        '<span style="%s">recall %s</span>'
-        '<span style="%s">FPR %s</span>'
+        '<span style="%s">recall %s vs PinTrace CVE labels</span>'
+        '<span style="%s">precision %s / FPR %s: label-scoped, not independent</span>'
         '<span style="%s">%s OSV advisories / %s packages</span>'
         '</div>'
         '<div style="margin-top:4px">'
         '<span style="%s">CI: ubuntu ✓ · macos ✓ · windows ✓ (text only, no network)</span>'
         '<span style="%s">Real merge block: PR #1 · GHSA-9hjg-9r4m-mvj7</span>'
         '</div>'
-        '<p style="margin:8px 0 0;color:#45526a">Why the graph: the claim lives in '
-        'the agent sentence, its justification in a retrieved document, and the '
-        'fact clock in an advisory. Only a typed path joins all three and tells '
-        'you the advice was already stale when it was written.</p>'
+        '<p style="margin:8px 0 0;color:#45526a">Why the graph: answers that cite '
+        'different version strings agree only at the advisory whose real affected '
+        'range covers them. Walking answer → claim → version ← advisory → alias '
+        'groups them into one fact and gives the version to pin.</p>'
         '</div>'
-    ) % (style, chip, verdict["rows"], chip, m["precision"], chip, m["recall"],
-         chip, m["fpr"], chip, passport["advisory_count"], packages,
+    ) % (style, chip, verdict["rows"], chip, m["recall"], chip, m["precision"],
+         m["fpr"], chip, passport["advisory_count"], packages,
          chip, chip)
 
 

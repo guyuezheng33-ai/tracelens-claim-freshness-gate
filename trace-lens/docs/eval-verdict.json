@@ -111,7 +111,27 @@
       "fn": 270
     }
   },
-  "caveat": "Ground truth is PinTrace osv_ids mapped into the committed OSV full passport. Every false negative is attributed to exactly one bucket: fn_no_indexed_range (upstream id absent from the committed passport, so no real range exists to decide from), fn_extractor_miss (neither an explicit constraint nor a real resolved version captured upstream), fn_range_boundary (a real version from the declaration or the real resolver, but the real OSV range genuinely excludes it). None is silently dropped. Precision is measured against OSV real ranges, not hand-labelled positives.",
+  "decision_scope": {
+    "mode": "label-scoped",
+    "label_empty_but_decidable_rows": 0,
+    "precision_and_fpr_are_structural": true,
+    "what_recall_means": "of the rows PinTrace labels vulnerable, the share whose version the real OSV affected range of that labelled advisory also covers (agreement with upstream labels)"
+  },
+  "package_scope_check": {
+    "confusion": {
+      "tp": 15860,
+      "fp": 6370,
+      "tn": 66381,
+      "fn": 4684
+    },
+    "metrics": {
+      "precision": 0.7135,
+      "recall": 0.772,
+      "fpr": 0.0876
+    },
+    "note": "Same rows, decided against every advisory the passport lists for the package, ignoring the label. Disagreements include advisories newer than PinTrace's labels and package-name normalisation gaps, so this is a cross-check that precision 1.0 is label-scoped, not a second headline accuracy."
+  },
+  "caveat": "Ground truth is PinTrace osv_ids mapped into the committed OSV full passport. Every false negative is attributed to exactly one bucket: fn_no_indexed_range (upstream id absent from the committed passport, so no real range exists to decide from), fn_extractor_miss (neither an explicit constraint nor a real resolved version captured upstream), fn_range_boundary (a real version from the declaration or the real resolver, but the real OSV range genuinely excludes it). None is silently dropped. Precision and FPR are label-scoped (see decision_scope): only recall is an independent agreement measure; package_scope_check reports the label-free decision.",
   "history": [
     {
       "round": "r0_baseline",

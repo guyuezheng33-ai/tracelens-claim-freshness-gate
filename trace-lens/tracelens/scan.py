@@ -59,6 +59,19 @@ DECLARATIONS = [
     # PEP 440 / lockfile form: requests==2.2.0, requests>=2.2, pkg~=1.2.0
     re.compile(r"\b([A-Za-z][A-Za-z0-9_.-]{1,40})\s*(?:==|>=|<=|~=|!=)\s*"
                r"([0-9][0-9A-Za-z.+-]*)\b"),
+    # Verb + package + "to/at" + version: "pin pillow to 10.0.0",
+    # "upgrade django to version 4.2.7". Without this the generic pattern below
+    # reads the preposition as the package ("to 10.0.0").
+    re.compile(r"\b(?:pin|pinning|pinned|set|lock|bump|upgrade|downgrade|update|move)\s+"
+               r"([A-Za-z][A-Za-z0-9_.-]{1,40})\s+(?:to|at)\s+(?:version\s+|v)?"
+               r"([0-9]+\.[0-9]+(?:\.[0-9]+)?[0-9A-Za-z.+-]*)\b", re.IGNORECASE),
+    # Parenthesised or comma-separated version: "requests (2.31.0)",
+    # "flask, version 2.3.0", "numpy (v1.21.0)".
+    re.compile(r"\b([A-Za-z][A-Za-z0-9_.-]{1,40})\s*(?:\(\s*|,\s*)(?:version\s+|ver\.?\s+|v)?"
+               r"([0-9]+\.[0-9]+(?:\.[0-9]+)?[0-9A-Za-z.+-]*)\b", re.IGNORECASE),
+    # npm/uv style "numpy@1.21.0".
+    re.compile(r"\b([A-Za-z][A-Za-z0-9_.-]{1,40})@v?"
+               r"([0-9]+\.[0-9]+(?:\.[0-9]+)?[0-9A-Za-z.+-]*)\b"),
     # Any package immediately followed by a version token, with optional
     # connector words: "requests 2.2.0", "django v1.3.0", "pillow version 12.0.0",
     # "use pyyaml 5.2", "urllib3 2.5.0 here", "go with requests 2.2.0".
@@ -99,6 +112,17 @@ PACKAGE_ALIASES = {
 }
 
 
+# Words the generic "<word> <version>" pattern can capture that are never a
+# package: prepositions/connectors ("to 10.0.0", "version 2.3.0") and the
+# interpreter itself ("Python 3.10"). Dropping them removes a wrong package
+# name; the real package in the same phrase is caught by a specific pattern.
+NON_PACKAGE_WORDS = frozenset({
+    "to", "at", "is", "be", "of", "on", "in", "as", "or", "and", "with", "from", "for",
+    "the", "a", "an", "version", "ver", "release", "v", "python", "py", "python3",
+    "pip", "uses", "using", "use", "than", "above", "below", "since", "until",
+})
+
+
 def canonical_package(name: str) -> str:
     name = name.strip().lower()
     return PACKAGE_ALIASES.get(name, name)
@@ -116,6 +140,8 @@ def extract_declarations(text: str) -> list[dict[str, str]]:
     for rx in DECLARATIONS:
         for m in rx.finditer(text or ""):
             pkg, ver = m.group(1), m.group(2).strip("vV")
+            if pkg.lower() in NON_PACKAGE_WORDS:
+                continue
             pkg = canonical_package(pkg)
             key = (pkg, ver)
             if key in seen:
@@ -296,6 +322,13 @@ def scan(text_path: Path, lock_path: Path, passport: dict[str, Any],
             "real_user_cases": "5 captured Stack Overflow question/answer texts plus "
                                "9 captured model outputs from the PinTrace public "
                                "dataset across 6 packages; all 14 produce Q6/Q7/Q8 and BLOCK_MERGE_TEXT",
+            "spans_and_sources": "TEMPLATE, not captured: scan has no trace of how the text was "
+                                 "produced, so every declaration gets the same two Spans "
+                                 "(agent.answer -> vector-search) and one Source dated "
+                                 "advisory.published - 365 days. Q6 path length varies only with "
+                                 "the real alias/reference data; Q7's per-hop day counts and Q11 "
+                                 "R1/R2 are computed on this template. Supply a real OTLP trace "
+                                 "(tracelens.otlp) to get captured spans.",
             "caveat": "Replace --text with any real agent answer to test production text; "
                       "extraction and graph decisions do not depend on the bundled phrasings.",
         },

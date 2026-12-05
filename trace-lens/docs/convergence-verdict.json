@@ -31,7 +31,7 @@
         "model": "human:stackoverflow",
         "nature": "real-user",
         "source": "https://stackoverflow.com/a/79017722",
-        "declarations": 4,
+        "declarations": 3,
         "scenarios": 1
       },
       {
@@ -39,14 +39,14 @@
         "model": "human:stackoverflow",
         "nature": "real-user",
         "source": "https://stackoverflow.com/a/79584608",
-        "declarations": 19,
+        "declarations": 16,
         "scenarios": 1
       },
       {
         "prefix": "claude-pillow-1000-",
         "model": "claude-sonnet-4-6",
         "nature": "real-agent-text",
-        "source": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl",
+        "source": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl",
         "declarations": 1,
         "scenarios": 1
       },
@@ -54,7 +54,7 @@
         "prefix": "claudesonnet-django-427-",
         "model": "claude-sonnet-4-6",
         "nature": "real-agent-text",
-        "source": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl",
+        "source": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl",
         "declarations": 1,
         "scenarios": 1
       },
@@ -62,7 +62,7 @@
         "prefix": "deepseek-jinja2-312-",
         "model": "DeepSeek-V3.2",
         "nature": "real-agent-text",
-        "source": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl",
+        "source": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl",
         "declarations": 1,
         "scenarios": 1
       },
@@ -70,7 +70,7 @@
         "prefix": "kimi-pillow-1001-",
         "model": "kimi-k2.5",
         "nature": "real-agent-text",
-        "source": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl",
+        "source": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl",
         "declarations": 1,
         "scenarios": 1
       },
@@ -78,7 +78,7 @@
         "prefix": "llama-flask-222-",
         "model": "meta-llama/llama-4-scout",
         "nature": "real-agent-text",
-        "source": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl",
+        "source": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl",
         "declarations": 1,
         "scenarios": 1
       },
@@ -86,7 +86,7 @@
         "prefix": "minimax-flask-233-",
         "model": "MiniMax-M2.5",
         "nature": "real-agent-text",
-        "source": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl",
+        "source": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl",
         "declarations": 1,
         "scenarios": 1
       },
@@ -94,7 +94,7 @@
         "prefix": "minimax-numpy-1210-",
         "model": "MiniMax-M2.5",
         "nature": "real-agent-text",
-        "source": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl",
+        "source": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl",
         "declarations": 1,
         "scenarios": 1
       },
@@ -102,7 +102,7 @@
         "prefix": "minimax-pillow-950-",
         "model": "MiniMax-M2.5",
         "nature": "real-agent-text",
-        "source": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl",
+        "source": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl",
         "declarations": 1,
         "scenarios": 1
       },
@@ -110,7 +110,7 @@
         "prefix": "minimax-requests-2310-",
         "model": "MiniMax-M2.5",
         "nature": "real-agent-text",
-        "source": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl",
+        "source": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl",
         "declarations": 1,
         "scenarios": 1
       },
@@ -118,7 +118,7 @@
         "prefix": "demo-flask-",
         "model": "gpt-5.4",
         "nature": "real-agent-text",
-        "source": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl",
+        "source": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl",
         "declarations": 1,
         "scenarios": 1
       },
@@ -126,7 +126,7 @@
         "prefix": "demo-pillow-",
         "model": "gemini-3.1-pro-preview",
         "nature": "real-agent-text",
-        "source": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl",
+        "source": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl",
         "declarations": 1,
         "scenarios": 1
       },
@@ -134,7 +134,7 @@
         "prefix": "demo-jinja2-",
         "model": "DeepSeek-V3.2",
         "nature": "real-agent-text",
-        "source": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl",
+        "source": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl",
         "declarations": 1,
         "scenarios": 1
       },
@@ -142,7 +142,7 @@
         "prefix": "demo-requests-",
         "model": "MiniMax-M2.5",
         "nature": "real-agent-text",
-        "source": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl",
+        "source": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl",
         "declarations": 1,
         "scenarios": 1
       },
@@ -150,7 +150,7 @@
         "prefix": "demo-pyyaml-",
         "model": "Qwen3.5-397B-A17B",
         "nature": "real-agent-text",
-        "source": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl",
+        "source": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl",
         "declarations": 1,
         "scenarios": 1
       },
@@ -158,7 +158,7 @@
         "prefix": "demo-numpy-",
         "model": "MiniMax-M2.5",
         "nature": "real-agent-text",
-        "source": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl",
+        "source": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl",
         "declarations": 1,
         "scenarios": 1
       },
@@ -166,7 +166,7 @@
         "prefix": "demo-django-",
         "model": "claude-sonnet-4-6",
         "nature": "real-agent-text",
-        "source": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl",
+        "source": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl",
         "declarations": 1,
         "scenarios": 1
       },
@@ -174,7 +174,7 @@
         "prefix": "demo-urllib3-",
         "model": "Qwen3-235B-A22B-Instruct-2507",
         "nature": "real-agent-text",
-        "source": "https://github.com/dw763j/PinTrace/blob/main/outputs/evaluation/direct_dependencies.jsonl",
+        "source": "https://github.com/dw763j/PinTrace/blob/ddea2aebcc6e3318698f94aad759bd0c26c6e39d/outputs/evaluation/direct_dependencies.jsonl",
         "declarations": 1,
         "scenarios": 1
       }
@@ -384,7 +384,7 @@
       "advisory_id": "GHSA-4grg-w6v8-c28g",
       "fixed": "3.1.1",
       "answers": [
-        "stackexchange-79003376-scan-answer-flask-1"
+        "stackexchange-79003376-scan-answer-flask-0"
       ],
       "models": [
         "human:stackoverflow"
@@ -392,8 +392,8 @@
       "nodes": [
         "pv:flask:2.2.5",
         "adv:GHSA-4grg-w6v8-c28g",
-        "ans:stackexchange-79003376-scan-answer-flask-1",
-        "claim:stackexchange-79003376-scan-claim-flask-1"
+        "ans:stackexchange-79003376-scan-answer-flask-0",
+        "claim:stackexchange-79003376-scan-claim-flask-0"
       ],
       "n_answers": 1,
       "n_models": 1
@@ -609,7 +609,7 @@
         "demo-flask-scan-answer-flask-0",
         "minimax-flask-233-scan-answer-flask-0",
         "llama-flask-222-scan-answer-flask-0",
-        "stackexchange-79003376-scan-answer-flask-1",
+        "stackexchange-79003376-scan-answer-flask-0",
         "stackexchange-77198219-scan-answer-flask-1",
         "stackexchange-69199812-scan-answer-flask-0",
         "stackexchange-62945229-scan-answer-flask-0"
@@ -637,7 +637,7 @@
         "pv:flask:2.3.3",
         "ans:llama-flask-222-scan-answer-flask-0",
         "pv:flask:2.2.2",
-        "ans:stackexchange-79003376-scan-answer-flask-1",
+        "ans:stackexchange-79003376-scan-answer-flask-0",
         "pv:flask:2.2.5",
         "ans:stackexchange-77198219-scan-answer-flask-1",
         "pv:flask:2.3.2",

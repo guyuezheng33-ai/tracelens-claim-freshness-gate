@@ -10,6 +10,7 @@
     "claim_text": "caller-supplied text file; the bundled batch demo is 8 CAPTURED PinTrace model outputs (model names + task ids in real-traces/scan/pr-answer-sources.json), not author-written prose",
     "lockfile": "caller-supplied lockfile; in the bundled demo the pins are scenario configuration set to each advisory's fixed release (what the project already pins), while the text is real captured model output",
     "real_user_cases": "5 captured Stack Overflow question/answer texts plus 9 captured model outputs from the PinTrace public dataset across 6 packages; all 14 produce Q6/Q7/Q8 and BLOCK_MERGE_TEXT",
+    "spans_and_sources": "TEMPLATE, not captured: scan has no trace of how the text was produced, so every declaration gets the same two Spans (agent.answer -> vector-search) and one Source dated advisory.published - 365 days. Q6 path length varies only with the real alias/reference data; Q7's per-hop day counts and Q11 R1/R2 are computed on this template. Supply a real OTLP trace (tracelens.otlp) to get captured spans.",
     "caveat": "Replace --text with any real agent answer to test production text; extraction and graph decisions do not depend on the bundled phrasings."
   },
   "declarations_found": 1,

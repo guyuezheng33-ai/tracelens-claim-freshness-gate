@@ -2,8 +2,10 @@
 # Mirrors scripts/award-verify.sh step for step and writes the same
 # logs/award-verify-*.log that the evidence pack reads its test count from.
 # After the one-time `pip install -e .[dev]`, every step runs offline from
-# committed snapshots and raw OSV record captures (real-traces/osv/records/):
-# no OSV network fetch, no API key, no author-written demo prose.
+# committed snapshots and raw OSV record captures (real-traces/osv/records/)
+# except V6, which calls a public model endpoint (no API key) to write an
+# explanation; when that endpoint is unreachable V6 falls back to a graph-only
+# re-check and says so, so the whole script still passes offline.
 param([string]$TraceLensPython)
 $ErrorActionPreference = "Stop"
 $Root = Split-Path $PSScriptRoot -Parent
@@ -47,7 +49,26 @@ function Step([string]$Label, [string[]]$PyArgs) {
 
     Step "[V3/完整性] real-scale traceable graph (pytest, offline)" @("-m","pytest","$TL/tests/test_realgraph.py","-q")
 
-    Step "[V6/AI-agentic] real model call + graph-only rejection" @("-m","tracelens.guardrail","--store","$TL/store/demo-run.rl","--answer-before","$TL/real-traces/answer-before-fixture.json","--trace","$TL/real-traces/self-run-1.otlp.json","--out","$TL/real-traces/guardrail-run.json")
+    # V6 is the only step that needs network: a real model writes the explanation
+    # (public endpoint, no key). If it is unreachable we do NOT fake a response:
+    # the graph-only decision is re-checked into a scratch file and the committed
+    # receipts in guardrail-run.json are left untouched and reported as such.
+    Write-Output "=== [V6/AI-agentic] real model call + graph-only rejection ==="
+    # Windows PowerShell turns native stderr into a terminating error under
+    # "Stop"; relax it for this one call so a network failure reaches the fallback.
+    $prevEAP = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    # stderr goes to a scratch file, not the run log: a network failure is
+    # expected when offline and must read as one WARNING line, not a traceback.
+    & $PY -m tracelens.guardrail --store "$TL/store/demo-run.rl" --answer-before "$TL/real-traces/answer-before-fixture.json" --trace "$TL/real-traces/self-run-1.otlp.json" --out "$TL/build/guardrail-live.json" 2> "$TL/build/guardrail-live.err" | Out-Null
+    $guardExit = $LASTEXITCODE
+    $ErrorActionPreference = $prevEAP
+    if ($guardExit -eq 0) {
+        Copy-Item "$TL/build/guardrail-live.json" "$TL/real-traces/guardrail-run.json" -Force
+    } else {
+        Write-Output "WARNING: model endpoint unreachable (offline build); guardrail-run.json keeps its previously committed real receipts. Re-checking the graph-only decision offline."
+        Step "V6 graph-only re-check (offline)" @("-m","tracelens.guardrail","--store","$TL/store/demo-run.rl","--answer-before","$TL/real-traces/answer-before-fixture.json","--trace","$TL/real-traces/self-run-1.otlp.json","--out","$TL/build/guardrail-offline.json","--no-model")
+    }
 
     Step "[V5/连接上下文] graph as diagnosis + runtime constraint" @("-m","tracelens.contextproof","--store","$TL/store/demo-run.rl","--guardrail","$TL/real-traces/guardrail-run.json","--realgraph","$TL/real-traces/osv/osv-passport.json","--out","$TL/docs/context-proof.json")
 
@@ -74,7 +95,7 @@ function Step([string]$Label, [string[]]$PyArgs) {
     Step "export scan" @("-m","tracelens.graphexport","--store","$TL/real-traces/scan/scan.rl","--verdict","$TL/docs/scan-verdict.json","--out","$TL/docs/graph-scan.json","--title","批量 8 包 · scan 图（真实模型输出）")
     Step "export convergence" @("-m","tracelens.graphexport","--store","$TL/real-traces/convergence/convergence.rl","--verdict","$TL/docs/convergence-verdict.json","--out","$TL/docs/graph-convergence.json","--title","跨答案 · Q9/Q10 收敛图")
     Step "export osv" @("-m","tracelens.graphexport","--store","$TL/real-traces/osv/osv-graph.rl","--out","$TL/docs/graph-osv.json","--title","OSV 全量 · 真实漏洞图（交互探索）")
-    Step "explorer" @("-m","tracelens.graphexplorer","--graph","$TL/docs/graph-provenance.json","--graph","$TL/docs/graph-scan.json","--graph","$TL/docs/graph-convergence.json","--graph","$TL/docs/graph-osv.json","--out","$TL/docs/graph-explorer.html")
+    Step "explorer" @("-m","tracelens.graphexplorer","--graph","$TL/docs/graph-convergence.json","--graph","$TL/docs/graph-provenance.json","--graph","$TL/docs/graph-scan.json","--graph","$TL/docs/graph-osv.json","--out","$TL/docs/graph-explorer.html")
 
     Write-Output "=== [有用性/反证] born-stale counterfactual ==="
     Step "cf-before answers" @("-m","tracelens.expiryagent","--as-of","2013-01-01T00:00:00Z","--out","$TL/real-traces/expiry/cf-before-answers.json")

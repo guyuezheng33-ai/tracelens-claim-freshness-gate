@@ -64,7 +64,7 @@ def social_preview(data: dict[str, Any], out: Path) -> None:
     y = 380
     for k, v in [("OSV advisories", f"{data['adv']:,}"),
                  ("Real declarations gated", f"{data['rows']:,}"),
-                 ("Precision / FPR", f"{data['precision']:.2f} / {data['fpr']:.2f}")]:
+                 ("Recall vs PinTrace CVE labels", f"{data['recall']:.4f}")]:
         d.text((72, y), k, font=font(26), fill=MUTED)
         d.text((560, y - 8), str(v), font=font(34, True), fill=WHITE)
         y += 70
@@ -80,7 +80,7 @@ def devpost_thumb(data: dict[str, Any], out: Path) -> None:
     d.text((64, 155), "Five answers, four versions, every one of them wrong", font=font(30), fill=CYAN)
     boxes = [(64, "REAL OSV", f"{data['adv']:,}"),
              (430, "DECLARATIONS", f"{data['rows']:,}"),
-             (796, "PRECISION", f"{data['precision']:.2f}")]
+             (796, "RECALL VS LABELS", f"{data['recall']:.4f}")]
     for x, label, value in boxes:
         d.rounded_rectangle([x, 250, x + 330, 450], radius=16, fill="#111c30")
         d.text((x + 24, 280), label, font=font(22), fill=MUTED)
@@ -112,14 +112,14 @@ def path_gif(data: dict[str, Any], out: Path) -> None:
     frames: list[Image.Image] = []
     steps = [
         ("Claim", "requests 2.28.2 is safe to use"),
-        ("Retriever", "vector-search recalled a 2014 doc"),
-        ("Source", "doc predates advisory by 365 days"),
+        ("Retriever", "template retriever span"),
+        ("Source", "template doc: published - 365 d"),
         ("Advisory", "published before this 2026 answer"),
         ("Verdict", f"{data['verdict']} - {data['q6']} paths / {data['q8']} drifts"),
     ]
     for i, (label, detail) in enumerate(steps, 1):
         im, d = canvas(1000, 300, "#0b1220")
-        d.text((48, 36), "Q6 provenance path (real graph)", font=font(24, True), fill=CYAN)
+        d.text((48, 36), "Q6 provenance path (real advisory, template spans)", font=font(24, True), fill=CYAN)
         for j in range(1, 6):
             x = 48 + (j - 1) * 185
             color = CYAN if j <= i else "#334155"
