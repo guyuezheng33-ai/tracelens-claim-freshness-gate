@@ -96,4 +96,5 @@ Required by Official Rules Sections 3 and 4. Stated plainly so judges can verify
 - Repo: https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate (public, tagged `relate`)
 - Online graph: https://guyuezheng33-ai.github.io/tracelens-claim-freshness-gate/ — zero install and zero network for the viewer; the committed `trace-lens/docs/graph-explorer.html` opens offline by double-click.
 - Demo video: `trace-lens/demo/tracelens-demo.mp4` (120 s, no audio track) — generated from this run; the public upload link is added by the entrant on the Devpost page.
+- Agent trace, drawn: `trace-lens/docs/assets/agent-loop-spans.png` — the 15-span waterfall rendered from `docs/agent-loop.otlp.json` by `scripts/render-agent-loop.py`.
 - Graph explorer (offline copy): `trace-lens/docs/graph-explorer.html`
