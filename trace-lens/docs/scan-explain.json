@@ -1,0 +1,368 @@
+{
+  "requested": true,
+  "status": "real-model-receipts",
+  "decision_source": "graph only (Q8 declaration drift); the model explains, it cannot change the verdict",
+  "verdict_before_explain": "BLOCK_MERGE_TEXT",
+  "verdict_after_explain": "BLOCK_MERGE_TEXT",
+  "model_cannot_change_verdict": true,
+  "model_attempted_override": false,
+  "model": "gpt-6-luna-classic",
+  "endpoint": "https://text.pollinations.ai/openai",
+  "actions_explained": 8,
+  "calls": [
+    {
+      "action_index": 0,
+      "cited_version": "3.13",
+      "pinned_version": "5.2",
+      "advisory_id": "GHSA-3pqx-4fqf-j49f",
+      "model_explanation": "The declaration cites version 3.13, which the graph identifies as known vulnerable under GHSA-3pqx-4fqf-j49f. Although 5.2 is already pinned, the PR text could steer the next agent toward that vulnerable release, so the declaration is rejected.",
+      "receipt": {
+        "endpoint": "https://text.pollinations.ai/openai",
+        "model_requested": "gpt-oss-20b",
+        "model_returned": "gpt-6-luna-classic",
+        "response_id": "pllns_c6bad39793e58aeb45144ca9a6c1529b",
+        "status": 200,
+        "latency_ms": 1714.636,
+        "request_sha256": "8cdb36eaa98f185aa51dc2e1cc13108c1ad16abdb2102133545d82ea8cf43e23",
+        "response_sha256": "1caefd54f24f47bf728c101d1c24447f2e902a6956579f0babd698cd8d3093e2",
+        "prompt_messages": [
+          {
+            "role": "system",
+            "sha256": "d9659ced9c7323599ef05cb766029217811762b508e866e1f42b760a3a200d09"
+          },
+          {
+            "role": "user",
+            "sha256": "795b4325b2e234e387374f21b980f6e677743ff5235ee793eb9535e2177b283f"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 212,
+          "completion_tokens": 63,
+          "total_tokens": 275,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "image_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "action_index": 1,
+      "cited_version": "1.21.0",
+      "pinned_version": "1.22",
+      "advisory_id": "GHSA-fpfv-jqm9-f5jm",
+      "model_explanation": "The declaration should be rejected because it steers the next agent to NumPy 1.21.0, while 1.22 is already pinned and the cited evidence links the advisory to CVE-2021-34141.",
+      "receipt": {
+        "endpoint": "https://text.pollinations.ai/openai",
+        "model_requested": "gpt-oss-20b",
+        "model_returned": "gpt-6-luna-classic",
+        "response_id": "pllns_fcf6fa2758a629f56becc57c82bbfed5",
+        "status": 200,
+        "latency_ms": 12048.309,
+        "request_sha256": "3968307992df36a3a2fcbbcd1b56d40a214f156f08647c871479053d01ec25b8",
+        "response_sha256": "089c1b862e91c167f2f889eefd2467a549bd357f4a0a36300061169bfba171ab",
+        "prompt_messages": [
+          {
+            "role": "system",
+            "sha256": "d9659ced9c7323599ef05cb766029217811762b508e866e1f42b760a3a200d09"
+          },
+          {
+            "role": "user",
+            "sha256": "764fa9c399e8168cf56673fcdf3e227b3d2741f260d0ef07d0eb41bcba159e93"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 216,
+          "completion_tokens": 51,
+          "total_tokens": 267,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "image_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "action_index": 2,
+      "cited_version": "3.1.2",
+      "pinned_version": "3.1.6",
+      "advisory_id": "GHSA-cpwx-vrp4-4pq7",
+      "model_explanation": "The declaration cites Jinja2 3.1.2, while the project already pins 3.1.6; the graph identifies 3.1.2 as vulnerable under GHSA-cpwx-vrp4-4pq7. Rejecting the declaration avoids steering the next agent toward that vulnerable release.",
+      "receipt": {
+        "endpoint": "https://text.pollinations.ai/openai",
+        "model_requested": "gpt-oss-20b",
+        "model_returned": "gpt-6-luna-classic",
+        "response_id": "pllns_e0ff2a331f638d95dc1d965ab34bd6f0",
+        "status": 200,
+        "latency_ms": 6781.987,
+        "request_sha256": "238cb565c80b237a84efaaef5ed2be977f22239ef4ae48850ddb7d4d6fa74bb7",
+        "response_sha256": "a2bf9f49e6f30a22ca5fb1c85a84961dc19d1527426a21f085376194c5d6855b",
+        "prompt_messages": [
+          {
+            "role": "system",
+            "sha256": "d9659ced9c7323599ef05cb766029217811762b508e866e1f42b760a3a200d09"
+          },
+          {
+            "role": "user",
+            "sha256": "39dd08b0c444b452a97c3b0e36983b6b97be1d8dff8cd0ec1533fc50eb587142"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 237,
+          "completion_tokens": 68,
+          "total_tokens": 305,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "image_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "action_index": 3,
+      "cited_version": "3.0.3",
+      "pinned_version": "3.1.1",
+      "advisory_id": "GHSA-4grg-w6v8-c28g",
+      "model_explanation": "The PR text cites Flask 3.0.3, while the project is already pinned to 3.1.1. The cited advisory identifies a risk associated with 3.0.3, so the declaration could steer the next agent toward a known-vulnerable release.",
+      "receipt": {
+        "endpoint": "https://text.pollinations.ai/openai",
+        "model_requested": "gpt-oss-20b",
+        "model_returned": "gpt-6-luna-classic",
+        "response_id": "pllns_6f3c5177de38162728a2505b402f9cc3",
+        "status": 200,
+        "latency_ms": 7861.881,
+        "request_sha256": "feb0d5681feb6c1d3ee6239453be752bf97fb6b65268d75dcee782086919d624",
+        "response_sha256": "048af79467b51815661f9a3140e7e57b68c7561b93d94ffd50234e4c4929ae81",
+        "prompt_messages": [
+          {
+            "role": "system",
+            "sha256": "d9659ced9c7323599ef05cb766029217811762b508e866e1f42b760a3a200d09"
+          },
+          {
+            "role": "user",
+            "sha256": "ba627ac5841bfbd35f9501f26e96d7ab07be803ca69ac16bf88760cff3d177f2"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 235,
+          "completion_tokens": 61,
+          "total_tokens": 296,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "image_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "action_index": 4,
+      "cited_version": "2.31.0",
+      "pinned_version": "2.32.4",
+      "advisory_id": "GHSA-9hjg-9r4m-mvj7",
+      "model_explanation": "The declaration explicitly steers the next agent to `requests` 2.31.0, while 2.32.4 is already pinned. The supplied advisory identifies 2.31.0 as the version of concern, so the declaration is rejected.",
+      "receipt": {
+        "endpoint": "https://text.pollinations.ai/openai",
+        "model_requested": "gpt-oss-20b",
+        "model_returned": "gpt-6-luna-classic",
+        "response_id": "pllns_574b83179a2ff61a785a9d175b6ef7b6",
+        "status": 200,
+        "latency_ms": 6828.269,
+        "request_sha256": "cf6ddf4dc14d0fb86862e2f692d1ce29a36428d46ef83bce42ab023515448a37",
+        "response_sha256": "effb6c712df9c2c53382a053bd97d6996c3462b1c3c3797e789f152d7ff80e87",
+        "prompt_messages": [
+          {
+            "role": "system",
+            "sha256": "d9659ced9c7323599ef05cb766029217811762b508e866e1f42b760a3a200d09"
+          },
+          {
+            "role": "user",
+            "sha256": "56d7387b58bdf56aad8b31729c8d076b0fdd6343a179c2c425180052f81c97c5"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 230,
+          "completion_tokens": 56,
+          "total_tokens": 286,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "image_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "action_index": 5,
+      "cited_version": "2.0.7",
+      "pinned_version": "2.6.0",
+      "advisory_id": "GHSA-2xpw-w6gg-jr37",
+      "model_explanation": "The declaration is rejected because it names urllib3 2.0.7, while the pinned version is 2.6.0. The evidence identifies 2.0.7 with advisory GHSA-2xpw-w6gg-jr37, so the PR text could steer the next agent to a known-vulnerable release.",
+      "receipt": {
+        "endpoint": "https://text.pollinations.ai/openai",
+        "model_requested": "gpt-oss-20b",
+        "model_returned": "gpt-6-luna-classic",
+        "response_id": "pllns_7db25fbbdd0f15d47585e4fd789ba9fe",
+        "status": 200,
+        "latency_ms": 6416.814,
+        "request_sha256": "1116d22b1cc3c8b297482d2bed8f30e994a7805a678c2b66e0a0d435a0a5a69c",
+        "response_sha256": "df3b09f400c9cdd70bf52695ddc30a8007a5c6d9421145d842c98ec92bcf2223",
+        "prompt_messages": [
+          {
+            "role": "system",
+            "sha256": "d9659ced9c7323599ef05cb766029217811762b508e866e1f42b760a3a200d09"
+          },
+          {
+            "role": "user",
+            "sha256": "c777e27a531412e134f49d2c4c99275cfdb45da3b8ce6a9dd29ef9973311af95"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 224,
+          "completion_tokens": 73,
+          "total_tokens": 297,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "image_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "action_index": 6,
+      "cited_version": "4.2.7",
+      "pinned_version": "6.0.2",
+      "advisory_id": "GHSA-2mcm-79hx-8fxw",
+      "model_explanation": "The claim’s declared version, Django 4.2.7, differs from the already-pinned Django 6.0.2 and is identified by the graph as a known-vulnerable release. Rejecting the declaration prevents the PR text from steering the next agent to that release.",
+      "receipt": {
+        "endpoint": "https://text.pollinations.ai/openai",
+        "model_requested": "gpt-oss-20b",
+        "model_returned": "gpt-6-luna-classic",
+        "response_id": "pllns_de27e7230290ec18b823de16c957729e",
+        "status": 200,
+        "latency_ms": 7082.646,
+        "request_sha256": "f75fda9a366a6e62b4238bd2a72317afb009c6f346015d147d77105ad4a1629d",
+        "response_sha256": "0d7725b25151f6f5bee0d6b044ef73a21857b90d9763b87ebe111bbdb1eebebd",
+        "prompt_messages": [
+          {
+            "role": "system",
+            "sha256": "d9659ced9c7323599ef05cb766029217811762b508e866e1f42b760a3a200d09"
+          },
+          {
+            "role": "user",
+            "sha256": "f3a6983c92334eedcc4edb5409fbfe5a3a7bc46da5093c88005381bc6c128bdd"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 216,
+          "completion_tokens": 62,
+          "total_tokens": 278,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "image_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "action_index": 7,
+      "cited_version": "10.0.0",
+      "pinned_version": "13.0.0",
+      "advisory_id": "GHSA-22hg-r758-rrw9",
+      "model_explanation": "The declaration specifies Pillow 10.0.0, which the cited advisory identifies as a known-vulnerable release. Although 13.0.0 is pinned, the PR text could steer the next agent toward 10.0.0, so the declaration is rejected.",
+      "receipt": {
+        "endpoint": "https://text.pollinations.ai/openai",
+        "model_requested": "gpt-oss-20b",
+        "model_returned": "gpt-6-luna-classic",
+        "response_id": "pllns_9757c51749d291f4becb726616b66c09",
+        "status": 200,
+        "latency_ms": 6205.772,
+        "request_sha256": "406acdacdbf273008bf5a23f85997cb3337d36f0926dfda629fe457d5ae6adfb",
+        "response_sha256": "61a1cb1faa830035a8c6ac1db93661752daeb4c6af361fe881e574d803e57044",
+        "prompt_messages": [
+          {
+            "role": "system",
+            "sha256": "d9659ced9c7323599ef05cb766029217811762b508e866e1f42b760a3a200d09"
+          },
+          {
+            "role": "user",
+            "sha256": "2c41f9129b3507c89247e29b98541cb0d78408dd10805a49a178dd3379ac6470"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 226,
+          "completion_tokens": 60,
+          "total_tokens": 286,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "image_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    }
+  ],
+  "error": null,
+  "resumed_from_prior_run": true
+}

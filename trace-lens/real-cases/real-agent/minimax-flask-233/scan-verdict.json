@@ -1,5 +1,4 @@
 {
-  "schema": "tracelens/scan-verdict@1",
   "input": {
     "text": "real-cases/real-agent/minimax-flask-233/text.txt",
     "lockfile": "real-cases/real-agent/minimax-flask-233/requirements.lock",

@@ -213,7 +213,23 @@ def main() -> None:
     ], "MiniMax-M2.5 wrote '# VERSION=2.3.0'; the advisory's range covers 2.3.0.")
     save(img, "05-catch.png", 15)
 
-    # 1:20-1:30 - one command, and stop.
+    # 1:20-1:35 - the model writes the sentence, the graph keeps the verdict.
+    explain = json.loads((ROOT / "docs/scan-explain.json").read_text(encoding="utf-8"))
+    first_sha = (explain["calls"][0]["receipt"]["request_sha256"][:12]
+                 if explain.get("calls") else "n/a")
+    img, d = new_frame("The model writes the sentence. The graph writes the verdict.",
+                       "%d/%d blocked declarations explained, each with a receipt"
+                       % (explain["actions_explained"], explain["actions_explained"]))
+    terminal(d, 190, [
+        "$ python -m tracelens.scan ... --explain",
+        "explain.status: %s" % explain["status"],
+        "calls: %d   request_sha256: %s..." % (explain["actions_explained"], first_sha),
+        "model_attempted_override: %s" % str(explain["model_attempted_override"]).lower(),
+        "offline: one WARNING, verdict unchanged",
+    ], "verdict %s, copied through untouched" % explain["verdict_after_explain"])
+    save(img, "06-ai.png", 15)
+
+    # 1:35-1:45 - one command, and stop.
     img, d = new_frame("One command rebuilds every number here.",
                        "%s tests, same verdicts, offline" % tests)
     terminal(d, 180, [
@@ -224,7 +240,7 @@ def main() -> None:
         "$ python scripts/replay.py",
         "22 answers -> 17 rows -> 8 advisories",
     ])
-    save(img, "06-command.png", 10)
+    save(img, "07-command.png", 10)
 
     ffmpeg = shutil.which("ffmpeg")
     if not ffmpeg:

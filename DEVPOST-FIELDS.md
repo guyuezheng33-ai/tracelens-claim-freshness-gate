@@ -18,7 +18,7 @@ TraceLens turns a pile of model answers into one page you can act on. Before one
 
 Nine models plus Stack Overflow, twenty-two answers, eight facts. The versions disagree; the advisory does not. Count the answers and you get four opinions; walk the graph and you get one fact that just expired - the agreement lives at the advisory, not at the version string, which is why the sheet has to come from a graph walk.
 
-**Where the AI is, and who decides.** The audited input is the output of nine real models (captured verbatim from PinTrace). At run time a real model (`gpt-oss-20b` on a public endpoint, every call receipted with request/response sha256 and latency) writes the explanation for each decision, and the graph alone decides admit or block: `tests/test_guardrail.py::test_adversarial_model_cannot_release_rejected_claim` makes the model ask for release, and the graph still rejects (`model_cannot_release_rejected_claim: true`). That is the agentic pattern this entry is built on: the model is inside the decision loop, but its authority is bounded by a queryable graph, and a test enforces the boundary. An agent can query the same store through a read-only MCP server; writes are refused. Today this explain-then-veto loop runs on the `store/demo-run.rl` diagnostic scenario; wiring it into the dependency scan is the next step.
+**Where the AI is, and who decides.** The audited input is the output of nine real models (captured verbatim from PinTrace). The model is now on the dependency mainline, not beside it: `scan --explain` makes one real, receipted call per blocked declaration (`endpoint`, model id, `request_sha256`, `response_sha256`, `latency_ms`, usage), and the graph alone decides. The verdict is computed before the model is called and copied through untouched: `tests/test_scan_explain.py::test_model_cannot_release_a_rejected_claim` feeds back "APPROVE: pass the merge", the verdict stays `BLOCK_MERGE_TEXT`, and the attempt is recorded as `model_attempted_override: true`. Default `scan` makes no model call at all (a test fails if it does); offline, `--explain` prints one WARNING and keeps the identical verdict; the 8 real receipts are committed in `trace-lens/docs/scan-explain.json`, and `--explain-resume` re-uses them when the public endpoint rate-limits a batch. The runtime guardrail enforces the same boundary (`tests/test_guardrail.py::test_adversarial_model_cannot_release_rejected_claim`, `model_cannot_release_rejected_claim: true`). An agent can query the same graph through a read-only MCP server; writes are refused. That is the agentic pattern this entry is built on: the model is inside the loop, its authority is bounded by a queryable graph, and tests enforce the boundary.
 
 A per-answer boolean gives you eight separate verdicts; the graph gives you one cut that covers all eight. R5 solves a minimum set cover over the producer-to-stale-source paths of the eight review chains (real claims and advisories; the span and source layers are a template, stated in `scan-verdict.json` → `data_nature.spans_and_sources`): eight independent chains need eight cuts, the shared collector needs one. Reproduce it with `python scripts/relate-vs-boolean.py` (per-answer cuts: 8 / shared-collector cuts: 1), with or without `relate` installed. A no-Python path reads the same numbers: `python scripts/replay.py` uses the standard library only.
 
@@ -43,7 +43,7 @@ The fully measured instance is **born-stale dependency versions** — the same f
 - 9 real model outputs (6 packages) and 5 real public Stack Overflow cases also blocked.
 - **A real public catch, packaged verbatim:** PinTrace `direct_dependencies.jsonl` line 146 (`BigCodeBench/81`, `MiniMax-M2.5`, `from flask import Flask  # VERSION=2.3.0`) is blocked against `GHSA-4grg-w6v8-c28g` with its `CVE-2025-47278` alias chain, reproducible offline in `trace-lens/public-catches/catch-001-minimax-flask-230/`.
 - Falsifiable, not constant-true: holding the advisory and version fixed and only moving the answer clock flips the verdict — a 2013 answer is clean, a 2026 answer is born-stale.
-- **235 regression tests** on a fresh public clone, 26 evidence checks PASS, four graph exports PASS, all offline after `pip install` (only the optional V6 model-explanation step uses the network, and it falls back to a graph-only re-check when offline).
+- **244 regression tests** on a fresh public clone, 26 evidence checks PASS, four graph exports PASS, all offline after `pip install` (only the optional V6 model-explanation step uses the network, and it falls back to a graph-only re-check when offline).
 
 The gate was evaluated on **93,295** real PinTrace dependency declarations, offline, against **real OSV affected ranges** — not a hand-labelled positive list. One command reproduces the committed verdict:
 
@@ -89,7 +89,7 @@ python -m venv .venv && .venv/Scripts/python -m pip install -e ".[dev]"   # POSI
 
 ## Demo video
 
-视频文件已生成：`trace-lens/demo/tracelens-demo.mp4`（90 秒 / 6 帧，1600×900，H.264，**无音轨**，由 `python demo/make_video.py` 从本轮真实产物重建：四个模型输出 + 一个 SO 提问、四个版本 → 同一受影响区间 → 22/17/8 收敛 → 仲裁表 → 公开命中 → 一条命令）。
+视频文件已生成：`trace-lens/demo/tracelens-demo.mp4`（105 秒 / 7 帧，1600×900，H.264，**无音轨**，由 `python demo/make_video.py` 从本轮真实产物重建：四个模型输出 + 一个 SO 提问、四个版本 → 同一受影响区间 → 22/17/8 收敛 → 仲裁表 → 公开命中 → 模型写解释、图写判决 → 一条命令）。
 上传 YouTube/Vimeo 后把公开链接粘贴到这里，同时写回 `SUBMISSION.md` 与 `owner_work.json` 的 `demo_video.evidence`。英文逐字口播稿在 `trace-lens/demo/shotlist.md`。成片含全部关键画面和屏幕文字，但没有声音。
 
 ## GitHub URL
@@ -107,7 +107,7 @@ Required by Official Rules Sections 3 and 4. Stated plainly so judges can verify
 - **AI coding tools** were used substantially for implementation, tests, documentation and submission copy. The human author reviewed, ran and corrected every committed command and result; all reported numbers were produced by executing the committed code, not generated by a model.
 - **The model outputs analysed by TraceLens are research data, not generated submission content.** They are captured verbatim from public sources (PinTrace `direct_dependencies.jsonl` and Stack Overflow) and are the *input* the tool audits. Each is attributed to its source package/model in `trace-lens/real-cases/` and `trace-lens/public-catches/`.
 - **Licensing.** Third-party data: OSV advisories and PinTrace outputs are used under their public availability; the full list of upstream URLs is in each case's `source.json`. Relate and its platform package are Apache-2.0. No paid image, video or music assets are used.
-- **No runtime AI call in the gate.** The core path — `scan`, `eval`, graph queries and the explorer — runs offline with no API key and no model call. The guardrail's explanation text is a **real model call** (public endpoint, `gpt-oss-20b`), not the decision maker: each call carries a receipt with `request_sha256`, `response_sha256`, `latency_ms`, model id and status (`trace-lens/real-traces/guardrail-run.json`). It currently runs on the `store/demo-run.rl` diagnostic scenario, not on the dependency scan. The MCP JSON-RPC transcript (`trace-lens/docs/mcp-transcript.jsonl`) is a scripted client calling the real read-only server; no model drives it. A model may write the explanation; it cannot override a graph rejection (`model_cannot_release_rejected_claim: true`).
+- **No runtime AI call in the gate.** **The default path makes no AI call**: `scan`, `eval`, graph queries and the explorer run offline with no API key and no model call, and a test fails if `scan` calls a model without `--explain`. With `--explain`, explanation text is a **real model call** on the dependency mainline (public endpoint; receipt with `request_sha256`, `response_sha256`, `latency_ms`, model id and status): 8 receipts for 8 blocked declarations in `trace-lens/docs/scan-explain.json`. The verdict is computed before the call, so the model cannot change it; offline the flag prints one WARNING and the verdict is unchanged (checked on every `verify` run). The MCP JSON-RPC transcript (`trace-lens/docs/mcp-transcript.jsonl`) is a scripted client calling the real read-only server; no model drives it. A model may write the explanation; it cannot override a graph rejection (`model_cannot_release_rejected_claim: true`).
 - **Demo video** is built from this run's real artefacts by the committed `demo/make_video.py`: headless captures of the shipped graph explorer and GitHub PR #1, plus frames that print figures read directly from the verdict files. No cloned voice or third-party media is used; the English narration script is in `demo/shotlist.md`.
 
 ## Screenshots / assets（Devpost 图集，按此顺序上传）
@@ -120,7 +120,7 @@ Required by Official Rules Sections 3 and 4. Stated plainly so judges can verify
 4. `trace-lens/docs/assets/devpost-03-one-cut.png`（最小集合覆盖：`repair_size: 1`、`derived_answer_count: 8`）
 5. `trace-lens/docs/assets/clean-vs-block.png`（同一项目：SCA CLEAN vs TraceLens BLOCK）
 
-其他可用素材：`trace-lens/docs/scan.svg`（8 包批量 scan：声明→路径→拦截）、`trace-lens/docs/assets/q6-path.gif`（真实路径逐跳点亮）、`trace-lens/demo/tracelens-demo.mp4`（90 秒成片）。
+其他可用素材：`trace-lens/docs/scan.svg`（8 包批量 scan：声明→路径→拦截）、`trace-lens/docs/assets/q6-path.gif`（真实路径逐跳点亮）、`trace-lens/demo/tracelens-demo.mp4`（105 秒成片）。
 
 以上资产由 `python -m tracelens.assets` 与 `python demo/make_video.py` 从已提交的 verdict 文件生成。
 
@@ -130,6 +130,6 @@ Required by Official Rules Sections 3 and 4. Stated plainly so judges can verify
 - [x] Public GitHub repo + README（已建并推送）
 - [x] topic `relate`（已加；`relate-neo4j-hackathon` 被 GitHub topic 目录拒绝，官方仅建议非必需）
 - [x] 持久化 Relate store 在仓库里（`trace-lens/real-traces/**/*.rl`，已入仓）
-- [x] 可运行代码，Relate 真的在跑（新克隆 235 测试 + scan CLI；三 OS CI 状态以仓库 Actions 页为准）
-- [x] 1–2 分钟演示视频文件（90 秒成片已生成；公开视频链接需本人上传后回填）
+- [x] 可运行代码，Relate 真的在跑（新克隆 244 测试 + scan CLI；三 OS CI 状态以仓库 Actions 页为准）
+- [x] 1–2 分钟演示视频文件（105 秒成片已生成；公开视频链接需本人上传后回填）
 - [x] AI 使用申报（已写好，上方全文可直接粘贴）

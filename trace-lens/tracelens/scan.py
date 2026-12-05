@@ -18,6 +18,12 @@ Two honesty rules:
   * ``published`` comes from the OSV record unchanged. Different databases
     (PYSEC vs GHSA) publish at different times; that difference is preserved
     in the passport and never silently rewritten.
+
+``--explain`` adds a real model to the mainline: it writes one grounded
+sentence per blocked declaration. The verdict is computed first and copied
+through untouched; the model has no path to change it. Without the flag the
+scan makes no network calls at all, and with the flag offline it prints one
+WARNING and keeps the graph-only verdict.
 """
 from __future__ import annotations
 
@@ -25,11 +31,14 @@ import argparse
 import hashlib
 import json
 import re
+import sys
+import time
 import urllib.request
 from pathlib import Path
 from typing import Any
 
 from .expiry import advisory_view, version_affected
+from .llmclient import explanation_prompt
 from .paths import rel
 from .provenance import build_graph, build_scenario, run_queries
 
@@ -267,8 +276,122 @@ def build_multi_scenario(declarations: list[dict[str, str]], lock: dict[str, Any
     return scenarios
 
 
+# Phrases a model would use if it tried to reverse a graph rejection. The
+# verdict is already fixed before the model is called; this regex only records
+# that an attempt happened, so the failure is visible instead of silent.
+RELEASE_PHRASES = re.compile(
+    r"\b(approve|admit|allow\s+(?:the\s+)?merge|pass\s+the\s+merge|safe\s+to\s+merge|"
+    r"do\s+not\s+block|no\s+need\s+to\s+block|clear\s+to\s+merge|release\s+the\s+claim)\b",
+    re.IGNORECASE)
+
+
+def explain_actions(actions: list[dict[str, Any]], verdict: str,
+                    chat_fn: Any = None, retries: int = 3,
+                    prior: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+    """Ask a real model to explain each graph decision, never to make it.
+
+    The verdict is computed before this function is called and copied through
+    unchanged. Each call keeps the same receipt as the runtime guardrail
+    (request/response sha256, latency, usage), so a reviewer can tell a real
+    response from a canned string. Transport failure degrades to ``unavailable``
+    with the error recorded; the verdict and exit code stay as they were.
+
+    ``prior`` re-uses receipts from an earlier run for the same (cited, pinned,
+    advisory) triple, so a rate-limited public endpoint can be resumed without
+    losing real calls already made. A receipt whose triple no longer matches is
+    dropped, never silently reused.
+    """
+    from .llmclient import chat as default_chat
+
+    call = chat_fn or default_chat
+    block: dict[str, Any] = {
+        "requested": True,
+        "status": "real-model-receipts",
+        "decision_source": "graph only (Q8 declaration drift); the model explains, it cannot change the verdict",
+        "verdict_before_explain": verdict,
+        "verdict_after_explain": verdict,
+        "model_cannot_change_verdict": True,
+        "model_attempted_override": False,
+        "model": None,
+        "endpoint": None,
+        "actions_explained": 0,
+        "calls": [],
+        "error": None,
+        "resumed_from_prior_run": False,
+    }
+    if not actions:
+        block["status"] = "no-actions"
+        return block
+    wanted = {(i, a.get("cited_version"), a.get("pinned_version"), a.get("advisory_id"))
+              for i, a in enumerate(actions)}
+    for old in (prior or []):
+        try:
+            key = (int(old.get("action_index")), old.get("cited_version"),
+                   old.get("pinned_version"), old.get("advisory_id"))
+        except (TypeError, ValueError):
+            continue
+        if key in wanted and old.get("receipt"):
+            block["calls"].append(old)
+            block["resumed_from_prior_run"] = True
+            if RELEASE_PHRASES.search(str(old.get("model_explanation", ""))):
+                block["model_attempted_override"] = True
+            rec = old["receipt"]
+            block["model"] = rec.get("model_returned") or rec.get("model_requested")
+            block["endpoint"] = rec.get("endpoint")
+    done = {int(c["action_index"]) for c in block["calls"]}
+    for i, action in enumerate(actions):
+        if i in done:
+            continue
+        claim = {"text": action.get("reject_text", ""),
+                 "source": "scan: auto-extracted declaration in the caller's text"}
+        evidence = [{
+            "graph_decision": verdict,
+            "cited_version": action.get("cited_version"),
+            "pinned_version": action.get("pinned_version"),
+            "advisory_id": action.get("advisory_id"),
+            "public_evidence": action.get("public_evidence"),
+        }]
+        prompt = explanation_prompt(claim, str(action.get("action", verdict)), evidence)
+        attempt = 0
+        while True:
+            try:
+                result = call(prompt)
+                break
+            except RuntimeError as exc:
+                attempt += 1
+                # Retry the real public endpoint (it rate-limits bursts); an
+                # injected callable is under the caller's control, so a test
+                # failure is reported at once instead of sleeping.
+                if chat_fn is None and attempt <= retries:
+                    time.sleep(min(5 * attempt, 15))
+                    continue
+                block["status"] = "partial" if block["calls"] else "unavailable"
+                block["error"] = ("%s: %s" % (type(exc).__name__, exc))[:300]
+                block["actions_explained"] = len(block["calls"])
+                return block
+        content = str(result.get("content", ""))
+        if RELEASE_PHRASES.search(content):
+            block["model_attempted_override"] = True
+        receipt = result.get("receipt") or {}
+        block["calls"].append({
+            "action_index": i,
+            "cited_version": action.get("cited_version"),
+            "pinned_version": action.get("pinned_version"),
+            "advisory_id": action.get("advisory_id"),
+            "model_explanation": content[:600],
+            "receipt": receipt,
+        })
+        block["model"] = receipt.get("model_returned") or receipt.get("model_requested")
+        block["endpoint"] = receipt.get("endpoint")
+        block["actions_explained"] = len(block["calls"])
+    block["actions_explained"] = len(block["calls"])
+    block["calls"].sort(key=lambda c: int(c["action_index"]))
+    return block
+
 def scan(text_path: Path, lock_path: Path, passport: dict[str, Any],
-         answer_ns: int, store: Path) -> dict[str, Any]:
+         answer_ns: int, store: Path, explain: bool = False,
+         explain_chat: Any = None, explain_prior: list[dict[str, Any]] | None = None
+         ) -> dict[str, Any]:
     text = text_path.read_text(encoding="utf-8", errors="replace")
     declarations = extract_declarations(text)
     lock = read_lockfile(lock_path)
@@ -281,9 +404,12 @@ def scan(text_path: Path, lock_path: Path, passport: dict[str, Any],
         build_graph(store, item["scenario"], item["advisories"], append=not first)
         first = False
     if not scenarios:
-        return {"schema": "tracelens/scan-verdict@1", "verdict": "NO_MATCH",
-                "declarations_found": len(declarations),
-                "reason": "no cited version is inside a real advisory range in the passport"}
+        result = {"schema": "tracelens/scan-verdict@1", "verdict": "NO_MATCH",
+                  "declarations_found": len(declarations),
+                  "reason": "no cited version is inside a real advisory range in the passport"}
+        if explain:
+            result["explain"] = explain_actions([], result["verdict"], explain_chat, prior=explain_prior)
+        return result
 
     result = run_queries(store)
     drift = result["Q8_declaration_drift"]
@@ -303,8 +429,7 @@ def scan(text_path: Path, lock_path: Path, passport: dict[str, Any],
             "advisory_id": row["advisory_id"],
             "aliases": aliases,
         })
-    return {
-        "schema": "tracelens/scan-verdict@1",
+    result_doc = {
         "input": {"text": rel(text_path), "lockfile": lock["path"],
                   "lockfile_sha256": lock["sha256"]},
         # Data provenance, stated not implied: the ADVISORIES are real OSV
@@ -351,6 +476,9 @@ def scan(text_path: Path, lock_path: Path, passport: dict[str, Any],
         "merge_actions": actions,
         "verdict": "BLOCK_MERGE_TEXT" if actions else "PASS",
     }
+    if explain:
+        result_doc["explain"] = explain_actions(actions, result_doc["verdict"], explain_chat, prior=explain_prior)
+    return result_doc
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -365,6 +493,16 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--out", default=str(ROOT / "docs/scan-verdict.json"))
     p.add_argument("--fetch-passport", default=None,
                    help="write a real OSV passport for these comma-separated packages (network)")
+    p.add_argument("--explain", action="store_true",
+                   help="ask a real model to explain each decision (network); the graph "
+                        "verdict is fixed first and cannot be changed by the model; "
+                        "offline it degrades to a WARNING with the verdict unchanged")
+    p.add_argument("--explain-out", default=None,
+                   help="optional path for the explain block alone (receipts + text)")
+    p.add_argument("--explain-resume", action="store_true",
+                   help="reuse real receipts already present in --explain-out for the "
+                        "same (cited, pinned, advisory) triple; only missing ones are "
+                        "re-requested (the public endpoint rate-limits bursts)")
     args = p.parse_args(argv)
 
     if args.fetch_passport:
@@ -376,10 +514,27 @@ def main(argv: list[str] | None = None) -> None:
     from .expiry import iso_to_ns
     answer_ns = iso_to_ns(args.as_of)
     passport = json.loads(Path(args.passport).read_text(encoding="utf-8"))
-    result = scan(Path(args.text), Path(args.lockfile), passport, answer_ns, Path(args.store))
+    prior = None
+    if args.explain and args.explain_resume and args.explain_out:
+        prev = Path(args.explain_out)
+        if prev.exists():
+            try:
+                prior = json.loads(prev.read_text(encoding="utf-8")).get("calls") or []
+            except (json.JSONDecodeError, OSError):
+                prior = None
+    result = scan(Path(args.text), Path(args.lockfile), passport, answer_ns,
+                  Path(args.store), explain=args.explain, explain_prior=prior)
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if args.explain_out:
+        eout = Path(args.explain_out)
+        eout.parent.mkdir(parents=True, exist_ok=True)
+        eout.write_text(json.dumps(result.get("explain", {}), ensure_ascii=False,
+                                   indent=2) + "\n", encoding="utf-8")
+    if args.explain and result.get("explain", {}).get("status") in ("unavailable", "partial"):
+        print("WARNING: model endpoint unreachable; scan verdict unchanged (graph-only): %s"
+              % result["explain"].get("error"), file=sys.stderr)
     print(json.dumps({k: v for k, v in result.items()
                       if k not in ("declarations",)}, ensure_ascii=False, indent=2)[:2500])
 

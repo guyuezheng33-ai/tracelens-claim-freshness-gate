@@ -1,11 +1,13 @@
-﻿# Windows-native one-command verification (no Git Bash / make needed).
+# Windows-native one-command verification (no Git Bash / make needed).
 # Mirrors scripts/award-verify.sh step for step and writes the same
 # logs/award-verify-*.log that the evidence pack reads its test count from.
 # After the one-time `pip install -e .[dev]`, every step runs offline from
 # committed snapshots and raw OSV record captures (real-traces/osv/records/)
 # except V6, which calls a public model endpoint (no API key) to write an
 # explanation; when that endpoint is unreachable V6 falls back to a graph-only
-# re-check and says so, so the whole script still passes offline.
+# re-check and says so, so the whole script still passes offline. The scan
+# explain step is deliberately forced to an unreachable endpoint: it proves the
+# AI path degrades without moving the verdict, and never needs network here.
 param([string]$TraceLensPython)
 $ErrorActionPreference = "Stop"
 $Root = Split-Path $PSScriptRoot -Parent
@@ -49,7 +51,7 @@ function Step([string]$Label, [string[]]$PyArgs) {
 
     Step "[V3/完整性] real-scale traceable graph (pytest, offline)" @("-m","pytest","$TL/tests/test_realgraph.py","-q")
 
-    # V6 is the only step that needs network: a real model writes the explanation
+    # V6 is the only step that may use network: a real model writes the explanation
     # (public endpoint, no key). If it is unreachable we do NOT fake a response:
     # the graph-only decision is re-checked into a scratch file and the committed
     # receipts in guardrail-run.json are left untouched and reported as such.
@@ -83,6 +85,19 @@ function Step([string]$Label, [string[]]$PyArgs) {
     Step "[连接上下文/主体] unified provenance graph" @("-m","tracelens.provenance","--advisories","$TL/real-traces/expiry/advisories.json","--as-of","2026-11-22T16:23:10Z","--store","$TL/real-traces/provenance/provenance.rl","--out","$TL/docs/provenance-verdict.json","--scenario-out","$TL/real-traces/provenance/scenario.json")
 
     Step "[有用性/完整度] one-command scan over 8 real advisories" @("-m","tracelens.scan","--text","$TL/real-traces/scan/pr-answer.txt","--lockfile","$TL/real-traces/scan/requirements.lock","--passport","$TL/real-traces/scan/osv-batch-passport.json","--store","$TL/real-traces/scan/scan.rl","--out","$TL/docs/scan-verdict.json")
+
+    # AI on the dependency mainline, checked with the network OFF: --explain must
+    # print one WARNING and leave the graph verdict identical. The committed real
+    # receipts (8 calls, request/response sha256) live in docs/scan-explain.json.
+    $prevEndpoint = $env:TRACELENS_LLM_ENDPOINT
+    $env:TRACELENS_LLM_ENDPOINT = "http://127.0.0.1:9/openai"
+    Step "[AI/agentic] scan --explain with model unreachable" @("-m","tracelens.scan","--text","$TL/real-traces/scan/pr-answer.txt","--lockfile","$TL/real-traces/scan/requirements.lock","--passport","$TL/real-traces/scan/osv-batch-passport.json","--store","$TL/build/scan-explain.rl","--out","$TL/build/scan-explain-verdict.json","--explain","--explain-out","$TL/build/scan-explain-offline.json")
+    $env:TRACELENS_LLM_ENDPOINT = $prevEndpoint
+    $offlineExplain = Get-Content "$TL/build/scan-explain-offline.json" -Raw -Encoding utf8 | ConvertFrom-Json
+    $scanVerdict = (Get-Content "$TL/docs/scan-verdict.json" -Raw -Encoding utf8 | ConvertFrom-Json).verdict
+    if ($offlineExplain.status -ne "unavailable") { throw "scan --explain should degrade offline; got $($offlineExplain.status)" }
+    if ($offlineExplain.verdict_after_explain -ne $scanVerdict) { throw "offline explain moved the verdict: $($offlineExplain.verdict_after_explain) vs $scanVerdict" }
+    Write-Output "OK: scan --explain offline -> $($offlineExplain.status); verdict unchanged ($scanVerdict); receipts committed in docs/scan-explain.json"
 
     Step "[创意/连接上下文] Q9/Q10 convergence + blast radius" @("-m","tracelens.convergence","--passport","$TL/real-traces/scan/osv-batch-passport.json","--store","$TL/real-traces/convergence/convergence.rl","--out","$TL/docs/convergence-verdict.json")
 

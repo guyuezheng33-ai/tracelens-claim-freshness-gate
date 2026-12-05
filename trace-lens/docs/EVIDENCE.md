@@ -27,9 +27,9 @@ The dependency file is clean, but the agent's sentence is born stale: only the g
 | 跨答案合并（答案 / 模型） | 22 / 10 |
 | Q9 收敛簇 / Q10 爆炸半径 advisory | 17 / 8 |
 | 首个已过期跳点滞后 | 4421.06 天 |
-| 全量测试 | 235 passed |
+| 全量测试 | 244 passed |
 
-本轮复验日志：`logs\award-verify-20261205T155919.log`
+本轮复验日志：`logs\award-verify-20261205T162811.log`
 
 ## 反事实
 
