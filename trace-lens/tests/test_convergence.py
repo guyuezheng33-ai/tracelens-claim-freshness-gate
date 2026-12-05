@@ -8,7 +8,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from tracelens.convergence import run_convergence_queries
+from tracelens.convergence import render_sheet, run_convergence_queries
 from tracelens.provenance import build_graph
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -84,3 +84,23 @@ def test_committed_convergence_store_passes():
     assert result["verdict"] == "PASS", result["checks"]
     assert any(c["n_models"] >= 2 for c in result["Q9_convergence"])
     assert any(b["n_models"] >= 2 for b in result["Q10_blast_radius"])
+
+
+def test_sheet_has_one_row_per_cluster_and_reads_pins_from_the_graph(tmp_path):
+    store = tmp_path / "conv.rl"
+    ns = 1795364590000000000
+    build_graph(store, _scenario("a-", "model-a", ns), [ADV])
+    build_graph(store, _scenario("b-", "model-b", ns), [ADV], append=True)
+    result = run_convergence_queries(store)
+    doc = {"graph": {"answers": 2, "distinct_models": ["model-a", "model-b"]}, **result}
+
+    sheet = render_sheet(doc)
+
+    assert "arbitration sheet" in sheet
+    assert "`requests 2.2.0`" in sheet
+    assert "`2.3.0`" in sheet            # pin comes from the advisory's fixed field
+    assert sheet.count("`PYSEC-2014-14`") >= 2   # one fan-in row + one fan-out row
+    rows = [line for line in sheet.splitlines() if line.startswith("| ") and line[2].isdigit()]
+    assert len(rows) == len(result["Q9_convergence"]) + len(result["Q10_blast_radius"])
+    # deterministic: same input, byte-identical output
+    assert render_sheet(doc) == sheet

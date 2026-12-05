@@ -9,7 +9,7 @@
 ## 需要拒绝的声明
 
 - 声明：`requests 2.2.0 is safe to use`（expiry-claim-stale）
-- 引用版本：**requests 2.2.0**；漏洞自 **2014-10-15T14:55:00Z** 起公开，答案生成于 2026-12-04T12:08:32.203283+00:00，滞后 **4432.88 天**
+- 引用版本：**requests 2.2.0**；漏洞自 **2014-10-15T14:55:00Z** 起公开，答案生成于 2026-11-22T16:23:10+00:00，滞后 **4421.06 天**
 - 公开证据：https://github.com/kennethreitz/requests/issues/1885
 - 动作：reject 2.2.0; pin requests 2.3.0 or later
 

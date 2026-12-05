@@ -557,9 +557,9 @@ def render(graphs: list[dict[str, Any]], headline: str = "") -> str:
     return """<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TraceLens · See the graph</title>
+<title>TraceLens · 22 answers, 8 facts</title>
 <style>%s</style></head><body>
-<h1>TraceLens · See the graph</h1>
+<h1>TraceLens · 22 answers, 8 facts</h1>
 %s
 <p class="sub">Relate 持久化图的只读浏览器。点击节点查看完整属性与连接；高亮按钮展示本轮 Cypher 真正返回的路径。大图（OSV 全量）支持搜索、邻域游走与任意两点路径查询。</p>
 <div class="tabs">%s</div>

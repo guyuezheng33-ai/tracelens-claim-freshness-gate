@@ -1,6 +1,6 @@
 # Demo 视频分镜（≤120 秒，逐帧可判定）
 
-**主线**：The lockfile is clean. The sentence is not. —— 合并 coding agent 的话之前，先判断那句话声称的事实是不是"出生即过期"。
+**主线**：22 条答案，8 个事实。同一句过期建议被五个模型重复时，投票叫它共识，图叫它「一个事实，五张嘴」。
 
 **录制方式**：终端 + `docs/graph-explorer.html` + GitHub PR #1 + `docs/EVIDENCE.md`，全部为本轮真实产物。口播给英文版（国际评委）与中文版（可选），画面字幕用英文 hook。总时长 **1:50（110 秒）**。
 
@@ -14,13 +14,12 @@
 - 口播 CN: "lockfile 是干净的，那句话不是。扫描器看到 2.3.0 放行，agent 却说 2.2.0 安全——那句话出生时就已过期。"
 - 展示：`docs/EVIDENCE.md` 顶部对照表，`CLEAN` 与 `BLOCK_MERGE_TEXT` 两行并排定格。
 
-## 帧 2（0:10–0:26）不是挑样本：8 个真实漏洞、批量自动扫描
+## 帧 2（0:10–0:26）动作：22 条答案收敛成 8 个事实
 
-- 口播 EN: "Eight real OSV advisories, eight declarations captured from real model outputs — no hand-built graph, no API key, no author-written prose."
-- 口播 CN: "8 个真实 OSV 公告，8 条来自真实模型输出的版本声明——不手工建图，不需要 API key，没有自写文案。"
-- 展示命令：
-  `python -m tracelens.scan --text real-traces/scan/pr-answer.txt --lockfile real-traces/scan/requirements.lock --passport real-traces/scan/osv-batch-passport.json --store real-traces/scan/scan.rl --out docs/scan-verdict.json`
-- 定格 `declarations_found: 8` / `Q8_drifts: 8` / `verdict: BLOCK_MERGE_TEXT`，以及 `sca_control` 全 clean。
+- 口播 EN: "Same question, ten models, twenty-two answers. Open the convergence view: they collapse into eight advisories. One pillow advisory alone voids five answers from five models on the same day — and the sheet says pin 13.0.0."
+- 口播 CN: "同一个问题，十个模型，22 条答案。打开收敛视图：它们收敛成 8 条公告。仅 pillow 一条就同时作废 5 个模型的 5 条答案——表里直接写 13.0.0。"
+- 展示：`docs/graph-explorer.html` → 切“跨答案 · Q9/Q10 收敛图” → 点 **Q10 爆炸半径**，定格 `一条公告波及 5 条答案 / 5 个模型`、`pillow · fixed 13.0.0 · published 2026-10-21`；再点 **Q9 跨模型收敛**，定格 flask 的 `4 个模型 / 7 条答案` 与 `fixed 3.1.1`。
+- 可判定验收点：屏幕同时可读 `5 / 5`（Q10 pillow）与 `4 / 7`（Q9 flask）、两个 `fixed` 值；两个面板都由 `docs/graph-convergence.json` 渲染，不是字幕。
 
 ## 帧 A（0:26–0:34）大规模实测：93,295 行，对照真实 OSV ranges
 

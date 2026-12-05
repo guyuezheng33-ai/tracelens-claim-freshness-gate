@@ -90,5 +90,12 @@ function Step([string]$Label, [string[]]$PyArgs) {
 
     Write-Output "OK: six dimensions rebuilt and re-verified with this run's evidence"
 } 2>&1 | ForEach-Object { $_.ToString() -replace '(?<![A-Za-z0-9])[A-Za-z]:[\\/][^\s"''<>]{2,}', '<path>' } | Tee-Object -FilePath $log
+# Windows PowerShell's Tee-Object writes UTF-16LE; anything that reads the log as
+# UTF-8 (CI parsers, the award gate's test-count regex) then sees binary noise.
+# Normalise the file to UTF-8 without BOM so the log is machine-readable either way.
+$logBytes = [System.IO.File]::ReadAllBytes($log)
+$isUtf16 = ($logBytes.Length -ge 2 -and $logBytes[0] -eq 0xFF -and $logBytes[1] -eq 0xFE)
+$logText = if ($isUtf16) { [System.Text.Encoding]::Unicode.GetString($logBytes, 2, $logBytes.Length - 2) } else { [System.Text.Encoding]::UTF8.GetString($logBytes) }
+[System.IO.File]::WriteAllText($log, $logText, (New-Object System.Text.UTF8Encoding($false)))
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 Write-Output "log: $log"

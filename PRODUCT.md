@@ -1,0 +1,21 @@
+# PRODUCT — 主题卡（冻结 2026-12-05）
+
+主题：**One fact, ten models** —— 把十个模型的答案收敛成你手里的事实
+主角：同时用多个模型干活、要在评审会上拍板的人
+一句话价值：22 条答案里其实只有 8 个事实；图告诉你哪几条是同一件事、哪条能进你的结论
+物件：一张仲裁表（事实 / 各模型说法 / 证据链 / 建议采信 / 该 pin 的版本），一页纸
+5 分钟能演的动作：跑一次 `python -m tracelens.convergence` → 17 簇收敛到 8 条公告 → 点开 flask 那一簇：7 条答案、4 个模型、7 个版本、同一个 GHSA，一次给出 3.1.1
+审计位置：第 3 屏，约 120 字（路径 + advisory URL + 时间戳），不占首屏
+分母：真实 22 答案 / 10 个模型（含 human:stackoverflow）/ 8 条公告 / 17 簇；人工核对成本 22 × 6 分钟 ≈ 2.2 小时为 **synth**（未实测）
+rubric 落点：Creativity 10 = 用图归并"同一事实"，指出多数投票会把 5 个同错算成共识；Relate 30 = 主线就是 Q9 fan-in / Q10 fan-out 的 Cypher 遍历，评委可复跑；Functionality 25 = store + 判定 + 导出已端到端；Usefulness 20 = 多模型并用是常态，数据是真 StackOverflow 答案 + 真 PinTrace 输出；Docs 15 = 一条命令 + 零安装 Pages
+
+## 三条硬检
+
+- a) 陌生人 20 秒能说出"它替谁做了什么决定" —— **未验证**，留待 GATE 6 的 8 份复述测试（≥6/8 才算过）
+- b) 结局是物件 —— 过（仲裁表可截图、可粘贴）
+- c) 30% 那一维成立 —— 过（主线是一次 Cypher 走图，命令与 Pages 都可复跑）
+
+## 冻结来源
+
+`trace-lens/docs/convergence-verdict.json`（verdict=PASS）：Q9 17 簇 / Q10 8 条公告 / 22 答案 / 10 模型；
+最大爆炸半径 flask GHSA-4grg-w6v8-c28g 7 答案 4 模型 7 版本，pillow GHSA-22hg-r758-rrw9 5 答案 5 模型。

@@ -1,14 +1,18 @@
-# TraceLens — Claim Freshness Gate
+# TraceLens — Ten models, one fact
 
-> **The lockfile is clean. The sentence is not.**
+> **22 answers. 8 facts. One sheet you can sign.**
 
 ## Tagline
 
-A coding agent's dependency advice was correct when it was written and stale when you read it. TraceLens walks a Relate graph from the claim to the fact's own clock and blocks the sentence before it becomes a lockfile change.
+Ask ten models the same dependency question and you get 22 answers that disagree in wording and agree on the wrong thing. TraceLens walks a Relate graph to decide which answers describe the same fact, whether that fact still holds, and which version to pin — then hands you one arbitration sheet: fact, who said it, the evidence path, the decision.
 
 ## What it does
 
-TraceLens is a pre-merge **claim-freshness gate** for coding agents. Before an agent's answer is trusted, TraceLens walks a connected graph
+TraceLens turns a pile of model answers into one page you can act on. In the measured set, **22 answers from 10 models collapse into 17 (package, version, advisory) clusters and 8 real advisories** — and a single pillow advisory invalidates **5 answers from 5 different models at the same instant**.
+
+Majority voting gets this wrong. When five models repeat the same stale advice, voting calls it consensus; the graph calls it one fact with five mouths. That is the whole reason the product is a graph and not a poll.
+
+The mechanism underneath is a claim-freshness gate, and it stays: the sentence in each answer is walked hop by hop
 
 `Span → Span → Source → PkgVersion ← Advisory → Alias → Ref`
 
@@ -33,7 +37,7 @@ The fully measured instance is **born-stale dependency versions** — the same f
 - 9 real model outputs (6 packages) and 5 real public Stack Overflow cases also blocked.
 - **A real public catch, packaged verbatim:** PinTrace `direct_dependencies.jsonl` line 146 (`BigCodeBench/81`, `MiniMax-M2.5`, `from flask import Flask  # VERSION=2.3.0`) is blocked against `GHSA-4grg-w6v8-c28g` with its `CVE-2025-47278` alias chain, reproducible offline in `trace-lens/public-catches/catch-001-minimax-flask-230/`.
 - Falsifiable, not constant-true: holding the advisory and version fixed and only moving the answer clock flips the verdict — a 2013 answer is clean, a 2026 answer is born-stale.
-- **216 regression tests** in this run, 26 evidence checks PASS, four graph exports PASS, all offline after `pip install`.
+- **218 regression tests** in this run, 26 evidence checks PASS, four graph exports PASS, all offline after `pip install`.
 
 ## Large-scale measurement
 

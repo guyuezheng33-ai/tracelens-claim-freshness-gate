@@ -219,12 +219,83 @@ def run_convergence_queries(store: str | Path) -> dict[str, Any]:
     }
 
 
+def render_sheet(doc: dict) -> str:
+    """Render the one-page arbitration table a reader can actually sign.
+
+    Deterministic on purpose: no wall clock, no dict-iteration order, so the
+    committed file changes only when the graph changes.
+    """
+    g = doc.get("graph") or {}
+    clusters = sorted(
+        doc.get("Q9_convergence") or [],
+        key=lambda c: (-int(c.get("n_models") or 0), -int(c.get("n_answers") or 0),
+                       str(c.get("package")), str(c.get("version"))),
+    )
+    radii = sorted(
+        doc.get("Q10_blast_radius") or [],
+        key=lambda b: (-int(b.get("n_answers") or 0), -int(b.get("n_models") or 0),
+                       str(b.get("advisory_id"))),
+    )
+    models = g.get("distinct_models") or []
+    lines = [
+        "# TraceLens — arbitration sheet",
+        "",
+        "Same dependency question asked of %d models: **%d answers → %d advisories → %d (package, version) rows**."
+        % (len(models), int(g.get("answers") or 0), len(radii), len(clusters)),
+        "",
+        "Reproduce: `python -m tracelens.convergence --sheet docs/arbitration-sheet.md`",
+        "",
+        "## 1. One advisory, many mouths (the fact is the advisory, not the version)",
+        "",
+        "| # | Advisory | Package | Pin to | Published | Models | Answers | Versions cited |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for i, b in enumerate(radii, 1):
+        lines.append(
+            "| %d | `%s` | %s | `%s` | %s | %d | %d | %s |"
+            % (i, b.get("advisory_id"), b.get("package"), b.get("fixed"),
+               str(b.get("published") or "")[:10],
+               int(b.get("n_models") or 0), int(b.get("n_answers") or 0),
+               ", ".join("`%s`" % v for v in (b.get("versions") or [])))
+        )
+    lines += [
+        "",
+        "## 2. Where each mouth points (same version, same advisory)",
+        "",
+        "| # | Fact (package version) | Models / answers | Advisory | Pin to |",
+        "|---|---|---|---|---|",
+    ]
+    for i, c in enumerate(clusters, 1):
+        lines.append(
+            "| %d | `%s %s` | %d / %d | `%s` | `%s` |"
+            % (i, c.get("package"), c.get("version"),
+               int(c.get("n_models") or 0), int(c.get("n_answers") or 0),
+               c.get("advisory_id"), c.get("fixed"))
+        )
+    multi_adv = sum(1 for b in radii if int(b.get("n_models") or 0) >= 2)
+    multi_row = sum(1 for c in clusters if int(c.get("n_models") or 0) >= 2)
+    lines += [
+        "",
+        "## How to read this",
+        "",
+        "- The unit of agreement is the **advisory**, not the version string: five models can each pick a different version and still be wrong about the same fact.",
+        "- %d of %d advisories were cited by more than one model; %d of %d (package, version) rows were. Version-level agreement is rare — that is why a vote over version strings settles nothing."
+        % (multi_adv, len(radii), multi_row, len(clusters)),
+        "- The **Pin to** column is the advisory's own `fixed` version, read back from the graph, not typed in.",
+        "- Every advisory id above resolves to a public OSV record; `docs/convergence-verdict.json` holds the node ids behind each row.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(prog="python -m tracelens.convergence")
     p.add_argument("--passport", default=str(ROOT / "real-traces/scan/osv-batch-passport.json"))
     p.add_argument("--as-of", default="2026-11-24T00:00:00Z")
     p.add_argument("--store", default=str(ROOT / "real-traces/convergence/convergence.rl"))
     p.add_argument("--out", default=str(ROOT / "docs/convergence-verdict.json"))
+    p.add_argument("--sheet", default=None,
+                   help="also write the one-page arbitration table (markdown) to this path")
     args = p.parse_args(argv)
 
     passport = json.loads(Path(args.passport).read_text(encoding="utf-8"))
@@ -244,6 +315,10 @@ def main(argv: list[str] | None = None) -> None:
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if args.sheet:
+        sheet = Path(args.sheet)
+        sheet.parent.mkdir(parents=True, exist_ok=True)
+        sheet.write_text(render_sheet(doc), encoding="utf-8")
     print(json.dumps({
         "store": info["store"], "answers": doc["graph"]["answers"],
         "models": models, "verdict": result["verdict"], "checks": result["checks"],

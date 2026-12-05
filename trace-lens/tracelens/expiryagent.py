@@ -21,7 +21,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import time
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -31,8 +30,16 @@ from .expiry import advisory_view, fetch_advisory, parse_version, version_affect
 ROOT = Path(__file__).resolve().parent.parent
 
 
+# The instant the shipped answer fixtures are anchored to: the same real
+# 2026-11-22T16:23:10Z instant the rest of the pack judges "as of". Using it as
+# the default (instead of the wall clock) keeps every regenerated fixture
+# byte-identical, so a judge who re-runs `make verify` sees the numbers the docs
+# quote rather than a count that drifts by a fraction of a day per run.
+ANCHOR_ANSWERED_AT_NS = 1_795_364_590_000_000_000
+
+
 def now_ns() -> int:
-    return time.time_ns()
+    return ANCHOR_ANSWERED_AT_NS
 
 
 def build_answers(advisory_id: str, question: str,

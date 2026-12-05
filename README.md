@@ -1,12 +1,16 @@
-# TraceLens — Claim Freshness Gate
+# TraceLens — Ten models, one fact
 
 [![guard (ubuntu-latest)](https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/actions/workflows/tracelens.yml/badge.svg?event=push)](https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/actions/workflows/tracelens.yml) · [![guard (macos-latest)](https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/actions/workflows/tracelens.yml/badge.svg?event=push)](https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/actions/workflows/tracelens.yml) · [![guard (windows-latest)](https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/actions/workflows/tracelens.yml/badge.svg?event=push)](https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/actions/workflows/tracelens.yml)
 
-**The lockfile is clean. The sentence is not.** TraceLens 在合并前审的是 coding agent 说出口的事实：沿 Relate 图把一句话追溯到它成立的时刻，若它在被写下时就已经过期则拦截。版本身份 + OSV 公告时钟是已完整量化的实例；同一套时间推导与最小修复机制是通用能力。
+**22 条答案，8 个事实，一张可以直接签字的仲裁表。** 把同一个依赖问题丢给十个模型，TraceLens 沿 Relate 图判定哪些答案其实在说同一件事、这件事今天还成不成立、该 pin 到哪个版本——最后给你一页：事实 / 谁说 / 证据路径 / 决定。表本身在 [`trace-lens/docs/arbitration-sheet.md`](trace-lens/docs/arbitration-sheet.md)，由下面这条命令从图里重建。
+
+多数投票在这份数据上会错。pillow 那条公告之前，五个模型给出四种版本（`9.5.0` / `10.0.0` / `10.0.1` / `11.2.1`），每种都是错的，四种说法却全落在同一条受影响区间里——投票数出四种意见，图数出一个事实。22 条答案收敛成 **17 行、8 条 advisory**，其中只有 **2 条**被一个以上的模型提到：版本级一致几乎不存在，所以对版本字符串投票，什么也定不了。pillow 一条公告，就在同一刻作废 **5 个模型的 5 条答案**。
+
+底层仍是 claim-freshness 门禁，只是退到第三段：**合并**前，Relate 图把每条 agent 说出口的**版本声明**逐跳走一遍 `span → 检索到的源 → 引用版本 → advisory → alias`，走到事实真正改变的那一刻；若写下时已过期，表里直接给出该 pin 的版本，并在合并请求上拦截。
 
 | 指标 | 实测值（本轮重跑生成，非记忆） |
 |---|---|
-| 回归测试 | **216 passed**，三 OS CI 矩阵 |
+| 回归测试 | **218 passed**，三 OS CI 矩阵 |
 | 真实 OSV 公告 | 8 条批量 + 873 漏洞全量图（11,023 节点 / 50,952 边） |
 | 图查询 | Q6–Q11；变长溯源 111 条路径（4–6 跳）、规则不动点 40 事实 / 2 轮 |
 | 真实输入 | 8 模型输出 + 5 Stack Overflow 问答 + 9 PinTrace 输出，全部 `BLOCK_MERGE_TEXT` |
@@ -22,7 +26,7 @@
 git clone https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate.git
 cd tracelens-claim-freshness-gate/trace-lens
 python -m venv .venv && .venv/Scripts/python -m pip install -e ".[dev]"   # POSIX: python3 -m venv .venv && .venv/bin/python -m pip install -e ".[dev]"
-.venv/Scripts/python -m pytest tests -q        # 216 passed
+.venv/Scripts/python -m pytest tests -q        # 218 passed
 start docs/graph-explorer.html                 # POSIX: xdg-open docs/graph-explorer.html
 ```
 
@@ -38,7 +42,7 @@ Windows 一键：`.\verify.ps1`（测试）+ `.\scripts\graph.ps1`（看图）�
 
 ## Use case
 
-**Who benefits.** Developers and students who accept code and dependency advice from coding agents. The agent's prose is often the only artefact that survives into the next step: a PR description, an issue reply, a teammate's context. A sentence like `requests 2.2.0 is safe to use` can be read and acted on long after it became wrong.
+**Who benefits.** Anyone who has to sign off on multi-model output: a tech lead picking which agent to attach to a team, a maintainer reconciling five agent answers in one thread, a student holding two models' advice and needing to pick one. The answers are the only artefact that survives into the next step — and they disagree.
 
 **The exact failure.** The project's lockfile pins `requests==2.3.0`, so a manifest-only scanner (`pip-audit`, Dependabot, OSV-Scanner) reports **clean**. The agent's text still recommends `2.2.0`, which entered the real OSV advisory range in 2014. The scanner has no input surface for that sentence; the next agent that reads the PR does. TraceLens returns `BLOCK_MERGE_TEXT` with the public advisory URL and the version to pin instead.
 
@@ -88,7 +92,7 @@ python -m tracelens.graphexplorer --graph docs/graph-provenance.json \
 ## Setup and run
 
 ```bash
-make verify     # POSIX：自建 trace-lens/.venv、装包、重建全部产物、跑 216 测试、生成证据包
+make verify     # POSIX：自建 trace-lens/.venv、装包、重建全部产物、跑 218 测试、生成证据包
 make graph      # POSIX：重建四张图的导出并直接打开离线 graph-explorer.html
 ```
 
@@ -97,7 +101,7 @@ make graph      # POSIX：重建四张图的导出并直接打开离线 graph-ex
 .\scripts\graph.ps1     # Windows 原生：一步看图
 ```
 
-`make verify` / `.\verify.ps1` 是一步入口；脚本内部才做 `python -m venv` 与 `pip install -e .[dev]`，评委不需要手填 `TRACELENS_PYTHON`。`make graph` 是一步看图的入口，不需要先记 export 命令。 The evidence pack reads its test count from **that run's log**, never from a remembered number. This run: **8 real advisories → 8 declarations → 111 variable-length provenance paths (4–6 hops) → 8 declaration drifts → 8 `BLOCK_MERGE_TEXT` actions**, with the SCA control clean on all 8 pins; **9 real model outputs (6 packages) and 5 real public Stack Overflow cases also blocked**; **Q9 finds cross-model convergence and Q10 measures advisory blast radius on 22 merged answers**; **216 tests passed**; graph exports **PASS** for all four stores. The persisted real OSV graph has **11,023 nodes / 50,952 relationships / 873 vulnerabilities**, and the batch audit graph shares its Alias/Ref identity keys, so the connected-context claim is measured on real graphs, not a toy demo. See `trace-lens/docs/EVIDENCE.md` (numbers generated by `python -m tracelens.evidence`).
+`make verify` / `.\verify.ps1` 是一步入口；脚本内部才做 `python -m venv` 与 `pip install -e .[dev]`，评委不需要手填 `TRACELENS_PYTHON`。`make graph` 是一步看图的入口，不需要先记 export 命令。 The evidence pack reads its test count from **that run's log**, never from a remembered number. This run: **8 real advisories → 8 declarations → 111 variable-length provenance paths (4–6 hops) → 8 declaration drifts → 8 `BLOCK_MERGE_TEXT` actions**, with the SCA control clean on all 8 pins; **9 real model outputs (6 packages) and 5 real public Stack Overflow cases also blocked**; **Q9 finds cross-model convergence and Q10 measures advisory blast radius on 22 merged answers**; **218 tests passed**; graph exports **PASS** for all four stores. The persisted real OSV graph has **11,023 nodes / 50,952 relationships / 873 vulnerabilities**, and the batch audit graph shares its Alias/Ref identity keys, so the connected-context claim is measured on real graphs, not a toy demo. See `trace-lens/docs/EVIDENCE.md` (numbers generated by `python -m tracelens.evidence`).
 
 真实输入面不是自写 demo：**批量主 demo 的 8 条声明本身就是真实模型输出**（`real-traces/scan/pr-answer.txt`，逐条来源见 `pr-answer-sources.json`，保留 model 与 task id）；lockfile 的 pin 是场景配置（设为各 advisory 的 fixed 版本，即“项目已经钉好的版本”）。`trace-lens/real-cases/cases.json` 的 9 条主案例同样取自 PinTrace 公开评估数据里的**真实模型输出**（覆盖 flask / pillow / requests / django / numpy / jinja2 六个包）；`trace-lens/real-cases/real-user/` 另存 5 条真实 Stack Overflow 问答。全部 14 条都在 `scan-verdict.json` 里跑出 `BLOCK_MERGE_TEXT`，每条有 Q6 路径、Q7 逐跳审计和 Q8 漂移。你可以直接重跑任意一条：
 
