@@ -74,12 +74,12 @@
     "single_scenario_graph": {
       "nodes": 19,
       "relationships": 19,
-      "store_sha256": "8d0e43283416eb650c48ff7e232bc09950b3f8fc05c6e8b5238f5540b1983976"
+      "store_sha256": "dd1c9163a5c60ec9cf731c4bdd35db90a6fdc0f19425d5962ce9ad248fda4578"
     },
     "batch_graph": {
       "nodes": 162,
       "relationships": 175,
-      "store_sha256": "59cfa9a9575d4377c53330a8a49d22ead5453aee0bb99b9b0a358f3a70ba9deb"
+      "store_sha256": "492d07711610ba86a4a79e4beaefc408a144091fab533e9d2ebe216c4f9301c2"
     },
     "osv_graph": {
       "nodes": 11023,
@@ -127,8 +127,8 @@
       "pinned": "2.32.4"
     },
     "published_path_hits": [],
-    "full_suite_tests_passed": 218,
-    "verification_log": "logs\\award-verify-20261205T103339.log",
+    "full_suite_tests_passed": 219,
+    "verification_log": "logs\\award-verify-20261205T104749.log",
     "real_cases": {
       "count": 9,
       "nature": "real-agent-text",

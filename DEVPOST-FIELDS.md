@@ -16,7 +16,7 @@ Ask ten models the same dependency question and you get 22 answers that disagree
 
 TraceLens turns a pile of model answers into one page you can act on. In the measured set, 22 answers from 10 models collapse into 17 (package, version, advisory) clusters and 8 real advisories — and a single pillow advisory invalidates 5 answers from 5 different models at the same instant.
 
-Majority voting gets this wrong. When five models repeat the same stale advice, voting calls it consensus; the graph calls it one fact with five mouths. That is the whole reason the product is a graph and not a poll.
+Ten models, twenty-two answers, eight facts. Before one pillow advisory landed, five models recommended four different versions (9.5.0 / 10.0.0 / 10.0.1 / 11.2.1); every one of them was wrong, and all four claims sat inside the same affected range. Count the answers and you get four opinions; walk the graph and you get one fact that just expired. The agreement lives at the advisory, not at the version string - which is why the product is a graph and not a poll.
 
 The sentence in each answer is walked hop by hop
 
