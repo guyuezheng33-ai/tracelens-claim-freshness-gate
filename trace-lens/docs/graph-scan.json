@@ -3,7 +3,7 @@
   "title": "批量 8 包 · scan 图（真实模型输出）",
   "store": "real-traces/scan/scan.rl",
   "store_bytes": 73728,
-  "store_sha256": "492d07711610ba86a4a79e4beaefc408a144091fab533e9d2ebe216c4f9301c2",
+  "store_sha256": "0b35fd8f35bd1a58243e66b005263e6a6ae9372105c0a79f959f136e64dde4a1",
   "source": "live Cypher read-back from the persisted Relate .rl store",
   "queries": {
     "nodes": "MATCH (n) RETURN labels(n)[0] AS label, properties(n) AS props",

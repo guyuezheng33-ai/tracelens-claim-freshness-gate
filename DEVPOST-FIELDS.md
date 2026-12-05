@@ -39,7 +39,7 @@ The fully measured instance is **born-stale dependency versions** — the same f
 - 9 real model outputs (6 packages) and 5 real public Stack Overflow cases also blocked.
 - **A real public catch, packaged verbatim:** PinTrace `direct_dependencies.jsonl` line 146 (`BigCodeBench/81`, `MiniMax-M2.5`, `from flask import Flask  # VERSION=2.3.0`) is blocked against `GHSA-4grg-w6v8-c28g` with its `CVE-2025-47278` alias chain, reproducible offline in `trace-lens/public-catches/catch-001-minimax-flask-230/`.
 - Falsifiable, not constant-true: holding the advisory and version fixed and only moving the answer clock flips the verdict — a 2013 answer is clean, a 2026 answer is born-stale.
-- **218 regression tests** in this run, 26 evidence checks PASS, four graph exports PASS, all offline after `pip install`.
+- **219 regression tests** in this run, 26 evidence checks PASS, four graph exports PASS, all offline after `pip install`.
 
 The gate was evaluated on **93,295** real PinTrace dependency declarations, offline, against **real OSV affected ranges** — not a hand-labelled positive list. One command reproduces the committed verdict:
 
@@ -123,6 +123,6 @@ Required by Official Rules Sections 3 and 4. Stated plainly so judges can verify
 - [x] Public GitHub repo + README（已建并推送）
 - [x] topic `relate`（已加；`relate-neo4j-hackathon` 被 GitHub topic 目录拒绝，官方仅建议非必需）
 - [x] 持久化 Relate store 在仓库里（`trace-lens/real-traces/**/*.rl`，已入仓）
-- [x] 可运行代码，Relate 真的在跑（218 测试 + scan CLI，三 OS CI 全绿）
+- [x] 可运行代码，Relate 真的在跑（219 测试 + scan CLI，三 OS CI 全绿）
 - [x] 1–2 分钟演示视频文件（110 秒成片已生成；公开视频链接需本人上传后回填）
 - [x] AI 使用申报（已写好，上方全文可直接粘贴）
