@@ -90,7 +90,7 @@ python -m venv .venv && .venv/Scripts/python -m pip install -e ".[dev]"   # POSI
 
 ## Demo video
 
-视频文件已生成：`trace-lens/demo/tracelens-demo.mp4`（105 秒 / 7 帧，1600×900，H.264，**无音轨**，由 `python demo/make_video.py` 从本轮真实产物重建：四个模型输出 + 一个 SO 提问、四个版本 → 同一受影响区间 → 22/17/8 收敛 → 仲裁表 → 公开命中 → 模型写解释、图写判决 → 一条命令）。
+视频文件已生成：`trace-lens/demo/tracelens-demo.mp4`（120 秒 / 8 帧，1600×900，H.264，**无音轨**，由 `python demo/make_video.py` 从本轮真实产物重建：四个模型输出 + 一个 SO 提问、四个版本 → 同一受影响区间 → 22/17/8 收敛 → 仲裁表 → 公开命中 → 模型写解释、图写判决 → 模型提案、闸门裁决（15 spans） → 一条命令）。
 上传 YouTube/Vimeo 后把公开链接粘贴到这里，同时写回 `SUBMISSION.md` 与 `owner_work.json` 的 `demo_video.evidence`。英文逐字口播稿在 `trace-lens/demo/shotlist.md`。成片含全部关键画面和屏幕文字，但没有声音。
 
 ## GitHub URL
@@ -109,7 +109,7 @@ Required by Official Rules Sections 3 and 4. Stated plainly so judges can verify
 - **The model outputs analysed by TraceLens are research data, not generated submission content.** They are captured verbatim from public sources (PinTrace `direct_dependencies.jsonl` and Stack Overflow) and are the *input* the tool audits. Each is attributed to its source package/model in `trace-lens/real-cases/` and `trace-lens/public-catches/`.
 - **Licensing.** Third-party data: OSV advisories and PinTrace outputs are used under their public availability; the full list of upstream URLs is in each case's `source.json`. Relate and its platform package are Apache-2.0. No paid image, video or music assets are used.
 - **No runtime AI call in the gate.** **The default path makes no AI call**: `scan`, `eval`, graph queries and the explorer run offline with no API key and no model call, and a test fails if `scan` calls a model without `--explain`. With `--explain`, explanation text is a **real model call** on the dependency mainline (public endpoint; receipt with `request_sha256`, `response_sha256`, `latency_ms`, model id and status): 8 receipts for 8 blocked declarations in `trace-lens/docs/scan-explain.json`. The verdict is computed before the call, so the model cannot change it; offline the flag prints one WARNING and the verdict is unchanged (checked on every `verify` run). The MCP JSON-RPC transcript (`trace-lens/docs/mcp-transcript.jsonl`) is a scripted client calling the real read-only server; no model drives it. A model may write the explanation; it cannot override a graph rejection (`model_cannot_release_rejected_claim: true`).
-- **Demo video** is built from this run's real artefacts by the committed `demo/make_video.py`: headless captures of the shipped graph explorer and GitHub PR #1, plus frames that print figures read directly from the verdict files. No cloned voice or third-party media is used; the English narration script is in `demo/shotlist.md`.
+- **Demo video** is built from this run's real artefacts by the committed `demo/make_video.py`: headless captures of the shipped graph explorer and GitHub PR #1, plus frames that print figures read directly from the verdict files. No cloned voice or third-party media is used; the English narration script is in `demo/shotlist.md` and the matching caption track in `demo/voiceover.srt`.
 
 ## Screenshots / assets（Devpost 图集，按此顺序上传）
 
@@ -121,7 +121,7 @@ Required by Official Rules Sections 3 and 4. Stated plainly so judges can verify
 4. `trace-lens/docs/assets/devpost-03-one-cut.png`（最小集合覆盖：`repair_size: 1`、`derived_answer_count: 8`）
 5. `trace-lens/docs/assets/clean-vs-block.png`（同一项目：SCA CLEAN vs TraceLens BLOCK）
 
-其他可用素材：`trace-lens/docs/scan.svg`（8 包批量 scan：声明→路径→拦截）、`trace-lens/docs/assets/q6-path.gif`（真实路径逐跳点亮）、`trace-lens/demo/tracelens-demo.mp4`（105 秒成片）。
+其他可用素材：`trace-lens/docs/scan.svg`（8 包批量 scan：声明→路径→拦截）、`trace-lens/docs/assets/q6-path.gif`（真实路径逐跳点亮）、`trace-lens/demo/tracelens-demo.mp4`（120 秒成片）。
 
 以上资产由 `python -m tracelens.assets` 与 `python demo/make_video.py` 从已提交的 verdict 文件生成。
 
@@ -132,5 +132,5 @@ Required by Official Rules Sections 3 and 4. Stated plainly so judges can verify
 - [x] topic `relate`（已加；`relate-neo4j-hackathon` 被 GitHub topic 目录拒绝，官方仅建议非必需）
 - [x] 持久化 Relate store 在仓库里（`trace-lens/real-traces/**/*.rl`，已入仓）
 - [x] 可运行代码，Relate 真的在跑（新克隆 259 测试 + scan CLI；三 OS CI 状态以仓库 Actions 页为准）
-- [x] 1–2 分钟演示视频文件（105 秒成片已生成；公开视频链接需本人上传后回填）
+- [x] 1–2 分钟演示视频文件（120 秒成片已生成；公开视频链接需本人上传后回填）
 - [x] AI 使用申报（已写好，上方全文可直接粘贴）

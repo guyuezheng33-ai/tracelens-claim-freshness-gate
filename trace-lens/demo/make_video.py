@@ -229,7 +229,30 @@ def main() -> None:
     ], "verdict %s, copied through untouched" % explain["verdict_after_explain"])
     save(img, "06-ai.png", 15)
 
-    # 1:35-1:45 - one command, and stop.
+    # 1:35-1:50 - the model proposes, the gate decides, the trace records both.
+    loop = json.loads((ROOT / "docs/agent-loop.json").read_text(encoding="utf-8"))
+    tools: list[str] = []
+    for turn in loop["transcript"]:
+        name = turn.get("tool")
+        if name and name not in tools:
+            tools.append(name)
+    img, d = new_frame("The model asks. The gate answers.",
+                       "%s rounds, %d spans, one trace - exported as OTLP/JSON"
+                       % (loop["rounds"], len(loop["spans"])))
+    terminal(d, 190, [
+        "$ python -m tracelens.fixloop --claim %s --mode replay" % loop["claim"]["claim_id"],
+        "rounds: %s   spans: %d   trace_id: %s..." % (loop["rounds"], len(loop["spans"]),
+                                                    loop["trace_id"][:12]),
+        "model proposed: %s   gate: %s" % (loop["final_version"], loop["outcome"]),
+        "gate_decides: %s   model_can_override: %s"
+        % (str(loop["gate_decides"]).lower(), str(loop["model_can_override"]).lower()),
+        "replay: every prompt hash rebuilt, a changed one refuses to run",
+        "tools: %s" % " -> ".join(tools),
+        "round 2 returned two JSON objects; one corrective retry is in the transcript",
+    ], "the model may only propose a version - it cannot write a verdict")
+    save(img, "07-agentloop.png", 15)
+
+    # 1:50-2:00 - one command, and stop.
     img, d = new_frame("One command rebuilds every number here.",
                        "%s tests, same verdicts, offline" % tests)
     terminal(d, 180, [
@@ -240,7 +263,7 @@ def main() -> None:
         "$ python scripts/replay.py",
         "22 answers -> 17 rows -> 8 advisories",
     ])
-    save(img, "07-command.png", 10)
+    save(img, "08-command.png", 10)
 
     ffmpeg = shutil.which("ffmpeg")
     if not ffmpeg:
