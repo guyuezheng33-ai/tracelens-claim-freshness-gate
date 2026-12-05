@@ -3,6 +3,11 @@ name: Deploy graph explorer to GitHub Pages
 on:
   push:
     branches: [main]
+    # The site is one file copied from docs/graph-explorer.html. Anything else
+    # in the repo cannot change it, so unrelated commits do not queue a deploy.
+    paths:
+      - 'trace-lens/docs/graph-explorer.html'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
