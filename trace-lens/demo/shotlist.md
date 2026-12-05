@@ -16,8 +16,8 @@
 
 ## 口播（英文逐字，中文对照）
 
-**帧 1** — "Pillow, five captured texts: four model outputs and one Stack Overflow question's install log. Four different versions: 9.5.0, 10.0.0, 10.0.1, 11.2.1. All of them below the fix."
-／pillow 的五条真实文本：四个模型输出，加一个 Stack Overflow 提问里的安装日志。四种版本，全都低于修复版本。
+**帧 1** — "Five sources, four versions, one advisory. Four model outputs and one Stack Overflow install log name 9.5.0, 10.0.0, 10.0.1 and 11.2.1 — all below the fix, and none of them wrong when it was written."
+／pillow 的五条真实文本：四个模型输出，加一个 Stack Overflow 提问里的安装日志。四种版本，全都低于修复版本；写下时都还没错，公告当时不存在。
 
 **帧 2** — "All four sit inside the same affected range. The fix is 13.0.0, published 2026-10-21. Four opinions, one range."
 ／四种说法全落在同一条受影响区间里，修复版本 13.0.0。四种意见，一条区间。

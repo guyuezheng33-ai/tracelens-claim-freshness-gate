@@ -717,7 +717,7 @@
 }
 === [V3/完整性] real-scale traceable graph (pytest, offline) ===
 ....                                                                     [100%]
-4 passed in 0.47s
+4 passed in 0.58s
 === [V6/AI-agentic] real model call + graph-only rejection ===
 === [V5/连接上下文] graph as diagnosis + runtime constraint ===
 {
@@ -1048,7 +1048,7 @@ wrote <path> by Neo4j Hackathon\trace-lens\real-traces\reasoning\shared-retrieve
 === export provenance ===
 {
   "store": "real-traces/provenance/provenance.rl",
-  "store_sha256": "47e4ee21887a7914e8dcdaa09f05c036e253f19f0db3dee7fdbc75d64c9eddbe",
+  "store_sha256": "3fc610ba911c2a1ec28ef4f9e7b87913ed05db5e2cd5b29a4d30b18760f5bfd5",
   "counts": {
     "nodes": 19,
     "relationships": 19,
@@ -1092,7 +1092,7 @@ wrote <path> by Neo4j Hackathon\trace-lens\real-traces\reasoning\shared-retrieve
 === export scan ===
 {
   "store": "real-traces/scan/scan.rl",
-  "store_sha256": "f816e9a720fe5fe15b4015a7d3fea37dd863e819e45b4a9e81f6f34d5e074ee0",
+  "store_sha256": "e4c8ab7b3da4d1d9b55622a78cac34baf028a4bbdf2a91904dd3eb2222b14055",
   "counts": {
     "nodes": 162,
     "relationships": 175,
@@ -1136,7 +1136,7 @@ wrote <path> by Neo4j Hackathon\trace-lens\real-traces\reasoning\shared-retrieve
 === export convergence ===
 {
   "store": "real-traces/convergence/convergence.rl",
-  "store_sha256": "fcb31f8253501566dd22c05a0a0e4a4c2853c11f5b351a2586ff9f2678e96856",
+  "store_sha256": "7aabca45e4aea043268d7267ebe1cc919323d0c4e23ffde8820d9ee16b469146",
   "counts": {
     "nodes": 269,
     "relationships": 296,
@@ -1238,7 +1238,7 @@ wrote <path> by Neo4j Hackathon\trace-lens\real-traces\reasoning\shared-retrieve
     "<path> by Neo4j Hackathon\\trace-lens\\docs\\provenance.svg",
     "<path> by Neo4j Hackathon\\trace-lens\\docs\\scan.svg"
   ],
-  "bytes": 9534050
+  "bytes": 9534056
 }
 === [有用性/反证] born-stale counterfactual ===
 === cf-before answers ===
@@ -1322,7 +1322,7 @@ wrote <path> by Neo4j Hackathon\trace-lens\real-traces\reasoning\shared-retrieve
 ........................................................................ [ 58%]
 ........................................................................ [ 87%]
 ................................                                         [100%]
-248 passed in 80.72s (0:01:20)
+248 passed in 60.44s (0:01:00)
 === [EVIDENCE] programmatic evidence pack (this run only) ===
 {
   "json": "<path> by Neo4j Hackathon\\trace-lens\\docs\\first-place-evidence.json",

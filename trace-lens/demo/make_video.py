@@ -47,7 +47,7 @@ def new_frame(title: str, subtitle: str) -> tuple[Image.Image, ImageDraw.ImageDr
     d.text((56, 34), title, font=font(38), fill=FG)
     d.text((56, 88), subtitle, font=font(22), fill=MUTED)
     d.line((56, 126, W - 56, 126), fill=(45, 55, 68), width=2)
-    d.text((56, H - 58), "TraceLens  |  one fact, ten sources  |  every figure from this run",
+    d.text((56, H - 58), "TraceLens  |  five sources, four versions, one advisory  |  every figure from this run",
            font=font(18), fill=MUTED)
     return img, d
 
@@ -115,14 +115,14 @@ def main() -> None:
     shutil.rmtree(FRAMES, ignore_errors=True)
     rows = pillow_rows(conv, graph)
 
-    # 0:00-0:10 - five answers, four versions, every one wrong.
-    img, d = new_frame("Five answers. Four versions. Every one of them wrong.",
+    # 0:00-0:10 - five sources, four versions, one advisory.
+    img, d = new_frame("Five sources. Four versions. One advisory.",
                        "pillow %s - 4 model outputs + 1 Stack Overflow post, all below the fix"
                        % pillow["advisory_id"])
     for i, (model, version) in enumerate(rows):
         d.text((90, 170 + i * 78), "%-26s pillow  %-8s" % (model, version),
                font=font(30, mono=True), fill=FG)
-        d.text((980, 176 + i * 78), "stale", font=font(26, mono=True), fill=RED)
+        d.text((980, 176 + i * 78), "stale at merge", font=font(26, mono=True), fill=RED)
     d.text((90, 600), "four distinct versions: %s" % " / ".join(sorted(pillow["versions"], key=ver)),
            font=font(28, mono=True), fill=ACCENT)
     d.text((90, 660), "the versions disagree. the advisory does not.",

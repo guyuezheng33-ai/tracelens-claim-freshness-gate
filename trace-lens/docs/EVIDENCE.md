@@ -30,7 +30,7 @@ The dependency file is clean, but the agent's sentence is born stale: only the g
 | AI 主线解释（回执 / 判定 / 越权尝试） | 8 · real-model-receipts / BLOCK_MERGE_TEXT / False |
 | 全量测试 | 248 passed |
 
-本轮复验日志：`logs\award-verify-20261205T175553.log`
+本轮复验日志：`logs\award-verify-20261205T194435.log`
 
 ## 反事实
 

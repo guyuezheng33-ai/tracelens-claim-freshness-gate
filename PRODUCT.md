@@ -1,6 +1,8 @@
 # PRODUCT — 主题卡（冻结 2026-12-05，口径校准 2026-12-05）
 
-主题：**One fact, ten sources** —— 把九个模型的答案和五条 Stack Overflow 帖子收敛成你手里的一条事实
+主题：**Five sources, four versions, one advisory**（五条来源、四个版本、一条公告）—— 把九个模型的答案和五条 Stack Overflow 帖子收敛成你手里的一条事实
+
+（旧称 `One fact, ten sources` 于 2026-12-05 作废：那批答案的来源是 5 条/条公告，不是 10 条。）
 
 主角：同时用多个模型干活、要在评审会上拍板的人
 

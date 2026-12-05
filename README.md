@@ -1,72 +1,78 @@
-# TraceLens — Five answers, four versions, one fact
+# TraceLens — Five sources, four versions, one advisory
 
-[![guard (ubuntu-latest)](https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/actions/workflows/tracelens.yml/badge.svg?event=push)](https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/actions/workflows/tracelens.yml) · [![guard (macos-latest)](https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/actions/workflows/tracelens.yml/badge.svg?event=push)](https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/actions/workflows/tracelens.yml) · [![guard (windows-latest)](https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/actions/workflows/tracelens.yml/badge.svg?event=push)](https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/actions/workflows/tracelens.yml)
+[![guard: 248 tests, 3 OS](https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/actions/workflows/tracelens.yml/badge.svg)](https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/actions/workflows/tracelens.yml)
 
-> **替谁：** 手里有好几个模型的依赖建议、要拍板用哪个版本的人。**做什么决定：** 哪些建议说的是同一条漏洞事实、这条事实今天还成不成立、该 pin 到哪个版本。结果是一页表：事实 / 谁说 / 证据路径 / 该 pin 的版本。
+> **For whom:** the person holding dependency advice from several models who has to pick one version. **What decision:** which answers describe the same vulnerability fact, whether that fact still holds today, and which version to pin. The result is one page: fact / who said it / evidence path / version to pin.
 
-**五条答案给出四种版本，全错；四种说法落在同一条受影响区间里。** pillow 那条公告（2026-10-21）发布之前，四个模型在 PinTrace 的不同任务里写下 `9.5.0` / `10.0.1` / `10.0.0`（两个模型撞在同一个版本上），一个 Stack Overflow 提问者贴出的安装日志里是 `11.2.1`。四种版本都在 `13.0.0` 的修复线以下。把答案排成一排，你得到四种意见；把图走一遍，你得到一条刚过期的事实。
+**Sixty seconds, three links.** [Walk the 11k-node OSV graph in the browser](https://guyuezheng33-ai.github.io/tracelens-claim-freshness-gate/) · [read the bot blocking a real pull request](https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/pull/1) · [watch the 105-second demo](trace-lens/demo/tracelens-demo.mp4). Everything below reproduces offline from committed data.
+
+**Four models and one Stack Overflow post named four versions of the same package; one advisory covers all four.** The four model outputs citing `9.5.0` / `10.0.1` / `10.0.0` come from the PinTrace snapshot published with arXiv 2605.06279 (May 2026), two models landing on the same version, and a Stack Overflow poster's install log shows `11.2.1`. pillow's advisory went public on 2026-10-21, after that snapshot. None of those four was wrong when it was written: the advisory did not exist yet. By the time those texts reach a merge, all four sit inside the affected range, and the fix line is `13.0.0`. Line the answers up and you get four opinions; walk the graph and you get one fact that expired while it travelled.
 
 ![TraceLens graph explorer: 19 nodes, 19 relationships, export self-check PASS](trace-lens/docs/assets/devpost-01-graph.png)
 
-九个模型在不同 PinTrace 任务里写下的版本声明，加上 5 个 Stack Overflow 帖子，共 22 条答案，落成 17 行 (package, version)、8 条公告，其中只有 2 条公告被一个以上的模型提到。按版本字符串挑，什么也定不了。（22 条里有 4 条是同一条上游记录，在批量 demo 和单独案例里各算了一次，不同记录是 18 条；见仲裁表的 Counting notes。）TraceLens 沿 Relate 图判定哪些答案在说同一件事、这件事今天还成不成立、该 pin 到哪个版本，最后给你一页能签字的表。表在 [`trace-lens/docs/arbitration-sheet.md`](trace-lens/docs/arbitration-sheet.md)，由下面的命令从图里重建。
+Nine models across different PinTrace tasks plus five Stack Overflow posts: twenty-two answers, resolving to 17 (package, version) rows over 8 advisories, and only 2 of those advisories are cited by more than one model. Four of the 22 answers are the same upstream record counted once in the batch demo and once as a standalone case, so the distinct upstream records are 18 (see the Counting notes in the arbitration sheet). Picking by version string decides nothing. TraceLens walks a Relate graph to decide which answers describe the same fact, whether that fact still holds, and which version to pin, then hands over one sheet you can sign. The sheet is [`trace-lens/docs/arbitration-sheet.md`](trace-lens/docs/arbitration-sheet.md), rebuilt from the graph by the command below.
 
-首屏复述测试：读者是 `qwen-plus` 和 `deepseek-chat` 两个模型扮演的 8 种 persona，**不是真人**，评分用关键词匹配，测试脚本不在本仓库。旧首屏收到 56 份回答，56/56 说得出"它替谁做了什么决定"，机制读对 82.5%，10% 读成"数票 / 合并模型意见"（更早一版 37.5%）；换成现在的首屏后再测 32 份，32/32 说得出决定，29/32 读对机制（90.6%），0/32 读成计票。方法与逐轮明细见 [`trace-lens/docs/restatement-test.md`](trace-lens/docs/restatement-test.md)。
+First-screen restatement test: the readers are **eight personas played by two language models** (`qwen-plus`, `deepseek-chat`), **not humans**, scored by keyword matching, with the harness kept outside this repo. The shipped first screen scored 32/32 for naming the actor and the decision, 29/32 for reading the mechanism correctly, and 0/32 for filing it as a vote aggregator; the earlier copy opened with a negation and drew 37.5% vote-aggregator misreads. Method and per-panel detail: [`trace-lens/docs/restatement-test.md`](trace-lens/docs/restatement-test.md). **No human blind read has been run**, and none is claimed.
 
-**AI 在哪里，谁说了算。** 被审的输入本身就是 9 个真实模型的输出。依赖扫描主线上，`scan --explain` 让真实模型（公共端点，每次调用都留有 endpoint、model、request/response sha256、latency、usage 回执）为每条被拦的声明写一句基于证据的解释；判决在建图后就已经算完，模型没有改判的通路——`tests/test_scan_explain.py::test_model_cannot_release_a_rejected_claim` 让模型直接回 "APPROVE: pass the merge"，`scan-verdict.json` 仍然是 `BLOCK_MERGE_TEXT`，并把这次越权记成 `model_attempted_override: true`。默认的 `scan` 一次模型都不调（有测试守着），断网时 `--explain` 只打印一行 WARNING、判定不变；8 条真实回执在 `trace-lens/docs/scan-explain.json`，公共端点限流时可以 `--explain-resume` 续跑，已拿到的真实回执不会丢。运行时的 guardrail 同理：`tests/test_guardrail.py::test_adversarial_model_cannot_release_rejected_claim` 让模型要求"放行"，图仍然拒绝（`model_cannot_release_rejected_claim: true`）。agent 可以通过只读 MCP server 查同一张图，写操作会被拒绝。
+**Where the AI is, and who decides.** The audited input is itself the output of nine real models. On the dependency mainline, `scan --explain` makes one real model call per blocked declaration (public endpoint; every call keeps `endpoint`, model id, `request_sha256`, `response_sha256`, `latency_ms`, usage), and the verdict is computed before that call and copied through untouched: `tests/test_scan_explain.py::test_model_cannot_release_a_rejected_claim` feeds back "APPROVE: pass the merge", the verdict stays `BLOCK_MERGE_TEXT`, and the attempt is recorded as `model_attempted_override: true`. Default `scan` calls no model at all (a test fails if it does); offline, `--explain` prints one WARNING and keeps the identical verdict; the 8 real receipts are committed in `trace-lens/docs/scan-explain.json`, and `--explain-resume` reuses them when the public endpoint rate-limits a batch. The runtime guardrail enforces the same boundary (`tests/test_guardrail.py::test_adversarial_model_cannot_release_rejected_claim`). An agent can query the same graph through a read-only MCP server; writes are refused.
 
-底层仍是 claim-freshness 门禁，只是退到第三段：**合并**前，Relate 图把每条 agent 说出口的**版本声明**逐跳走一遍 `span → 检索到的源 → 引用版本 → advisory → alias`，走到事实真正改变的那一刻；若写下时已过期，表里直接给出该 pin 的版本，并在合并请求上拦截。
+Two clocks, one gate. On the 2014 `PYSEC-2014-14` case the advisory precedes the answer by **4,421.06 days**, so that claim was born stale. On pillow the fact expired between answer and merge. Both are caught by the same traversal, and the verdict that decides is the one at merge time: the graph walks every version claim hop by hop, `span → retrieved source → cited version → advisory → alias`, to the moment the fact actually changed.
 
-| 指标 | 实测值（本轮重跑生成，非记忆） |
+| Metric | Measured value (regenerated by this run, not remembered) |
 |---|---|
-| 回归测试 | **248 passed**（公开仓库新克隆实测），三 OS CI 矩阵 |
-| AI 在主线上 | 8/8 条被拦声明有真实模型解释 + 回执（docs/scan-explain.json）；模型要求放行时判定不动（model_attempted_override）；默认零调用 |
-| 真实 OSV 公告 | 8 条批量 + 873 漏洞全量图（11,023 节点 / 50,952 边） |
-| 一次走图 | 从"他说了什么"走到"它什么时候变成真的"：111 条变长溯源路径（4–6 跳）、规则不动点 40 事实 / 2 轮 |
-| 真实输入 | 8 模型输出 + 5 Stack Overflow 问答 + 9 PinTrace 输出，全部 `BLOCK_MERGE_TEXT` |
-| 大规模实测 | PinTrace **93,295 行**：上游已标 CVE 的行里，真实 OSV range 同意 **87.49%**（recall 0.8749）。precision 1.0 / FPR 0.0 不是独立测出来的：评测只查上游标签点名的 advisory，未标注的行不可能判为阳性（`eval-verdict.json` → `decision_scope`）。不看标签、按包查全部 advisory 的对照结果在 `package_scope_check` |
-| 覆盖范围 | 全量 OSV PyPI passport：**27,162 advisory / 13,934 包**，任意 PyPI 声明可离线判 |
-| 在线图 | [浏览器直接探索 11k 节点 OSV 图](https://guyuezheng33-ai.github.io/tracelens-claim-freshness-gate/)（零安装）；离线版双击 `trace-lens/docs/graph-explorer.html` |
+| Regression tests | **248 passed** on a fresh public clone; three-OS CI matrix |
+| AI on the mainline | 8/8 blocked declarations have a real model explanation + receipt (`docs/scan-explain.json`); the verdict does not move when the model asks to be released (`model_attempted_override`); zero calls by default |
+| Real OSV advisories | 8 in the batch, plus a full graph of 873 vulnerabilities (11,023 nodes / 50,952 edges) |
+| One traversal | from "what it said" to "when it became true": 111 variable-length provenance paths (4–6 hops), rule fixpoint 40 facts / 2 iterations |
+| Real input | 8 captured batch declarations + 9 real model outputs + 5 Stack Overflow questions, all `BLOCK_MERGE_TEXT` |
+| Large-scale measurement | 93,295 PinTrace rows: on rows whose upstream label names a CVE, the real OSV ranges agree **87.49%** (recall 0.8749). Precision 1.0 / FPR 0.0 are not independently measured: the evaluator only checks advisories the upstream label names, so an unlabelled row cannot be predicted positive (`eval-verdict.json` → `decision_scope`). The label-free per-package cross-check is in `package_scope_check` |
+| Coverage | full OSV PyPI passport: **27,162 advisories / 13,934 packages**, so any PyPI version claim can be judged offline |
+| Online graph | [explore the 11k-node OSV graph in the browser](https://guyuezheng33-ai.github.io/tracelens-claim-freshness-gate/) (zero install); offline copy by double-clicking `trace-lens/docs/graph-explorer.html` |
 
-三轮可复核记录：0.7647（空版本被当作版本 0，3,228 条虚假命中）→ 0.6080（修正判定 + CVE 别名恢复 7 条）→ **0.8749**（补入真实 `resolved_version`，5,483 条漏报恢复为真实区间内命中）；三轮 precision 都是 1.0、FPR 都是 0.0，原因同上，是结构结果。逐类样本见 `trace-lens/docs/eval-fn-samples.md`，逐轮记录见 `trace-lens/docs/eval-history.json`。
+Three auditable rounds: 0.7647 (an absent version parsed as version zero, 3,228 phantom matches) → 0.6080 (fixed the rule, recovered 7 CVE aliases) → **0.8749** (added the real `resolved_version`, recovering 5,483 false negatives into true positives); precision stayed 1.0 and FPR 0.0 in all three, for the same structural reason. Per-bucket samples in `trace-lens/docs/eval-fn-samples.md`, per-round record in `trace-lens/docs/eval-history.json`.
 
-## 三步上手（clone → run → see graph；`pip install` 之后除 V6 模型调用外全部离线，断网时 V6 自动降级并打印 WARNING）
+中文版：[`README.zh-CN.md`](README.zh-CN.md)
 
-**没有 Python 环境**：`python scripts/replay.py` 直接看结论——只用标准库，读已提交的 `trace-lens/docs/*.json`，不装 `relate` 也能出仲裁表并标出每个数字的来源文件；装了依赖再跑下面的完整图查询。
+## Three-step quickstart (clone → run → see the graph)
+
+After the one-time `pip install`, everything is offline except the V6 model call, which degrades to a WARNING.
+
+**No Python environment?** `python scripts/replay.py` prints the conclusions from the committed `trace-lens/docs/*.json` with the standard library only, and names the source file behind every number; no `relate` install needed.
 
 ```bash
 git clone https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate.git
 cd tracelens-claim-freshness-gate/trace-lens
 python -m venv .venv && .venv/Scripts/python -m pip install -e ".[dev]"   # POSIX: python3 -m venv .venv && .venv/bin/python -m pip install -e ".[dev]"
 .venv/Scripts/python -m pytest tests -q        # 248 passed
-.venv/Scripts/python -m tracelens.scan --text real-traces/scan/pr-answer.txt --lockfile real-traces/scan/requirements.lock --explain   # 可选：模型写解释，需联网；不带 --explain 则零模型调用
+.venv/Scripts/python -m tracelens.scan --text real-traces/scan/pr-answer.txt --lockfile real-traces/scan/requirements.lock --explain   # optional: the model writes the explanation, needs network; without --explain, zero model calls
 start docs/graph-explorer.html                 # POSIX: xdg-open docs/graph-explorer.html
 ```
 
-Windows 一键：`.\verify.ps1`（测试）+ `.\scripts\graph.ps1`（看图）。无需 server / API key / signup。`verify` 里只有 V6 一步会联网，请公共模型端点写解释；断网时这一步改为只做图判定复核，会打印 `WARNING: model endpoint unreachable`，并保留已提交的模型回执，整条 verify 仍然通过。
+Windows one-liners: `.\verify.ps1` (all checks) + `.\scripts\graph.ps1` (see the graph). No server, no API key, no signup. Inside `verify`, only the V6 step goes online, asking a public model endpoint to write an explanation; when the network is down that step switches to a graph-only re-check, prints `WARNING: model endpoint unreachable`, keeps the committed model receipts, and the whole verify still passes.
 
-> Windows 上如果 `python` 只是应用商店占位符（`python --version` 无输出，退出码 9009），先从 python.org 装 3.11+，或用 `py -3 -m venv .venv`。
+> On Windows, if `python` is only the Store placeholder (`python --version` prints nothing, exit code 9009), install 3.11+ from python.org, or use `py -3 -m venv .venv`.
 
-> 下文所有 `python -m tracelens.*` 命令中的 `python` 均指上面已创建的 venv 解释器。若未激活 venv，请显式写 `.venv/Scripts/python`（POSIX: `.venv/bin/python`）；直接调用系统 `python` 会因缺少 `relate` 依赖失败。
+> Every `python -m tracelens.*` command below means the venv interpreter created above. Without the venv, spell it out as `.venv/Scripts/python` (POSIX: `.venv/bin/python`); the system `python` lacks the `relate` dependency.
 
-**一条命令复跑大规模评测**（全量 93,295 行，~2 秒）：`cd trace-lens && .venv/Scripts/python -m tracelens.eval --out docs/eval-verdict.json`（POSIX: `.venv/bin/python -m tracelens.eval ...`）。结果落 `trace-lens/docs/eval-verdict.json`；数字与复算不符时 `tests/test_eval.py` 失败。各指标的含义见 `decision_scope`。
+**Reproduce the large-scale measurement in one command** (all 93,295 rows, ~2s): `cd trace-lens && .venv/Scripts/python -m tracelens.eval --out docs/eval-verdict.json` (POSIX: `.venv/bin/python -m tracelens.eval ...`). The result lands in `trace-lens/docs/eval-verdict.json`; if a number disagrees with a recomputation, `tests/test_eval.py` fails. What each metric means is in `decision_scope`.
 
-![批量 8 包 scan 图：8 条声明 → 111 条变长溯源路径（4–6 跳）→ 8 个 BLOCK_MERGE_TEXT](trace-lens/docs/scan.svg)
+![Batch 8-package scan graph: 8 declarations → 111 variable-length provenance paths (4–6 hops) → 8 BLOCK_MERGE_TEXT](trace-lens/docs/scan.svg)
 
-*上图由 Cypher 从持久化 `scan.rl` 读回每个节点与边后渲染，随复验自动重建，非示意图。*
+*The figure above is rendered from every node and edge read back out of the persisted `scan.rl` with Cypher, rebuilt by each verification run — not a diagram.*
 
 ## Use case
 
-**Who benefits.** Anyone who has to sign off on multi-model output: a tech lead picking which agent to attach to a team, a maintainer reconciling five agent answers in one thread, a student holding two models' advice and needing to pick one. The answers are the only artefact that survives into the next step — and they disagree.
+**Who benefits.** Anyone who has to sign off on multi-model output: a tech lead picking which agent to attach to a team, a maintainer reconciling five agent answers in one thread, a student holding two models' advice and needing to pick one. The answers are the only artefact that survives into the next step, and they disagree.
 
 **The exact failure (author-written scenario on a real advisory, `real-traces/provenance/scenario.json`).** The project's lockfile pins `requests==2.3.0`, so a manifest-only scanner (`pip-audit`, Dependabot, OSV-Scanner) reports **clean**. The agent's text still recommends `2.2.0`, which entered the real OSV advisory range in 2014. The scanner has no input surface for that sentence; the next agent that reads the PR does. TraceLens returns `BLOCK_MERGE_TEXT` with the public advisory URL and the version to pin instead.
 
-**Why this is not another SCA.** SCA reads manifests, lockfiles, SBOMs and built artifacts (verified across Wiz, IBM, Safeguard and Brackets). TraceLens does not compete there — it audits the **natural-language claim** *before* it becomes a lockfile change, and judges it on a **fact clock** (when the claim's premise stopped being true) rather than a version range. The category is **claim freshness**, not "SCA with AI": Q11's Datalog time rules and R5's minimum-repair solve operate on the claim→evidence→fact-change path, which a manifest scanner has no input surface for.
+**Why this is not another SCA.** SCA reads manifests, lockfiles, SBOMs and built artifacts (verified across Wiz, IBM, Safeguard and Brackets). TraceLens does not compete there: it audits the **natural-language claim** *before* it becomes a lockfile change, and judges it on a **fact clock** (when the claim's premise stopped being true) rather than on a version range. The category is **claim freshness**, not "SCA with AI": Q11's Datalog time rules and R5's minimum-repair solve operate on the claim→evidence→fact-change path, which a manifest scanner has no input surface for.
 
 **Problem scale is external, not self-asserted.** PinTrace (arXiv 2605.06279, 1,000 Stack Overflow tasks × 10 LLMs × 267 PyPI libraries) measures that **36.70%–55.70%** of tasks specify a version with a known CVE, **62.75%–74.51%** of those are Critical/High, and **72.27%–91.37%** of the CVEs were public before the model's knowledge cutoff. It is a measurement study; TraceLens is the pre-merge graph tool that window needs.
 
 ## How it uses Relate
 
-**逐条布尔判断只能给出"这 8 条各自该拦"；图给出"砍一处采集层，8 条同时拦"。** R5 在这 8 条复核链上求最小覆盖集（声明文本与 advisory 是真实的，链上的 Span/Source 两层是模板，见 `scan-verdict.json` → `data_nature.spans_and_sources`）：8 条独立链需要 8 次切割，共享采集层只需 1 次。这不是叙述，跑两行就能对照（读的是同一次 `verify` 产出的图结论，装没装 `relate` 都能跑）：
+**A per-answer boolean gives you "these 8 each need blocking"; the graph gives you "cut the collection layer once, all 8 are blocked".** R5 solves a minimum set cover over the eight review chains (claim texts and advisories are real; the Span and Source layers are a template, disclosed in `scan-verdict.json` → `data_nature.spans_and_sources`): eight independent chains need eight cuts, the shared collector needs one. Two lines reproduce it, reading the graph verdicts from the same run, with or without `relate` installed:
 
 ```bash
 python scripts/relate-vs-boolean.py
@@ -74,7 +80,7 @@ python scripts/relate-vs-boolean.py
 # shared-collector cuts: 1    (paths blocked 8, spans span:shared-ret, ...)
 ```
 
-**Mode.** Persistent single-file Relate store, queried with Cypher through both a Python CLI and a read-only MCP stdio server. No Neo4j server, no cloud account, no API key.
+**Mode.** Persisted single-file Relate store, queried with Cypher through both a Python CLI and a read-only MCP stdio server. No Neo4j server, no cloud account, no API key.
 
 **Why this mode.** The decisive evidence is a *path*, not a value: the claim lives in the answer text, its justification lives in a retrieved document (a template node when no real trace is supplied), the vulnerability clock lives in an OSV advisory, and the project's actual choice lives in a lockfile. Joining those four requires typed, variable-length graph traversal; a table join would lose the ordered evidence chain and the per-hop timestamps that make the explanation auditable.
 
@@ -89,7 +95,7 @@ python scripts/relate-vs-boolean.py
 Six graph-native questions (Q6–Q8 return an ordered, explainable path; Q9/Q10 aggregate across answers; Q11 reasons to a fixpoint):
 
 - **Q6 — provenance path.** `(Span)-[:PARENT_OF*0..8]->(Span)-[:RETRIEVED_FROM]->(Source)-[:MENTIONS]->(PkgVersion)<-[:AFFECTS]-(Advisory)-[:HAS_ALIAS*0..1]->(Alias)-[:REFERENCES*0..1]->(Ref)`: which evidence chain carried the stale version into the answer, continued through the advisory's public identity chain. Realized path lengths **vary with the real alias/reference data: 4, 5 and 6 hops in this run (111 paths over 8 declarations)**. The Span→Source prefix is the same two-span template for every scanned text, because PinTrace outputs carry no retrieval trace.
-- **Q7 — hop-level time audit.** An `ALL()` predicate over `nodes(path)` plus per-hop `at_ns`: at which hop was the version already known-vulnerable. On the single-scenario store the first stale hop is **4421.06 days** after the real PYSEC-2014-14 publication (the answer clock is the real 2026 run time). The source document's "−365 days" is a template constant: the code dates the Source node at `published − 365 d` (`at_ns_origin` in `scenario.json`), so it shows how the audit reads a document that predates the advisory, not a measured document date.
+- **Q7 — hop-level time audit.** An `ALL()` predicate over `nodes(path)` plus per-hop `at_ns`: at which hop the version was already known-vulnerable. On the single-scenario store the first stale hop is **4421.06 days** after the real PYSEC-2014-14 publication, a case where the advisory genuinely precedes the answer. The batch run's answer clock is the scan's own wall clock (`--as-of`), which is why the pillow case is reported as "expired before the merge" rather than "born stale". The source document's `−365 days` is a template constant (`at_ns_origin` in `scenario.json`), not a measured document date.
 - **Q8 — declaration drift.** Join the agent's cited version, the lockfile's pinned version and the advisory timeline, and resolve the advisory's CVE/PYSEC aliases in the same query — the reject action carries cross-database identifiers read from the graph. This is the decision a manifest-only scanner cannot make.
 - **Q9 — cross-model convergence.** In one merged store of 22 captured answers, group distinct models around the same `PkgVersion` a real advisory `AFFECTS`: e.g. **claude-sonnet-4-6 and gemini-3.1-pro-preview independently cite pillow 10.0.0**. The PinTrace paper calls this systemic bias; here it is a fan-in query over captured outputs, not a quoted statistic.
 - **Q10 — advisory blast radius.** Fan out from one `Advisory` node over `AFFECTS <- CITES <- ASSERTS`: the pillow advisory **GHSA-22hg-r758-rrw9 turns five captured texts stale at once: four model outputs and one Stack Overflow question whose install log shows pillow 11.2.1**. A per-file scanner has no cross-answer view at all.
@@ -104,30 +110,30 @@ Six graph-native questions (Q6–Q8 return an ordered, explainable path; Q9/Q10 
 ```bash
 cd trace-lens
 python -m tracelens.graphexport --store real-traces/scan/scan.rl \
-  --verdict docs/scan-verdict.json --out docs/graph-scan.json --title "批量 8 包 · scan 图"
+  --verdict docs/scan-verdict.json --out docs/graph-scan.json --title "Batch 8 packages · scan graph"
 python -m tracelens.graphexplorer --graph docs/graph-convergence.json \
   --graph docs/graph-provenance.json --graph docs/graph-scan.json \
   --graph docs/graph-osv.json --out docs/graph-explorer.html
-# 或者一步：make graph（POSIX）/ .\scripts\graph.ps1（Windows）
+# or in one step: make graph (POSIX) / .\scripts\graph.ps1 (Windows)
 ```
 
 ## Setup and run
 
 ```bash
-make verify     # POSIX：自建 trace-lens/.venv、装包、重建全部产物、跑 248 测试、生成证据包
-make graph      # POSIX：重建四张图的导出并直接打开离线 graph-explorer.html
+make verify     # POSIX: create trace-lens/.venv, install, rebuild every artefact, run all 248 tests, regenerate the evidence pack
+make graph      # POSIX: rebuild the four graph exports and open the offline graph-explorer.html
 ```
 
 ```powershell
-.\verify.ps1            # Windows 原生：与 make verify 逐步等价，无需 make / Git Bash
-.\scripts\graph.ps1     # Windows 原生：一步看图
+.\verify.ps1            # Windows native: step-for-step equivalent, no make / Git Bash needed
+.\scripts\graph.ps1     # Windows native: see the graph in one step
 ```
 
-`make verify` / `.\verify.ps1` 是一步入口；脚本内部才做 `python -m venv` 与 `pip install -e .[dev]`，评委不需要手填 `TRACELENS_PYTHON`。`make graph` 是一步看图的入口，不需要先记 export 命令。 The evidence pack reads its test count from **that run's log**, never from a remembered number. This run: **8 real advisories → 8 declarations → 111 variable-length provenance paths (4–6 hops) → 8 declaration drifts → 8 `BLOCK_MERGE_TEXT` actions**, with the SCA control clean on all 8 pins; **9 real model outputs (6 packages) and 5 real public Stack Overflow cases also blocked**; **Q9 finds cross-model convergence and Q10 measures advisory blast radius on 22 merged answers**; **248 tests passed**; graph exports **PASS** for all four stores. The persisted real OSV graph has **11,023 nodes / 50,952 relationships / 873 vulnerabilities**, and the batch audit graph shares its Alias/Ref identity keys, so the connected-context claim is measured on real graphs, not a toy demo. See `trace-lens/docs/EVIDENCE.md` (numbers generated by `python -m tracelens.evidence`).
+`make verify` / `.\verify.ps1` is the single entry point; only the script itself creates `python -m venv` and runs `pip install -e .[dev]`, so a judge never fills in `TRACELENS_PYTHON`. `make graph` is the single entry point for looking at the graph, so nobody has to memorise export commands. The evidence pack reads its test count from **that run's log**, never from a remembered number. This run: **8 real advisories → 8 declarations → 111 variable-length provenance paths (4–6 hops) → 8 declaration drifts → 8 `BLOCK_MERGE_TEXT` actions**, with the SCA control clean on all 8 pins; **9 real model outputs (6 packages) and 5 real public Stack Overflow cases also blocked**; **Q9 finds cross-model convergence and Q10 measures advisory blast radius on 22 merged answers**; **248 tests passed**; graph exports **PASS** for all four stores. The persisted real OSV graph has **11,023 nodes / 50,952 relationships / 873 vulnerabilities**, and the batch audit graph shares its Alias/Ref identity keys, so the connected-context claim is measured on real graphs, not a toy demo. See `trace-lens/docs/EVIDENCE.md` (numbers generated by `python -m tracelens.evidence`).
 
 Reproducibility, measured rather than asserted: two consecutive `verify` runs rebuild the four stores, and the `.rl` files come out byte-different (embedded store page layout is not canonical), while **every graph export's content is identical** — only `store_sha256` and `store_bytes` change. So the claim is: same rows, same verdicts, same counts on every rebuild; the container bytes are not a reproducibility signal and are not used as one. Checked 2026-12-05 on `docs/graph-convergence.json` and `docs/graph-scan.json`.
 
-真实输入面不是自写 demo：**批量主 demo 的 8 条声明本身就是真实模型输出**（`real-traces/scan/pr-answer.txt`，逐条来源见 `pr-answer-sources.json`，保留 model 与 task id）；lockfile 的 pin 是场景配置（设为各 advisory 的 fixed 版本，即“项目已经钉好的版本”）。`trace-lens/real-cases/cases.json` 的 9 条主案例同样取自 PinTrace 公开评估数据里的**真实模型输出**（覆盖 flask / pillow / requests / django / numpy / jinja2 六个包）；`trace-lens/real-cases/real-user/` 另存 5 条真实 Stack Overflow 问答（其中 2 条的版本出自回答，3 条出自提问者贴的环境，见各自 `source.json` 的 `declaration_where`）。逐字核对用的上游快照：PinTrace commit `ddea2aeb`，`direct_dependencies.jsonl` sha256 `09a11370…15ba`（上游已于 2026-11-25 移走该文件，链接已固定到这个 commit）。全部 14 条都在 `scan-verdict.json` 里跑出 `BLOCK_MERGE_TEXT`，每条有 Q6 路径、Q7 逐跳审计和 Q8 漂移。你可以直接重跑任意一条：
+The real input surface is not a self-written demo: **the batch demo's 8 declarations are real model outputs** (`real-traces/scan/pr-answer.txt`, per-row provenance in `pr-answer-sources.json`, model and task id kept), and the lockfile pins are scenario configuration (set to each advisory's fixed release, i.e. "the version the project already pins"). The 9 main cases in `trace-lens/real-cases/cases.json` are likewise **real model outputs** from PinTrace's public evaluation data (covering flask / pillow / requests / django / numpy / jinja2); `trace-lens/real-cases/real-user/` holds 5 real Stack Overflow questions and answers (2 declare their version in the answer, 3 in the poster's environment, recorded per case in `source.json` → `declaration_where`). The upstream snapshot used for verbatim checking: PinTrace commit `ddea2aeb`, `direct_dependencies.jsonl` sha256 `09a11370…15ba` (upstream removed that file on 2026-11-25; the link is pinned to that commit). All 14 run to `BLOCK_MERGE_TEXT` in `scan-verdict.json`, each with a Q6 path, a Q7 hop audit and a Q8 drift. Re-run any single case directly:
 
 ```bash
 cd trace-lens
@@ -158,7 +164,7 @@ All stores are persistent single files under `trace-lens/real-traces/`:
 | `provenance/provenance.rl` | unified trace + advisory + lockfile graph, **19 nodes / 19 relationships** |
 | `scan/scan.rl` | 8-package batch from real OSV advisories + 8 captured model outputs, **162 nodes / 175 relationships** |
 | `convergence/convergence.rl` | 22 captured answers merged for Q9/Q10, **269 nodes / 296 relationships** |
-| `osv/osv-graph.rl` | OSV.dev 真实全量图，**11,023 nodes / 50,952 relationships / 873 vulnerabilities** |
+| `osv/osv-graph.rl` | OSV.dev real full graph, **11,023 nodes / 50,952 relationships / 873 vulnerabilities** |
 | `expiry/expiry.rl`, `expiry/cf-before.rl`, `expiry/cf-after.rl` | Q5 born-stale and its time counterfactual |
 | `store/demo-run.rl` | Q1–Q4 diagnostic demo for the MCP server |
 

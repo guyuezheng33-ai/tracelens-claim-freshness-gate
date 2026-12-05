@@ -1,6 +1,6 @@
-# TraceLens — Five answers, four versions, one fact
+# TraceLens — Five sources, four versions, one advisory
 
-> **Five answers, four versions, every one of them wrong. One affected range. One sheet you can sign.**
+> **Four models and one Stack Overflow post named four versions of the same package. One advisory covers all four. One sheet you can sign.**
 
 ## Tagline
 
@@ -8,17 +8,17 @@ Collect version advice from nine models (on different PinTrace tasks) plus five 
 
 ## What it does
 
-TraceLens turns a pile of model answers into one page you can act on. Before one pillow advisory landed, **four models (on different PinTrace tasks) and one Stack Overflow question's install log showed four different versions — `9.5.0`, `10.0.0`, `10.0.1`, `11.2.1` — and every one of them sat inside the same affected range.** In the measured set the 22 answers (18 distinct upstream records; 4 appear both in the batch demo and as standalone cases) from nine models plus five Stack Overflow posts resolve to 17 (package, version) rows over 8 real advisories, and that single pillow advisory invalidates **five captured texts at the same instant: four model outputs and one Stack Overflow question**.
+TraceLens turns a pile of model answers into one page you can act on. **Four models (different PinTrace tasks, snapshot published with arXiv 2605.06279) and one Stack Overflow poster's install log name four different versions of pillow — `9.5.0`, `10.0.0`, `10.0.1`, `11.2.1`.** None of them was wrong when it was written: the advisory (2026-10-21) did not exist yet. By the merge, all four sit inside the same affected range and the fix line is `13.0.0`. In the measured set the 22 answers (18 distinct upstream records; 4 appear both in the batch demo and as standalone cases) from nine models plus five Stack Overflow posts resolve to 17 (package, version) rows over 8 real advisories, and that single pillow advisory invalidates **five captured texts at the same instant: four model outputs and one Stack Overflow question**.
 
-Nine models plus Stack Overflow, twenty-two answers, eight facts. The versions disagree; the advisory does not. Count the answers and you get four opinions; walk the graph and you get one fact that just expired — the agreement lives at the advisory, not at the version string, which is why the sheet has to come from a graph walk.
+Nine models plus Stack Overflow, twenty-two answers, eight facts. The versions disagree; the advisory does not. Count the answers and you get four opinions; walk the graph and you get one fact that expired between the answer and the merge — the agreement lives at the advisory, not at the version string, which is why the sheet has to come from a graph walk.
 
 The mechanism underneath is a claim-freshness gate, and it stays: the sentence in each answer is walked hop by hop
 
 `Span → Span → Source → PkgVersion ← Advisory → Alias → Ref`
 
-from what the agent *said*, through where it *read* that version, to when the vulnerability *actually became public*. If the advice was already stale at the moment it was written, the merge is blocked with the public advisory URL and the version to pin instead.
+from what the agent *said*, through where it *read* that version, to when the vulnerability *actually became public*. Two clocks are audited at every hop: **born stale** (the advisory already preceded the answer — the 2014 `PYSEC-2014-14` case, 4,421.06 days) and **expired in flight** (the advice was true when written and the advisory landed before the merge — the pillow case). The decision that decides is the one at merge time, so the merge is blocked with the public advisory URL and the version to pin instead.
 
-The fully measured instance is **born-stale dependency versions** — the same failure mode the PinTrace measurement study (arXiv 2605.06279) found in 36.70%–55.70% of LLM-generated task solutions.
+The fully measured instance is **stale and born-stale dependency versions** — the same failure mode the PinTrace measurement study (arXiv 2605.06279) found in 36.70%–55.70% of LLM-generated task solutions.
 
 **The exact failure it catches (author-written scenario on a real advisory):** a project's lockfile pins `requests==2.3.0`, so `pip-audit` / Dependabot / OSV-Scanner all report **clean**. The agent's PR comment still says `requests 2.2.0 is safe to use` — a version that entered a real OSV advisory range in 2014. Every manifest-only scanner is blind to that sentence; the next agent that reads the PR is not.
 

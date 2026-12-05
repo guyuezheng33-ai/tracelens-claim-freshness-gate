@@ -22,6 +22,22 @@ jobs:
         os: [ubuntu-latest, macos-latest, windows-latest]
     steps:
       - uses: actions/checkout@v4
+      # pwsh 7 parses a BOM-less UTF-8 script fine; a double-clicked .ps1 on a
+      # Chinese-locale Windows runs under PowerShell 5.1 and does not. Parse the
+      # shipped scripts with 5.1 itself so a lost BOM fails CI, not a judge.
+      - name: Parse shipped .ps1 with Windows PowerShell 5.1
+        if: runner.os == 'Windows'
+        shell: powershell
+        working-directory: .
+        run: |
+          $bad = 0
+          foreach ($p in @("verify.ps1", "scripts\award-verify.ps1", "scripts\graph.ps1")) {
+            $errs = $null
+            [System.Management.Automation.Language.Parser]::ParseFile((Join-Path $PWD $p), [ref]$null, [ref]$errs) | Out-Null
+            if ($errs) { Write-Host "PARSE ERROR in $p :"; $errs | ForEach-Object { Write-Host "  $_" }; $bad = 1 }
+          }
+          if ($bad) { exit 1 }
+          Write-Host "5.1 parse OK: verify.ps1, award-verify.ps1, graph.ps1"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
