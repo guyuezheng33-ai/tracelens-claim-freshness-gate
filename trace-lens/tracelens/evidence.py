@@ -41,6 +41,7 @@ FILES = {
     "pr_comment": ROOT / "docs/pr-gate/comment.md",
     "multiagent": ROOT / "docs/multiagent-demo.json",
     "mcp_transcript": ROOT / "docs/mcp-transcript.jsonl",
+    "explain": ROOT / "docs/scan-explain.json",
     "workflow": ROOT.parent / ".github/workflows/tracelens.yml",
 }
 
@@ -116,6 +117,7 @@ def build() -> dict[str, Any]:
     transcript = [json.loads(line) for line in
                   FILES["mcp_transcript"].read_text(encoding="utf-8").splitlines()
                   if line.strip()]
+    explain = _load("explain")
     workflow = FILES["workflow"].read_text(encoding="utf-8")
     eval_fresh = _recomputed_eval()
     path_hits = _published_path_hits()
@@ -127,6 +129,12 @@ def build() -> dict[str, Any]:
     drifts = scan.get("Q8_declaration_drift", [])
     hops = prov.get("Q7_hop_audit", [])
     first_stale = (hops[0].get("first_hop_already_stale") or {}) if hops else {}
+    explain_calls = explain.get("calls", [])
+    explain_receipt_ok = all(
+        all((c.get("receipt") or {}).get(k) for k in
+            ("endpoint", "request_sha256", "response_sha256", "latency_ms"))
+        for c in explain_calls
+    )
 
     checks = {
         "eight_real_advisories_loaded": len(advisories) >= 8,
@@ -229,6 +237,16 @@ def build() -> dict[str, Any]:
                 "tracelens_readonly_cypher", None,
             } for r in transcript)
         ),
+        "scan_explain_receipts_grounded": (
+            explain.get("status") == "real-model-receipts"
+            and explain.get("verdict_before_explain")
+            == explain.get("verdict_after_explain") == "BLOCK_MERGE_TEXT"
+            and explain.get("model_cannot_change_verdict") is True
+            and explain.get("model_attempted_override") is False
+            and explain.get("actions_explained") == len(explain_calls)
+            and len(explain_calls) >= 8
+            and explain_receipt_ok
+        ),
         "no_absolute_paths": not path_hits,
         "three_os_ci_matrix": all(os in workflow for os in (
             "ubuntu-latest", "macos-latest", "windows-latest")),
@@ -327,6 +345,12 @@ def build() -> dict[str, Any]:
                 "born_stale_derived": len(reasoning.get("derived_born_stale_answers", [])),
                 "agrees_with_cypher_q8": reasoning.get("checks", {}).get("reasoning_agrees_with_cypher_q8"),
             },
+            "explain": {
+                "calls": len(explain_calls),
+                "status": explain.get("status"),
+                "verdict": explain.get("verdict_after_explain"),
+                "override": explain.get("model_attempted_override"),
+            },
         },
         "counterfactual": {
             "checks": cf.get("checks", {}),
@@ -388,6 +412,9 @@ def to_markdown(doc: dict[str, Any]) -> str:
         "| Q9 收敛簇 / Q10 爆炸半径 advisory | %d / %d |" %
         (m["convergence"]["q9_clusters"], m["convergence"]["q10_advisories"]),
         "| 首个已过期跳点滞后 | %s 天 |" % m["first_stale_hop"]["already_stale_days"],
+        "| AI 主线解释（回执 / 判定 / 越权尝试） | %d · %s / %s / %s |" %
+        (m["explain"]["calls"], m["explain"]["status"],
+         m["explain"]["verdict"], m["explain"]["override"]),
         "| 全量测试 | %d passed |" % m["full_suite_tests_passed"],
         "",
         "本轮复验日志：`%s`" % m["verification_log"],

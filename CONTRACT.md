@@ -44,7 +44,7 @@
 
 ## 7. 变更记录
 
-- 2026-12-05 scan --explain：把模型从 demo 场景挪到依赖主线。默认 scan 仍零模型调用、全离线；--explain 为每条被拦声明写一句基于图证据的解释，判决先算、模型改不了，越权尝试记 model_attempted_override；断网降级为一行 WARNING、判定不变（erify 每轮强制走断网路径核对）。真实回执 8 条在 docs/scan-explain.json；新增 8 条测试，总数 235 → 244（def test_ 167 → 175）。
+- 2026-12-05 scan --explain：把模型从 demo 场景挪到依赖主线。默认 scan 仍零模型调用、全离线；--explain 为每条被拦声明写一句基于图证据的解释，判决先算、模型改不了，越权尝试记 model_attempted_override；断网降级为一行 WARNING、判定不变（verify 每轮强制走断网路径核对）。真实回执 8 条在 docs/scan-explain.json；新增 8 条测试，总数 235 → 244（def test_ 167 → 175）。
 - 2026-12-05 主角变更：从"系统/门禁"改为"多模型并举的决策者"，结局物件改为"仲裁表"；依据 `PRODUCT.md` 主题卡 + `docs/convergence-verdict.json`（Q9 17 簇 / Q10 8 公告 / 22 答案 / 10 来源＝9 模型 + 1 条人工 Stack Overflow 问答）。判定层不删，只降到第 3 屏。
 - 2026-12-05 口径更正：`distinct_models` 曾把 `human:stackoverflow` 计作一个模型，导致"五个模型四版本""十个模型"两处说法可被当场证伪。真实口径是 pillow 5 条答案（4 个模型给出 3 个版本 `9.5.0` / `10.0.0` / `10.0.1`，第 4 个版本 `11.2.1` 来自提问者贴出的安装日志，不是推荐）、全集 22 个答案节点 / 10 个来源（9 模型 + 1 组 Stack Overflow 帖子，5 条），其中 4 条与批量 demo 记录重复，不同上游记录 18 条。全部文案、生成器、视频、在线图页同批改齐；两批盲读（C 8 / D 24，LLM persona 而非真人）用的首屏写的是旧说法，其"机制理解"结论不受影响，已在 `trace-lens/docs/restatement-test.md` 末尾披露。
 - 2026-12-05 审计更正（只改文案，冻结结论交 owner 裁决，见根目录 `AUDIT.md` §4）：作者本机 224 条与公开仓库新克隆 222 条之差，来自 `test_no_absolute_paths` 多扫了两个被 gitignore 的本地草稿；测试改为只扫已发布文件，加上本轮新增 13 条审计回归测试，共 235 条；再加 8 条 scan --explain 测试后为 244 条（def test_ 175 个）。pillow 的 `11.2.1` 出自 Stack Overflow 提问者的安装日志，不是回答。22 条答案中有 4 条是同一上游记录各算两次。93k 评测的 precision / FPR 由构造决定，eval 输出已加 `decision_scope` 说明。

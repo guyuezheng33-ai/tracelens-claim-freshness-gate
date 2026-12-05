@@ -10,6 +10,9 @@ test, including the version of the copy that **lost**.
 - **Who reads:** 8 independent readers per panel, 4 on `qwen-plus` (DashScope) and 4 on `deepseek-chat`
   (DeepSeek), each with a different persona (product judge, graph engineer, non-expert, skeptic, docs,
   investor, student, security). Two bases on purpose: a single base hides base-specific blind spots.
+- **Who these "readers" are:** every reader below is an LLM persona driven by one of the two bases
+  above; **no human blind read has been run yet.** The scores are a copy-regression signal, not a
+  human panel.
 - **What they answer (structured, ≤25 chars each):** *what do you get* · *who uses it* · *which decision does
   it settle* · *why does this need a graph* · *what existing tool does it most look like*.
 - **How it is scored (two verdicts, kept apart):**

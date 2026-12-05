@@ -174,6 +174,12 @@
       },
       "born_stale_derived": 8,
       "agrees_with_cypher_q8": true
+    },
+    "explain": {
+      "calls": 8,
+      "status": "real-model-receipts",
+      "verdict": "BLOCK_MERGE_TEXT",
+      "override": false
     }
   },
   "counterfactual": {
@@ -243,6 +249,7 @@
     "pr_gate_blocked_real_pr": true,
     "multiagent_store_is_shared": true,
     "mcp_transcript_readonly": true,
+    "scan_explain_receipts_grounded": true,
     "no_absolute_paths": true,
     "three_os_ci_matrix": true
   },
