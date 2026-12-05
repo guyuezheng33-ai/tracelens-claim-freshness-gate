@@ -127,8 +127,8 @@
       "pinned": "2.32.4"
     },
     "published_path_hits": [],
-    "full_suite_tests_passed": 244,
-    "verification_log": "logs\\award-verify-20261205T164503.log",
+    "full_suite_tests_passed": 248,
+    "verification_log": "logs\\award-verify-20261205T175553.log",
     "real_cases": {
       "count": 9,
       "nature": "real-agent-text",

@@ -1,4 +1,4 @@
-# Windows-native one-command verification (no Git Bash / make needed).
+﻿# Windows-native one-command verification (no Git Bash / make needed).
 # Mirrors scripts/award-verify.sh step for step and writes the same
 # logs/award-verify-*.log that the evidence pack reads its test count from.
 # After the one-time `pip install -e .[dev]`, every step runs offline from
@@ -26,12 +26,21 @@ Set-Location $TL
 
 $logDir = "$TL\logs"
 New-Item -ItemType Directory -Force -Path $logDir | Out-Null
+# build/ is gitignored, so a fresh clone does not have it; V6 redirects stderr there.
+New-Item -ItemType Directory -Force -Path "$TL\build" | Out-Null
 $log = Join-Path $logDir ("award-verify-" + (Get-Date -Format "yyyyMMddTHHmmss") + ".log")
 
 function Step([string]$Label, [string[]]$PyArgs) {
     Write-Output "=== $Label ==="
-    & $PY @PyArgs
-    if ($LASTEXITCODE -ne 0) { throw "step failed: $Label (exit $LASTEXITCODE)" }
+    # Windows PowerShell 5.1 turns any native stderr line (e.g. a WARNING a step
+    # prints on purpose) into a terminating error under "Stop". Pass/fail is the
+    # exit code, so relax the preference for the native call only.
+    $prev = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    & $PY @PyArgs 2>&1 | ForEach-Object { "$_" }
+    $code = $LASTEXITCODE
+    $ErrorActionPreference = $prev
+    if ($code -ne 0) { throw "step failed: $Label (exit $code)" }
 }
 
 & {
@@ -89,10 +98,15 @@ function Step([string]$Label, [string[]]$PyArgs) {
     # AI on the dependency mainline, checked with the network OFF: --explain must
     # print one WARNING and leave the graph verdict identical. The committed real
     # receipts (8 calls, request/response sha256) live in docs/scan-explain.json.
+    # try/finally: a failing step must not leave the session pointed at the
+    # dead endpoint (that silently broke V6 on the next run in the same shell).
     $prevEndpoint = $env:TRACELENS_LLM_ENDPOINT
     $env:TRACELENS_LLM_ENDPOINT = "http://127.0.0.1:9/openai"
-    Step "[AI/agentic] scan --explain with model unreachable" @("-m","tracelens.scan","--text","$TL/real-traces/scan/pr-answer.txt","--lockfile","$TL/real-traces/scan/requirements.lock","--passport","$TL/real-traces/scan/osv-batch-passport.json","--store","$TL/build/scan-explain.rl","--out","$TL/build/scan-explain-verdict.json","--explain","--explain-out","$TL/build/scan-explain-offline.json")
-    $env:TRACELENS_LLM_ENDPOINT = $prevEndpoint
+    try {
+        Step "[AI/agentic] scan --explain with model unreachable" @("-m","tracelens.scan","--text","$TL/real-traces/scan/pr-answer.txt","--lockfile","$TL/real-traces/scan/requirements.lock","--passport","$TL/real-traces/scan/osv-batch-passport.json","--store","$TL/build/scan-explain.rl","--out","$TL/build/scan-explain-verdict.json","--explain","--explain-out","$TL/build/scan-explain-offline.json")
+    } finally {
+        $env:TRACELENS_LLM_ENDPOINT = $prevEndpoint
+    }
     $offlineExplain = Get-Content "$TL/build/scan-explain-offline.json" -Raw -Encoding utf8 | ConvertFrom-Json
     $scanVerdict = (Get-Content "$TL/docs/scan-verdict.json" -Raw -Encoding utf8 | ConvertFrom-Json).verdict
     if ($offlineExplain.status -ne "unavailable") { throw "scan --explain should degrade offline; got $($offlineExplain.status)" }

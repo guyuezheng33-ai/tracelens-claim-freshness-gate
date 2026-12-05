@@ -28,9 +28,9 @@ The dependency file is clean, but the agent's sentence is born stale: only the g
 | Q9 收敛簇 / Q10 爆炸半径 advisory | 17 / 8 |
 | 首个已过期跳点滞后 | 4421.06 天 |
 | AI 主线解释（回执 / 判定 / 越权尝试） | 8 · real-model-receipts / BLOCK_MERGE_TEXT / False |
-| 全量测试 | 244 passed |
+| 全量测试 | 248 passed |
 
-本轮复验日志：`logs\award-verify-20261205T164503.log`
+本轮复验日志：`logs\award-verify-20261205T175553.log`
 
 ## 反事实
 

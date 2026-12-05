@@ -1,4 +1,4 @@
-# Windows-native one command: rebuild all graph exports and open the explorer.
+﻿# Windows-native one command: rebuild all graph exports and open the explorer.
 param([string]$TraceLensPython)
 $ErrorActionPreference = "Stop"
 $Root = Split-Path $PSScriptRoot -Parent
