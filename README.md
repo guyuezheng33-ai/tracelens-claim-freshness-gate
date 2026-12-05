@@ -4,6 +4,8 @@
 
 **五条答案给出四种版本，全错；四种说法落在同一条受影响区间里。** pillow 那条公告之前，四个模型给出 `9.5.0` / `10.0.1` / `10.0.0`（两个模型撞在同一个版本上），一条人工 Stack Overflow 回答给出 `11.2.1`——四种版本，每一种都在 `13.0.0` 的修复线以下。把答案排成一排，你得到四种意见；把图走一遍，你得到一个刚过期的事实。
 
+![TraceLens graph explorer: 19 nodes, 19 relationships, export self-check PASS](trace-lens/docs/assets/devpost-01-graph.png)
+
 给同时用几个模型干活、又得在评审会上拍板的人：同一个依赖问题问了九个模型，外加一条人工 Stack Overflow 问答，22 条答案落成 17 行 (package, version)、8 条公告，其中只有 2 条被一个以上的模型提到——按版本字符串挑，什么也定不了。TraceLens 沿 Relate 图判定哪些答案在说同一件事、这件事今天还成不成立、该 pin 到哪个版本，最后给你一页能签字的表：事实 / 谁说 / 证据路径 / 决定。表本身在 [`trace-lens/docs/arbitration-sheet.md`](trace-lens/docs/arbitration-sheet.md)，由下面这条命令从图里重建。
 
 盲读测过两轮：56 位陌生读者只看旧首屏 737 字，56/56 说得出"它替谁做了什么决定"，机制读对 82.5%，10% 读成"数票 / 合并模型意见"（更早一版 37.5%）；改成现在这版首屏后再测 32 位，32/32 说得出决定、29/32 读对机制（90.6%）、0/32 读成计票。方法、失败样本与逐轮明细见 [`trace-lens/docs/restatement-test.md`](trace-lens/docs/restatement-test.md)。

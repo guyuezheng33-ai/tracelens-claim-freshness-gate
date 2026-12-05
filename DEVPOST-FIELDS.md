@@ -31,11 +31,11 @@ The fully measured instance is **born-stale dependency versions** — the same f
 **The exact failure it catches:** a project's lockfile pins `requests==2.3.0`, so `pip-audit` / Dependabot / OSV-Scanner all report **clean**. The agent's PR comment still says `requests 2.2.0 is safe to use` — a version that entered a real OSV advisory range in 2014. Every manifest-only scanner is blind to that sentence; the next agent that reads the PR is not.
 
 - **One persisted graph, four stores.** Single scenario (19 nodes / 19 relationships), batch audit (162 / 175), cross-answer convergence (269 / 296), and the full real OSV graph (11,023 / 50,952 / 873 vulnerabilities). The audit graph shares Alias/Ref identity keys with the OSV graph.
-- **Q6 provenance path** is variable-length and data-driven: **111 real paths over 8 declarations, 4–6 hops**, continued through `Advisory → Alias → Ref`. Not a fixed template.
-- **Q7 hop-level time audit** carries a real clock per hop; the first stale hop is 4,421.06 days after publication, while the source document itself predates the advisory by 365 days.
-- **Q8 declaration drift** joins the cited version, the lockfile pin and the advisory timeline, and resolves CVE/PYSEC aliases in the same query.
-- **Q9/Q10** are graph-native aggregates on 22 merged answers from nine models plus one human answer: cross-model convergence (two models independently cite the same born-stale `pillow==10.0.0`) and advisory blast radius (one pillow advisory turns five answers stale at once — four models and one human answer).
-- **Q11 fixpoint rule reasoning.** Four Datalog-style rules (source predates advisory → retrieval after publication → recursive propagation up the span tree → answer born-stale, guarded by the exact cited version) iterate to a **fixpoint: 40 derived facts, 2 iterations**, every fact carrying rule + premises. The derived set is cross-checked against the independent Cypher Q8 computation. Then **R5 solves a minimum set cover** over producer→stale-source paths and **R6 verifies the plan blocks every derived answer**: 8 independent review chains need 8 cuts, but a **shared collector needs one cut to cover all 8 answers**. A per-answer boolean cannot express "fix the collection layer once" — this is constrained optimisation on the graph.
+- **Provenance path (Q6)** is variable-length and data-driven: **111 real paths over 8 declarations, 4–6 hops**, continued through `Advisory → Alias → Ref`. Not a fixed template.
+- **Hop-level time audit (Q7)** carries a real clock per hop; the first stale hop is 4,421.06 days after publication, while the source document itself predates the advisory by 365 days.
+- **Declaration drift (Q8)** joins the cited version, the lockfile pin and the advisory timeline, and resolves CVE/PYSEC aliases in the same query.
+- **Convergence and blast radius (Q9/Q10)** are graph-native aggregates on 22 merged answers from nine models plus one human answer: cross-model convergence (two models independently cite the same born-stale `pillow==10.0.0`) and advisory blast radius (one pillow advisory turns five answers stale at once — four models and one human answer).
+- **Fixpoint rule reasoning (Q11).** Four Datalog-style rules (source predates advisory → retrieval after publication → recursive propagation up the span tree → answer born-stale, guarded by the exact cited version) iterate to a **fixpoint: 40 derived facts, 2 iterations**, every fact carrying rule + premises. The derived set is cross-checked against the independent Cypher Q8 computation. Then **R5 solves a minimum set cover** over producer→stale-source paths and **R6 verifies the plan blocks every derived answer**: 8 independent review chains need 8 cuts, but a **shared collector needs one cut to cover all 8 answers**. A per-answer boolean cannot express "fix the collection layer once" — this is constrained optimisation on the graph.
 
 - 8 real OSV advisories → 8 real model-output declarations → **8 `BLOCK_MERGE_TEXT`**, with the SCA control clean on all 8 pins.
 - 9 real model outputs (6 packages) and 5 real public Stack Overflow cases also blocked.
@@ -64,11 +64,11 @@ The gate runs on a real repository. [Demo PR #1](https://github.com/guyuezheng33
 ## How it uses Relate
 
 - **One persisted graph, four stores.** Single scenario (19 nodes / 19 relationships), batch audit (162 / 175), cross-answer convergence (269 / 296), and the full real OSV graph (11,023 / 50,952 / 873 vulnerabilities). The audit graph shares Alias/Ref identity keys with the OSV graph.
-- **Q6 provenance path** is variable-length and data-driven: **111 real paths over 8 declarations, 4–6 hops**, continued through `Advisory → Alias → Ref`. Not a fixed template.
-- **Q7 hop-level time audit** carries a real clock per hop; the first stale hop is 4,421.06 days after publication, while the source document itself predates the advisory by 365 days.
-- **Q8 declaration drift** joins the cited version, the lockfile pin and the advisory timeline, and resolves CVE/PYSEC aliases in the same query.
-- **Q9/Q10** are graph-native aggregates on 22 merged answers from nine models plus one human answer: cross-model convergence (two models independently cite the same born-stale `pillow==10.0.0`) and advisory blast radius (one pillow advisory turns five answers stale at once — four models and one human answer).
-- **Q11 fixpoint rule reasoning.** Four Datalog-style rules (source predates advisory → retrieval after publication → recursive propagation up the span tree → answer born-stale, guarded by the exact cited version) iterate to a **fixpoint: 40 derived facts, 2 iterations**, every fact carrying rule + premises. The derived set is cross-checked against the independent Cypher Q8 computation. Then **R5 solves a minimum set cover** over producer→stale-source paths and **R6 verifies the plan blocks every derived answer**: 8 independent review chains need 8 cuts, but a **shared collector needs one cut to cover all 8 answers**. A per-answer boolean cannot express "fix the collection layer once" — this is constrained optimisation on the graph.
+- **Provenance path (Q6)** is variable-length and data-driven: **111 real paths over 8 declarations, 4–6 hops**, continued through `Advisory → Alias → Ref`. Not a fixed template.
+- **Hop-level time audit (Q7)** carries a real clock per hop; the first stale hop is 4,421.06 days after publication, while the source document itself predates the advisory by 365 days.
+- **Declaration drift (Q8)** joins the cited version, the lockfile pin and the advisory timeline, and resolves CVE/PYSEC aliases in the same query.
+- **Convergence and blast radius (Q9/Q10)** are graph-native aggregates on 22 merged answers from nine models plus one human answer: cross-model convergence (two models independently cite the same born-stale `pillow==10.0.0`) and advisory blast radius (one pillow advisory turns five answers stale at once — four models and one human answer).
+- **Fixpoint rule reasoning (Q11).** Four Datalog-style rules (source predates advisory → retrieval after publication → recursive propagation up the span tree → answer born-stale, guarded by the exact cited version) iterate to a **fixpoint: 40 derived facts, 2 iterations**, every fact carrying rule + premises. The derived set is cross-checked against the independent Cypher Q8 computation. Then **R5 solves a minimum set cover** over producer→stale-source paths and **R6 verifies the plan blocks every derived answer**: 8 independent review chains need 8 cuts, but a **shared collector needs one cut to cover all 8 answers**. A per-answer boolean cannot express "fix the collection layer once" — this is constrained optimisation on the graph.
 
 ## Setup and run（贴在 Description 末尾或 "Try it out" 说明里）
 
@@ -108,16 +108,19 @@ Required by Official Rules Sections 3 and 4. Stated plainly so judges can verify
 - **No runtime AI call in the gate.** The core path — `scan`, `eval`, graph queries and the explorer — runs offline with no API key and no model call. The guardrail's explanation text and the MCP JSON-RPC transcript are **optional real model-call demonstrations**, not the decision maker: each call carries a receipt with `request_sha256`, `response_sha256`, `latency_ms`, model id and status (`trace-lens/real-traces/guardrail-run.json`, `trace-lens/docs/mcp-transcript.jsonl`). A model may write the explanation; it cannot override a graph rejection (`model_cannot_release_rejected_claim: true`).
 - **Demo video** is built from this run's real artefacts by the committed `demo/make_video.py`: headless captures of the shipped graph explorer and GitHub PR #1, plus frames that print figures read directly from the verdict files. No cloned voice or third-party media is used; the English narration script is in `demo/shotlist.md`.
 
-## Screenshots / assets
+## Screenshots / assets（Devpost 图集，按此顺序上传）
 
-- `trace-lens/docs/scan.svg`（8 包批量 scan：声明→路径→拦截）
-- `trace-lens/docs/graph-explorer.html` 截图（节点属性 + Q6/Q7 路径高亮）
-- `trace-lens/docs/assets/clean-vs-block.png`（同一项目：SCA CLEAN vs TraceLens BLOCK）
-- `trace-lens/docs/assets/q6-path.gif`（真实 Q6 路径逐跳点亮）
-- `trace-lens/docs/assets/devpost-thumbnail.png`（真实数字缩略图）
-- `trace-lens/demo/tracelens-demo.mp4`（110 秒成片）
+五个文件都在仓库里，全部是本轮实跑产出的真实截图，没有示意图：
 
-以上资产由 `python -m tracelens.assets` 与 `python demo/make_video.py` 从已提交的 verdict 文件生成，无示意图。
+1. `trace-lens/docs/assets/devpost-thumbnail.png`（1200×630 缩略图，三个真实计数：27,162 advisory / 93,295 声明 / precision 1.00）
+2. `trace-lens/docs/assets/devpost-01-graph.png`（在线图页首屏：19 节点 19 关系 + 导出自检 PASS）
+3. `trace-lens/docs/assets/devpost-02-pr-block.png`（真实 PR #1：bot 贴出 advisory、别名链与要 pin 的版本）
+4. `trace-lens/docs/assets/devpost-03-one-cut.png`（最小集合覆盖：`repair_size: 1`、`derived_answer_count: 8`）
+5. `trace-lens/docs/assets/clean-vs-block.png`（同一项目：SCA CLEAN vs TraceLens BLOCK）
+
+其他可用素材：`trace-lens/docs/scan.svg`（8 包批量 scan：声明→路径→拦截）、`trace-lens/docs/assets/q6-path.gif`（真实路径逐跳点亮）、`trace-lens/demo/tracelens-demo.mp4`（90 秒成片）。
+
+以上资产由 `python -m tracelens.assets` 与 `python demo/make_video.py` 从已提交的 verdict 文件生成。
 
 ## 提交前自检（官方 Requirements 逐条）
 
@@ -126,5 +129,5 @@ Required by Official Rules Sections 3 and 4. Stated plainly so judges can verify
 - [x] topic `relate`（已加；`relate-neo4j-hackathon` 被 GitHub topic 目录拒绝，官方仅建议非必需）
 - [x] 持久化 Relate store 在仓库里（`trace-lens/real-traces/**/*.rl`，已入仓）
 - [x] 可运行代码，Relate 真的在跑（224 测试 + scan CLI，三 OS CI 全绿）
-- [x] 1–2 分钟演示视频文件（110 秒成片已生成；公开视频链接需本人上传后回填）
+- [x] 1–2 分钟演示视频文件（90 秒成片已生成；公开视频链接需本人上传后回填）
 - [x] AI 使用申报（已写好，上方全文可直接粘贴）
