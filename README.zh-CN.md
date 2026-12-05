@@ -180,4 +180,5 @@ agent 可以通过只读 MCP stdio server 调同一张图（`python -m tracelens
 - `trace-lens/` —— 可运行的 CLI、模块、测试、store 与证据产物。`trace-lens/README.md` 是工程索引。
 - `scripts/award-verify.sh` / `scripts/award-verify.ps1` —— 一键重建 + 验证（POSIX / Windows）；`verify.ps1` 是 Windows 根入口；`scripts/verify.sh` —— 早先的 Q1–Q4 基线。
 - `trace-lens/docs/EVIDENCE.md` —— 程序化证据包；`trace-lens/docs/judging-benchmark.json` —— 有出处的官方规则引文、历届获奖者画像与竞品边界（外部核查档案，不是评分标准）。
-- `trace-lens/demo/shotlist.md` —— 1–2 分钟演示分镜；`trace-lens/docs/graph-explorer.html` —— 离线图浏览器（4 个 store，可交互 OSV 模式）。
+- `trace-lens/demo/shotlist.md` —— 1–2 分钟演示分镜（八场景，逐场标注数据来源）；`trace-lens/docs/graph-explorer.html` —— 离线图浏览器（4 个 store，可交互 OSV 模式）。
+- `action.yml` —— 把 `tracelens.scan` 包成 composite Action，别的仓库一行 `uses:` 就能用；`LICENSE` —— Apache-2.0。

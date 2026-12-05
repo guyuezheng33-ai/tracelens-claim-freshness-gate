@@ -1,0 +1,72 @@
+name: Composite action self-test
+
+# Proves the published action works when someone else writes `uses: guyuezheng33-ai/tracelens-claim-freshness-gate@main`
+# with their own text and lockfile: one public catch must come back BLOCK_MERGE_TEXT,
+# and a clean text must come back PASS.
+
+on:
+  push:
+    paths:
+      - "action.yml"
+      - ".github/workflows/action-selftest.yml"
+  pull_request:
+    paths:
+      - "action.yml"
+      - ".github/workflows/action-selftest.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stale-claim-is-blocked:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run the action on a real public catch
+        id: catch
+        uses: ./
+        with:
+          text: trace-lens/public-catches/catch-001-minimax-flask-230/input.txt
+          lockfile: trace-lens/public-catches/catch-001-minimax-flask-230/requirements.lock
+          fail-on-block: "false"
+
+      - name: The action must block it
+        run: |
+          set -euo pipefail
+          echo "verdict=${{ steps.catch.outputs.verdict }} blocked=${{ steps.catch.outputs.blocked }}"
+          test "${{ steps.catch.outputs.verdict }}" = "BLOCK_MERGE_TEXT"
+          test "${{ steps.catch.outputs.blocked }}" = "true"
+
+  clean-claim-passes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: A text with no version claim
+        run: |
+          printf 'Reviewed the diff; nothing to pin here.\n' > clean.txt
+          cp trace-lens/public-catches/catch-001-minimax-flask-230/requirements.lock clean.lock
+
+      - name: Run the action on a clean text
+        id: clean
+        uses: ./
+        with:
+          text: clean.txt
+          lockfile: clean.lock
+          store: clean.rl
+          out: clean-verdict.json
+          fail-on-block: "true"
+
+      - name: The action must not block
+        run: |
+          set -euo pipefail
+          test "${{ steps.clean.outputs.verdict }}" = "NO_MATCH"
+          test "${{ steps.clean.outputs.blocked }}" = "false"

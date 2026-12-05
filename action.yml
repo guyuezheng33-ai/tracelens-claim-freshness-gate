@@ -1,0 +1,102 @@
+name: TraceLens claim freshness gate
+description: >
+  Block a PR body, plan or agent answer whose version claim is already stale at
+  merge time. Prints the advisory, the alias chain and the version to pin; the
+  verdict comes from a graph walk over the full OSV passport, offline.
+author: guyuezheng33-ai
+branding:
+  icon: shield
+  color: purple
+
+inputs:
+  text:
+    description: File holding the text to scan (PR body, plan, agent answer).
+    required: true
+  lockfile:
+    description: Lockfile whose pins are the control (requirements.lock / poetry.lock style).
+    required: true
+  as-of:
+    description: ISO 8601 clock the claims are judged against. Empty means now.
+    required: false
+    default: ""
+  passport:
+    description: OSV passport JSON. Empty means the packed full PyPI passport in this action.
+    required: false
+    default: ""
+  store:
+    description: Path for the Relate store this run builds (created if missing).
+    required: false
+    default: tracelens-gate.rl
+  out:
+    description: Path for the verdict JSON.
+    required: false
+    default: tracelens-verdict.json
+  fail-on-block:
+    description: Exit non-zero when a born-stale claim is found ("false" to only report).
+    required: false
+    default: "true"
+
+outputs:
+  verdict:
+    description: BLOCK_MERGE_TEXT, PASS or NO_MATCH (the text named no version at all).
+    value: ${{ steps.gate.outputs.verdict }}
+  blocked:
+    description: "true when at least one claim is stale at merge time."
+    value: ${{ steps.gate.outputs.blocked }}
+  merge_actions:
+    description: Number of claims the sheet would reject.
+    value: ${{ steps.gate.outputs.merge_actions }}
+  verdict_file:
+    description: Path of the verdict JSON written by this run.
+    value: ${{ steps.gate.outputs.out }}
+
+runs:
+  using: composite
+  steps:
+    - name: Install TraceLens from this action
+      shell: bash
+      run: python -m pip install --quiet --disable-pip-version-check "$GITHUB_ACTION_PATH/trace-lens"
+
+    - name: Walk the graph and decide
+      id: gate
+      shell: bash
+      env:
+        TL_TEXT: ${{ inputs.text }}
+        TL_LOCK: ${{ inputs.lockfile }}
+        TL_ASOF: ${{ inputs.as-of }}
+        TL_PASSPORT: ${{ inputs.passport }}
+        TL_STORE: ${{ inputs.store }}
+        TL_OUT: ${{ inputs.out }}
+        TL_FAIL: ${{ inputs.fail-on-block }}
+        TL_ACTION: ${{ github.action_path }}
+      run: |
+        set -euo pipefail
+        passport="${TL_PASSPORT:-$TL_ACTION/trace-lens/real-traces/scan/osv-full-passport.json}"
+        args=(--text "$TL_TEXT" --lockfile "$TL_LOCK" --passport "$passport" --store "$TL_STORE" --out "$TL_OUT")
+        if [ -n "$TL_ASOF" ]; then args+=(--as-of "$TL_ASOF"); fi
+        python -m tracelens.scan "${args[@]}" >/dev/null
+        python - "$TL_OUT" "$TL_FAIL" <<'PY'
+        import json, os, sys
+        out, fail = sys.argv[1], sys.argv[2].strip().lower() != "false"
+        v = json.load(open(out, encoding="utf-8"))
+        verdict = v.get("verdict", "UNKNOWN")
+        actions = v.get("merge_actions") or []
+        blocked = verdict == "BLOCK_MERGE_TEXT"
+        if os.environ.get("GITHUB_OUTPUT"):
+            with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+                f.write("verdict=%s\nblocked=%s\nmerge_actions=%d\nout=%s\n"
+                        % (verdict, str(blocked).lower(), len(actions), out))
+        summary = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary:
+            with open(summary, "a", encoding="utf-8") as f:
+                f.write("## TraceLens: %s\n\n" % ("claim blocked" if blocked else "no stale claim found"))
+                if blocked:
+                    f.write("| Reject text | Cited | Pin instead | Advisory |\n|---|---|---|---|\n")
+                    for a in actions:
+                        f.write("| `%s` | `%s` | `%s` | %s |\n" % (
+                            a["reject_text"].replace("|", "\\|"), a["cited_version"],
+                            a["pinned_version"], a["advisory_id"]))
+        print("TraceLens verdict: %s (%d claim(s) to reject)" % (verdict, len(actions)))
+        if blocked and fail:
+            sys.exit(1)
+        PY

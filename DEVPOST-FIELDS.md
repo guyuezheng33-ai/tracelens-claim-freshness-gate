@@ -10,9 +10,22 @@ TraceLens — Five sources, four versions, one advisory
 
 ## Tagline / short description
 
-Four models and one Stack Overflow post named four versions of the same package — all four now inside the same affected range. TraceLens walks a Relate graph to decide which answers describe the same fact, whether that fact still holds, and which version to pin — then hands you one arbitration sheet: fact, who said it, the evidence path, the decision.
+Four models and one Stack Overflow post named four versions of the same package — all four now inside the same affected range. TraceLens walks a Relate graph to decide which answers describe the same fact, whether that fact still holds, and which version to pin — then hands you one arbitration sheet: the fact, who said it, what to pin.
 
 ## Description / About the project
+
+**The one-line version.** Your agent writes `pillow==10.0.0` in a PR comment. The lockfile is clean, Dependabot is green — and the advisory that makes that sentence wrong already exists. TraceLens reads the sentence, walks a Relate graph to the advisory, and decides at merge time: `BLOCK_MERGE_TEXT`, pin `13.0.0`. The model writes the prose. The graph writes the verdict.
+
+**Where the six judging dimensions land** (each row is a file you can open, not a claim):
+
+| Dimension | What it looks like here |
+|---|---|
+| Creativity | The unit being judged is a *sentence*, not a manifest. A package is "clean" and the sentence about it is illegal — that gap is the whole idea, and a manifest scanner cannot see it by construction (`docs/scan-verdict.json` → `sca_control`). |
+| Usefulness | It runs on a real public model output and blocks it: `flask 2.3.0` from PinTrace line 146, written 559 days after its advisory published (`public-catches/catch-001-minimax-flask-230/`). Same command on your own text: `python -m tracelens.scan --text <file> --lockfile <lock>`. |
+| Completeness | Graph build → provenance path → hop-level clock → drift → convergence → fixpoint rules → minimum set cover → gate → PR bot → MCP server → this run's evidence pack: **28 checks PASS, 259 tests**, all offline. |
+| Clarity | One page out: the fact, who said it, what to pin, and the path that proves it (`docs/arbitration-sheet.md`). One command to rebuild every number on screen (`.\verify.ps1`); the demo video's figures are read from those files at render time. |
+| Connected context | Five sources (4 models + 1 Stack Overflow install log), one advisory, 22 answers → 17 rows → 8 facts; 11k-node OSV graph with Alias/Ref identity shared across four stores; **111 real 4–6 hop provenance paths**. |
+| AI & agentic use | The model is inside the loop and bounded: `scan --explain` (8 real receipted calls), a real MCP agent loop (5 rounds / 15 OTLP spans, proposes `13.0.0`, gate accepts), and tests that force it to try to release a blocked claim and fail (`gate_decides: true`, `model_can_override: false`). |
 
 ### Inspiration
 
@@ -125,7 +138,7 @@ python -m venv .venv && .venv/Scripts/python -m pip install -e ".[dev]"   # POSI
 
 ## Demo video
 
-视频文件已生成：`trace-lens/demo/tracelens-demo.mp4`（120 秒 / 8 帧，1600×900，H.264，**无音轨**，由 `python demo/make_video.py` 从本轮真实产物重建：四个模型输出 + 一个 SO 提问、四个版本 → 同一受影响区间 → 22/17/8 收敛 → 仲裁表 → 公开命中 → 模型写解释、图写判决 → 模型提案、闸门裁决（15 spans） → 一条命令）。
+视频文件已生成：`trace-lens/demo/tracelens-demo.mp4`（**120 秒 / 3000 帧 / 25 fps / 1600×900 / H.264，无音轨**）。八个场景由 `python demo/make_video.py` 逐帧渲染，每个数字在渲染时从已提交的判定文件读出（不手写、不改图）：① 五个来源 → 四个版本，全部 `stale at merge`；② 四个版本落在同一受影响区间，修复版本 13.0.0 在区间外；③ 22 条答案 → 17 行 → 8 条公告，只有 2 条被一个以上模型提到；④ 一张仲裁表（事实 / 钉到哪个版本 / 公告 / 几个模型 / 几条答案），多模型行高亮；⑤ 公开命中 catch-001（flask 2.3.0，公告发布后 559 天才写下，`BLOCK_MERGE_TEXT`）；⑥ `scan --explain` 的 8 份真实模型回执（含端点把 `gpt-oss-20b` 换成 `gpt-6-luna-classic` 的如实记录）；⑦ 5 轮 / 15 span 的 OTLP 瀑布，按纳秒起止真实绘制，模型提议 13.0.0、闸门接受；⑧ 一条命令离线重建全部数字（259 tests）。
 上传 YouTube/Vimeo 后把公开链接粘贴到这里，同时写回 `SUBMISSION.md` 与 `owner_work.json` 的 `demo_video.evidence`。英文逐字口播稿在 `trace-lens/demo/shotlist.md`。成片含全部关键画面和屏幕文字，但没有声音。
 
 ## GitHub URL
@@ -144,7 +157,7 @@ Required by Official Rules Sections 3 and 4. Stated plainly so judges can verify
 - **The model outputs analysed by TraceLens are research data, not generated submission content.** They are captured verbatim from public sources (PinTrace `direct_dependencies.jsonl` and Stack Overflow) and are the *input* the tool audits. Each is attributed to its source package/model in `trace-lens/real-cases/` and `trace-lens/public-catches/`.
 - **Licensing.** Third-party data: OSV advisories and PinTrace outputs are used under their public availability; the full list of upstream URLs is in each case's `source.json`. Relate and its platform package are Apache-2.0. No paid image, video or music assets are used.
 - **No runtime AI call in the gate.** **The default path makes no AI call**: `scan`, `eval`, graph queries and the explorer run offline with no API key and no model call, and a test fails if `scan` calls a model without `--explain`. With `--explain`, explanation text is a **real model call** on the dependency mainline (public endpoint; receipt with `request_sha256`, `response_sha256`, `latency_ms`, model id and status): 8 receipts for 8 blocked declarations in `trace-lens/docs/scan-explain.json`. The verdict is computed before the call, so the model cannot change it; offline the flag prints one WARNING and the verdict is unchanged (checked on every `verify` run). The MCP JSON-RPC transcript (`trace-lens/docs/mcp-transcript.jsonl`) is a scripted client calling the real read-only server; no model drives it. A model may write the explanation; it cannot override a graph rejection (`model_cannot_release_rejected_claim: true`).
-- **Demo video** is built from this run's real artefacts by the committed `demo/make_video.py`: headless captures of the shipped graph explorer and GitHub PR #1, plus frames that print figures read directly from the verdict files. No cloned voice or third-party media is used; the English narration script is in `demo/shotlist.md` and the matching caption track in `demo/voiceover.srt`.
+- **Demo video** is generated by the committed `demo/make_video.py`: every frame is drawn at render time from committed verdict files (`docs/convergence-verdict.json`, `docs/arbitration-sheet.md` source, `docs/scan-explain.json`, `docs/agent-loop.otlp.json`, `public-catches/.../scan-verdict.json`) and this run's `verify` log, so no figure on screen is typed by hand. No screen recording, no stock footage, no cloned voice, no third-party media; the narration script is in `demo/shotlist.md` and the matching caption track in `demo/voiceover.srt`. The agent-loop waterfall is drawn from the exported OTLP span timestamps, not from a layout sketch.
 
 ## Screenshots / assets（Devpost 图集，按此顺序上传）
 

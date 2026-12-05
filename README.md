@@ -126,6 +126,20 @@ python -m tracelens.graphexplorer --graph docs/graph-convergence.json \
 # or in one step: make graph (POSIX) / .\scripts\graph.ps1 (Windows)
 ```
 
+## Use it in your own CI (one step, no fork)
+
+The repo root is a composite GitHub Action, so the gate is a step rather than a repo to fork:
+
+```yaml
+- uses: guyuezheng33-ai/tracelens-claim-freshness-gate@main
+  with:
+    text: pr-body.txt                 # any text carrying version claims
+    lockfile: requirements.lock       # the pins are the control
+  # outputs: verdict (BLOCK_MERGE_TEXT | PASS | NO_MATCH), blocked, merge_actions
+```
+
+A born-stale claim fails the job and writes the advisory, the alias chain and the version to pin into the job summary. `.github/workflows/action-selftest.yml` runs this action twice on every change to it — once on a real public catch (must block), once on a clean text (must not) — so the reusable path is tested on CI, not asserted here.
+
 ## Setup and run
 
 ```bash
@@ -186,4 +200,5 @@ Public-data passports (each records source URL, sha256 and `nature`): `real-trac
 - `trace-lens/` — runnable CLI, modules, tests, stores and evidence artefacts. `trace-lens/README.md` is the engineering index.
 - `scripts/award-verify.sh` / `scripts/award-verify.ps1` — one-command rebuild + verification (POSIX / Windows); `verify.ps1` is the Windows root entry; `scripts/verify.sh` — earlier Q1–Q4 baseline.
 - `trace-lens/docs/EVIDENCE.md` — programmatic evidence pack; `trace-lens/docs/judging-benchmark.json` — sourced official-rule quotes, historical winner profiles and competitor boundary (an external-verification archive, not a scoring standard).
-- `trace-lens/demo/shotlist.md` — 1–2 minute demo storyboard; `trace-lens/docs/graph-explorer.html` — offline graph browser (4 stores, interactive OSV mode).
+- `trace-lens/demo/shotlist.md` — 1–2 minute demo storyboard (eight scenes, per-scene data sources); `trace-lens/docs/graph-explorer.html` — offline graph browser (4 stores, interactive OSV mode).
+- `action.yml` — composite Action wrapping `tracelens.scan` for other repositories; `LICENSE` — Apache-2.0.

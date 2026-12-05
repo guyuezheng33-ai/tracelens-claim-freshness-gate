@@ -7,6 +7,7 @@ name = "tracelens"
 version = "0.1.0"
 description = "Born-stale dependency declaration gate over a connected graph"
 readme = "README.md"
+license = { text = "Apache-2.0" }
 requires-python = ">=3.10"
 dependencies = ["relate-db==1.2.0"]
 
