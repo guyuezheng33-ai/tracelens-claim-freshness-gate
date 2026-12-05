@@ -5,7 +5,7 @@
 
 | 帧 | 时间 | 画面来源 | 屏幕上必须可读 |
 |---|---|---|---|
-| 1 | 0:00–0:10 | `convergence-verdict.json` Q10 pillow + `graph-convergence.json` CITES 边 | 五个模型名、四个版本、五行 `stale` |
+| 1 | 0:00–0:10 | `convergence-verdict.json` Q10 pillow + `graph-convergence.json` CITES 边 | 五个答案来源（4 模型 + 1 人工）、四个版本、五行 `stale` |
 | 2 | 0:10–0:25 | Q10 `fixed` / `published` / `versions` | `GHSA-22hg-r758-rrw9`、四个版本框、`the fix 13.0.0` |
 | 3 | 0:25–0:45 | Q10 / Q9 计数 | `22 answers`、`17 clusters`、`8 advisories`、`only 2 of 8 … more than one model` |
 | 4 | 0:45–1:05 | Q10 全表 | 8 行 fact / pin / advisory / models / answers |
@@ -14,8 +14,8 @@
 
 ## 口播（英文逐字，中文对照）
 
-**帧 1** — "Five models asked about pillow. Four different versions: 9.5.0, 10.0.0, 10.0.1, 11.2.1. Every one of them wrong."
-／五个模型被问到同一个 pillow 依赖：给出四种版本，每一种都错。
+**帧 1** — "Five answers about pillow — four models and one human. Four different versions: 9.5.0, 10.0.0, 10.0.1, 11.2.1. Every one of them wrong."
+／同一个 pillow 依赖，四个模型加一条人工回答：给出四种版本，每一种都错。
 
 **帧 2** — "All four sit inside the same affected range. The fix is 13.0.0, published 2026-10-21. Four opinions, one range."
 ／四种说法全落在同一条受影响区间里，修复版本 13.0.0。四种意见，一条区间。

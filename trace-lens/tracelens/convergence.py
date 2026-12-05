@@ -240,14 +240,16 @@ def render_sheet(doc: dict) -> str:
     lines = [
         "# TraceLens — arbitration sheet",
         "",
-        "Same dependency question asked of %d models: **%d answers → %d advisories → %d (package, version) rows**."
-        % (len(models), int(g.get("answers") or 0), len(radii), len(clusters)),
+        "Same dependency question asked of %d sources (%d models + %d human answer): **%d answers → %d advisories → %d (package, version) rows**."
+        % (len(models), len([m for m in models if not str(m).startswith("human:")]),
+           len([m for m in models if str(m).startswith("human:")]),
+           int(g.get("answers") or 0), len(radii), len(clusters)),
         "",
         "Reproduce: `python -m tracelens.convergence --sheet docs/arbitration-sheet.md`",
         "",
         "## 1. One advisory, many mouths (the fact is the advisory, not the version)",
         "",
-        "| # | Advisory | Package | Pin to | Published | Models | Answers | Versions cited |",
+        "| # | Advisory | Package | Pin to | Published | Sources | Answers | Versions cited |",
         "|---|---|---|---|---|---|---|---|",
     ]
     for i, b in enumerate(radii, 1):
@@ -278,7 +280,7 @@ def render_sheet(doc: dict) -> str:
         "",
         "## How to read this",
         "",
-        "- The unit of agreement is the **advisory**, not the version string: five models can each pick a different version and still be wrong about the same fact.",
+        "- The unit of agreement is the **advisory**, not the version string: four models and one human answer can each pick a different version and still be wrong about the same fact.",
         "- %d of %d advisories were cited by more than one model; %d of %d (package, version) rows were. Version-level agreement is rare — that is why a vote over version strings settles nothing."
         % (multi_adv, len(radii), multi_row, len(clusters)),
         "- The **Pin to** column is the advisory's own `fixed` version, read back from the graph, not typed in.",

@@ -1,12 +1,12 @@
 # TraceLens — arbitration sheet
 
-Same dependency question asked of 10 models: **22 answers → 8 advisories → 17 (package, version) rows**.
+Same dependency question asked of 10 sources (9 models + 1 human answer): **22 answers → 8 advisories → 17 (package, version) rows**.
 
 Reproduce: `python -m tracelens.convergence --sheet docs/arbitration-sheet.md`
 
 ## 1. One advisory, many mouths (the fact is the advisory, not the version)
 
-| # | Advisory | Package | Pin to | Published | Models | Answers | Versions cited |
+| # | Advisory | Package | Pin to | Published | Sources | Answers | Versions cited |
 |---|---|---|---|---|---|---|---|
 | 1 | `GHSA-4grg-w6v8-c28g` | flask | `3.1.1` | 2025-05-13 | 4 | 7 | `3.0.3`, `2.3.3`, `2.2.2`, `2.2.5`, `2.3.2`, `2.0.1`, `1.1.2` |
 | 2 | `GHSA-22hg-r758-rrw9` | pillow | `13.0.0` | 2026-10-21 | 5 | 5 | `9.5.0`, `10.0.1`, `10.0.0`, `11.2.1` |
@@ -41,7 +41,7 @@ Reproduce: `python -m tracelens.convergence --sheet docs/arbitration-sheet.md`
 
 ## How to read this
 
-- The unit of agreement is the **advisory**, not the version string: five models can each pick a different version and still be wrong about the same fact.
+- The unit of agreement is the **advisory**, not the version string: four models and one human answer can each pick a different version and still be wrong about the same fact.
 - 2 of 8 advisories were cited by more than one model; 1 of 17 (package, version) rows were. Version-level agreement is rare — that is why a vote over version strings settles nothing.
 - The **Pin to** column is the advisory's own `fixed` version, read back from the graph, not typed in.
 - Every advisory id above resolves to a public OSV record; `docs/convergence-verdict.json` holds the node ids behind each row.

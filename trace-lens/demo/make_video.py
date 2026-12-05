@@ -47,7 +47,7 @@ def new_frame(title: str, subtitle: str) -> tuple[Image.Image, ImageDraw.ImageDr
     d.text((56, 34), title, font=font(38), fill=FG)
     d.text((56, 88), subtitle, font=font(22), fill=MUTED)
     d.line((56, 126, W - 56, 126), fill=(45, 55, 68), width=2)
-    d.text((56, H - 58), "TraceLens  |  one fact, ten models  |  every figure from this run",
+    d.text((56, H - 58), "TraceLens  |  one fact, ten sources  |  every figure from this run",
            font=font(18), fill=MUTED)
     return img, d
 
@@ -89,7 +89,8 @@ def pillow_rows(conv: dict, graph: dict) -> list[tuple[str, str]]:
     rows = []
     for answer, model in zip(entry["answers"], entry["models"], strict=True):
         claim = "claim:" + answer.replace("-answer-", "-claim-")
-        rows.append((model, pv_by_claim.get(claim, "?")))
+        label = "human (Stack Overflow)" if str(model).startswith("human:") else model
+        rows.append((label, pv_by_claim.get(claim, "?")))
     return rows
 
 
@@ -108,8 +109,8 @@ def main() -> None:
     shutil.rmtree(FRAMES, ignore_errors=True)
     rows = pillow_rows(conv, graph)
 
-    # 0:00-0:10 - five models, four versions, every one wrong.
-    img, d = new_frame("Five models. Four versions. Every one of them wrong.",
+    # 0:00-0:10 - five answers, four versions, every one wrong.
+    img, d = new_frame("Five answers. Four versions. Every one of them wrong.",
                        "pillow %s - five answers, one advisory, zero correct versions"
                        % pillow["advisory_id"])
     for i, (model, version) in enumerate(rows):
@@ -137,7 +138,7 @@ def main() -> None:
         d.rounded_rectangle((x, chip_y, x + chip_w, chip_y + chip_h), radius=10,
                             fill=(74, 32, 36), outline=(180, 70, 70), width=2)
         d.text((x + 22, chip_y + 30), v, font=font(34, mono=True), fill=FG)
-    d.text((box_l, chip_y + chip_h + 40), "five answers, five models, four versions - all inside",
+    d.text((box_l, chip_y + chip_h + 40), "five answers: four models + one human, four versions - all inside",
            font=font(24), fill=MUTED)
     fix_x = 1300
     d.line((box_r + 60, chip_y + chip_h // 2, fix_x - 20, chip_y + chip_h // 2),
@@ -161,7 +162,7 @@ def main() -> None:
             d.rounded_rectangle((x, y, x + size, y + size), radius=4, fill=fill)
     dots(120, 250, n_answers, 6, 46, 12, ACCENT)
     d.text((120, 200), "%d answers" % n_answers, font=font(26), fill=FG)
-    d.text((120, 470), "10 models, one question per package", font=font(20), fill=MUTED)
+    d.text((120, 470), "9 models + 1 human, one question per package", font=font(20), fill=MUTED)
     dots(640, 250, len(q9), 6, 46, 12, (150, 110, 220))
     d.text((640, 200), "%d clusters" % len(q9), font=font(26), fill=FG)
     d.text((640, 470), "same package + version + advisory", font=font(20), fill=MUTED)

@@ -71,6 +71,8 @@ Harness: `restate_test.py` (evaluation side, not shipped) — `python restate_te
 2. 剩下 3 条不是误读成投票，而是停在"工具层"：例如"一个能生成仲裁表格的命令行工具"——它说得出决定、说不出图为什么必需。这是可接受的残余，不再靠首屏继续压。
 3. 样本量仍是 32，不是统计显著；数字只用来证明方向，不做精确比例声明。两批原始 `results.json` 存在评测侧工作目录（`state/relate-hackathon/restate-C/`、`restate-D/`，不进仓库），可由 `restate_test.py` 复跑。
 
+**口径更正（2026-12-05，事实核对后）**：这两批盲读用的首屏写的是"五个模型"，但数据里第 5 个来源其实是 1 条人工 Stack Overflow 问答（`human:stackoverflow`，节点前缀 `ans:stackexchange-*`），`distinct_models` 把它计作 1 个"模型"，于是"五个模型"多算了一个。真实口径是 **五条答案 / 四个模型 + 一条人工回答 / 22 条答案来自 9 个模型 + 1 条人工回答**。现行文案已按此改写；上述 a) 与"计票误读"结论不受影响——被测的是机制理解，不是模型计数——但"五个模型"这个说法本身不再使用。
+
 ## Raw panels
 
 | Panel | Copy | card | mechanism | vote misread |

@@ -60,7 +60,9 @@ def main() -> int:
     n_advisories = len(conv["Q10_blast_radius"])
     n_clusters = len(conv["Q9_convergence"])
     n_answers = sum(a["n_answers"] for a in conv["Q10_blast_radius"])
-    models = {m for a in conv["Q10_blast_radius"] for m in a["models"]}
+    sources = {m for a in conv["Q10_blast_radius"] for m in a["models"]}
+    models = {m for m in sources if not str(m).startswith("human:")}
+    humans = sources - models
     multi = [a for a in conv["Q10_blast_radius"] if a["n_models"] > 1]
     n_paths = len(scan["Q6_provenance"])
     n_decl = scan["declarations_found"]
@@ -68,10 +70,10 @@ def main() -> int:
     pairs = sorted({(a["package"], v) for a in conv["Q10_blast_radius"] for v in a["versions"]})
 
     print("TraceLens - arbitration sheet, replayed offline from committed JSON")
-    print("%d answers / %d models -> %d clusters -> %d advisories -> %d (package, version) rows"
-          % (n_answers, len(models), n_clusters, n_advisories, len(pairs)))
+    print("%d answers / %d sources (%d models + %d human) -> %d clusters -> %d advisories -> %d (package, version) rows"
+          % (n_answers, len(sources), len(models), len(humans), n_clusters, n_advisories, len(pairs)))
     print()
-    print("| # | Package | Pin to | Published | Models | Answers | Versions cited | Advisory |")
+    print("| # | Package | Pin to | Published | Sources | Answers | Versions cited | Advisory |")
     print("|---|---|---|---|---|---|---|---|")
     for i, r in enumerate(sheet, 1):
         print("| %d | %s | `%s` | %s | %d | %d | %s | `%s` |"
@@ -79,7 +81,7 @@ def main() -> int:
                  "`" + "`, `".join(r["versions"]) + "`", r["advisory"]))
     print()
     print("Where each number comes from")
-    print("  %-28s %s" % ("%d answers / %d models" % (n_answers, len(models)),
+    print("  %-28s %s" % ("%d answers / %d sources" % (n_answers, len(sources)),
                          "convergence-verdict.json  Q10_blast_radius[*].n_answers/.models"))
     print("  %-28s %s" % ("%d clusters" % n_clusters, "convergence-verdict.json  Q9_convergence"))
     print("  %-28s %s" % ("%d advisories" % n_advisories,

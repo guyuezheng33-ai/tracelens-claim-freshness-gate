@@ -6,17 +6,17 @@
 
 ## Title
 
-TraceLens — Ten models, one fact
+TraceLens — Five answers, four versions, one fact
 
 ## Tagline / short description
 
-Five models, four versions, every one of them wrong — and all four inside the same affected range. TraceLens walks a Relate graph to decide which answers describe the same fact, whether that fact still holds, and which version to pin — then hands you one arbitration sheet: fact, who said it, the evidence path, the decision.
+Five answers, four versions, every one of them wrong — and all four inside the same affected range. TraceLens walks a Relate graph to decide which answers describe the same fact, whether that fact still holds, and which version to pin — then hands you one arbitration sheet: fact, who said it, the evidence path, the decision.
 
 ## Description / About the project
 
-TraceLens turns a pile of model answers into one page you can act on. Before one pillow advisory landed, five models recommended four different versions — 9.5.0 / 10.0.0 / 10.0.1 / 11.2.1 — and every one of them sat inside the same affected range. In the measured set the 22 answers from 10 models resolve to 17 (package, version) rows over 8 real advisories, and that single pillow advisory invalidates 5 answers from 5 different models at the same instant.
+TraceLens turns a pile of model answers into one page you can act on. Before one pillow advisory landed, four models and one Stack Overflow answer returned four different versions — 9.5.0 / 10.0.0 / 10.0.1 / 11.2.1 — and every one of them sat inside the same affected range. In the measured set the 22 answers from nine models plus one human answer resolve to 17 (package, version) rows over 8 real advisories, and that single pillow advisory invalidates five answers at the same instant — four models and one human.
 
-Ten models, twenty-two answers, eight facts. The versions disagree; the advisory does not. Count the answers and you get four opinions; walk the graph and you get one fact that just expired - the agreement lives at the advisory, not at the version string, which is why the sheet has to come from a graph walk.
+Nine models plus one human, twenty-two answers, eight facts. The versions disagree; the advisory does not. Count the answers and you get four opinions; walk the graph and you get one fact that just expired - the agreement lives at the advisory, not at the version string, which is why the sheet has to come from a graph walk.
 
 A per-answer boolean gives you eight separate verdicts; the graph gives you one cut that covers all eight. R5 solves a minimum set cover over the producer-to-stale-source paths of the eight real review chains: eight independent chains need eight cuts, the shared collector needs one. Reproduce it with `python scripts/relate-vs-boolean.py` (per-answer cuts: 8 / shared-collector cuts: 1), with or without `relate` installed. A no-Python path reads the same numbers: `python scripts/replay.py` uses the standard library only.
 
@@ -34,7 +34,7 @@ The fully measured instance is **born-stale dependency versions** — the same f
 - **Q6 provenance path** is variable-length and data-driven: **111 real paths over 8 declarations, 4–6 hops**, continued through `Advisory → Alias → Ref`. Not a fixed template.
 - **Q7 hop-level time audit** carries a real clock per hop; the first stale hop is 4,421.06 days after publication, while the source document itself predates the advisory by 365 days.
 - **Q8 declaration drift** joins the cited version, the lockfile pin and the advisory timeline, and resolves CVE/PYSEC aliases in the same query.
-- **Q9/Q10** are graph-native aggregates on 22 merged answers from 10 models: cross-model convergence (three models independently cite the same born-stale `requests==2.2.0`) and advisory blast radius (one pillow advisory turns 5 answers from 5 models stale at once).
+- **Q9/Q10** are graph-native aggregates on 22 merged answers from nine models plus one human answer: cross-model convergence (two models independently cite the same born-stale `pillow==10.0.0`) and advisory blast radius (one pillow advisory turns five answers stale at once — four models and one human answer).
 - **Q11 fixpoint rule reasoning.** Four Datalog-style rules (source predates advisory → retrieval after publication → recursive propagation up the span tree → answer born-stale, guarded by the exact cited version) iterate to a **fixpoint: 40 derived facts, 2 iterations**, every fact carrying rule + premises. The derived set is cross-checked against the independent Cypher Q8 computation. Then **R5 solves a minimum set cover** over producer→stale-source paths and **R6 verifies the plan blocks every derived answer**: 8 independent review chains need 8 cuts, but a **shared collector needs one cut to cover all 8 answers**. A per-answer boolean cannot express "fix the collection layer once" — this is constrained optimisation on the graph.
 
 - 8 real OSV advisories → 8 real model-output declarations → **8 `BLOCK_MERGE_TEXT`**, with the SCA control clean on all 8 pins.
@@ -67,7 +67,7 @@ The gate runs on a real repository. [Demo PR #1](https://github.com/guyuezheng33
 - **Q6 provenance path** is variable-length and data-driven: **111 real paths over 8 declarations, 4–6 hops**, continued through `Advisory → Alias → Ref`. Not a fixed template.
 - **Q7 hop-level time audit** carries a real clock per hop; the first stale hop is 4,421.06 days after publication, while the source document itself predates the advisory by 365 days.
 - **Q8 declaration drift** joins the cited version, the lockfile pin and the advisory timeline, and resolves CVE/PYSEC aliases in the same query.
-- **Q9/Q10** are graph-native aggregates on 22 merged answers from 10 models: cross-model convergence (three models independently cite the same born-stale `requests==2.2.0`) and advisory blast radius (one pillow advisory turns 5 answers from 5 models stale at once).
+- **Q9/Q10** are graph-native aggregates on 22 merged answers from nine models plus one human answer: cross-model convergence (two models independently cite the same born-stale `pillow==10.0.0`) and advisory blast radius (one pillow advisory turns five answers stale at once — four models and one human answer).
 - **Q11 fixpoint rule reasoning.** Four Datalog-style rules (source predates advisory → retrieval after publication → recursive propagation up the span tree → answer born-stale, guarded by the exact cited version) iterate to a **fixpoint: 40 derived facts, 2 iterations**, every fact carrying rule + premises. The derived set is cross-checked against the independent Cypher Q8 computation. Then **R5 solves a minimum set cover** over producer→stale-source paths and **R6 verifies the plan blocks every derived answer**: 8 independent review chains need 8 cuts, but a **shared collector needs one cut to cover all 8 answers**. A per-answer boolean cannot express "fix the collection layer once" — this is constrained optimisation on the graph.
 
 ## Setup and run（贴在 Description 末尾或 "Try it out" 说明里）

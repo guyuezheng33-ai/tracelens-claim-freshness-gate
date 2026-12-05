@@ -26,7 +26,7 @@ def run(script: Path, *args: str, isolate: bool = False) -> subprocess.Completed
 def test_replay_reads_committed_json_without_site_packages() -> None:
     done = run(REPLAY, "--assert-rows", "17", "--assert-advisories", "8", isolate=True)
     assert done.returncode == 0, done.stderr
-    assert "22 answers / 10 models" in done.stdout
+    assert "22 answers / 10 sources (9 models + 1 human)" in done.stdout
     assert "8 advisories" in done.stdout
     assert "17 (package, version) rows" in done.stdout
     assert "convergence-verdict.json" in done.stdout and "scan-verdict.json" in done.stdout
@@ -36,10 +36,15 @@ def test_replay_reads_committed_json_without_site_packages() -> None:
 def test_replay_numbers_match_the_verdict_files() -> None:
     conv = json.loads((TRACE / "docs" / "convergence-verdict.json").read_text(encoding="utf-8"))
     expected_answers = sum(a["n_answers"] for a in conv["Q10_blast_radius"])
-    expected_models = len({m for a in conv["Q10_blast_radius"] for m in a["models"]})
+    sources = {m for a in conv["Q10_blast_radius"] for m in a["models"]}
+    expected_models = len([m for m in sources if not str(m).startswith("human:")])
+    expected_humans = len(sources) - expected_models
     done = run(REPLAY, isolate=True)
     assert done.returncode == 0, done.stderr
-    assert "%d answers / %d models" % (expected_answers, expected_models) in done.stdout
+    assert ("%d answers / %d sources (%d models + %d human)"
+            % (expected_answers, len(sources), expected_models, expected_humans)) in done.stdout
+    # A human answer is a source, not a model: the two counts must not be conflated.
+    assert expected_humans == 1 and expected_models == 9
 
 
 def test_replay_fails_loudly_on_a_wrong_assertion() -> None:

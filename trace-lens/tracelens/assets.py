@@ -77,7 +77,7 @@ def devpost_thumb(data: dict[str, Any], out: Path) -> None:
     im, d = canvas(1200, 630, "#0b1220")
     d.rectangle([0, 0, 1200, 10], fill=CYAN)
     d.text((64, 70), "TraceLens", font=font(64, True), fill=WHITE)
-    d.text((64, 155), "Born-stale claims, blocked on a graph", font=font(30), fill=CYAN)
+    d.text((64, 155), "Five answers, four versions, every one of them wrong", font=font(30), fill=CYAN)
     boxes = [(64, "REAL OSV", f"{data['adv']:,}"),
              (430, "DECLARATIONS", f"{data['rows']:,}"),
              (796, "PRECISION", f"{data['precision']:.2f}")]
