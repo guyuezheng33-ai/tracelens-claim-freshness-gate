@@ -52,12 +52,18 @@ jobs:
           with open("build/comment.md", "w", encoding="utf-8") as f:
               f.write("\n".join(lines))
           PY
-      - name: Post gate comment
+      - name: Post gate comment (idempotent: skip duplicates)
         run: |
-          if [ "$(cat build/blocked.txt)" = "1" ]; then
-            gh pr comment "${{ github.event.pull_request.number }}" --body-file build/comment.md
-          else
+          if [ "$(cat build/blocked.txt)" != "1" ]; then
             echo "No born-stale claim detected; no comment posted."
+            exit 0
+          fi
+          reject_line=$(grep -F "Reject text:" build/comment.md | head -1)
+          existing=$(gh api repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/comments --jq '.[].body')
+          if printf '%s' "$existing" | grep -qF "$reject_line"; then
+            echo "An existing TraceLens comment already covers this claim; skipping duplicate."
+          else
+            gh pr comment "${{ github.event.pull_request.number }}" --body-file build/comment.md
           fi
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
