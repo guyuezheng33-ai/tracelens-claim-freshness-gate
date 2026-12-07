@@ -6,6 +6,15 @@
 
 **六十秒，三个链接。** [在浏览器里走 11k 节点的 OSV 图](https://guyuezheng33-ai.github.io/tracelens-claim-freshness-gate/) · [看 bot 拦下一个真实 PR](https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/pull/1) · [看两分钟演示](trace-lens/demo/tracelens-demo.mp4)。下面每一个数字都能用仓库里的数据离线复跑。
 
+### 评委六十秒走法
+
+| 时间 | 打开什么 | 看到什么 |
+|---|---|---|
+| 0–10 秒 | [在线图浏览器](https://guyuezheng33-ai.github.io/tracelens-claim-freshness-gate/) | 11k 节点 OSV 图 + 19 / 162 / 269 节点三张审计 store；点任意节点看存下的属性和边 |
+| 10–25 秒 | [真实 PR #1](https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/pull/1) | bot 拦截一条过期声明：公告、别名链、该钉的版本 |
+| 25–45 秒 | [两分钟演示](trace-lens/demo/tracelens-demo.mp4) | 八个场景；屏幕上每个数字都是渲染时从已提交判定文件读出，没有手写 |
+| 45–60 秒 | 下面的指标表 | 259 测试、28 项证据检查、93,295 行评测、带哈希回执的模型调用、一条 OTLP agent trace |
+
 **四个模型加一条 Stack Overflow 帖子，说出同一个包的四个版本；一条公告把它们全盖住了。** 给出 `9.5.0` / `10.0.1` / `10.0.0` 的四条模型输出来自随 arXiv 2605.06279（2026 年 5 月）发布的 PinTrace 快照，两个模型撞在同一个版本上；一个 Stack Overflow 提问者贴出的安装日志里是 `11.2.1`。pillow 那条公告在 2026-10-21 公开，晚于这个快照。**这四条写下时都还没错——公告当时不存在。** 等这些文本走到合并那一步，四种版本全都落在受影响区间里，修复线是 `13.0.0`。把答案排成一排，你得到四种意见；把图走一遍，你得到一条在传递途中过期的事实。
 
 ![TraceLens 图浏览器：19 节点、19 关系、导出自检 PASS](trace-lens/docs/assets/devpost-01-graph.png)
