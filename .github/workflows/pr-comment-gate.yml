@@ -52,7 +52,7 @@ jobs:
           with open("build/comment.md", "w", encoding="utf-8") as f:
               f.write("\n".join(lines))
           PY
-      - name: Post gate comment (idempotent: skip duplicates)
+      - name: "Post gate comment (idempotent: skip duplicates)"
         run: |
           if [ "$(cat build/blocked.txt)" != "1" ]; then
             echo "No born-stale claim detected; no comment posted."
