@@ -147,7 +147,7 @@ make graph      # POSIX：重建四个图导出并打开离线 graph-explorer.ht
 
 可复现性，是量出来的不是声明的：连续两次 `verify` 重建四个 store，`.rl` 文件字节不同（store 内嵌页布局不是规范化的），但**每个图导出的内容完全一致**——只有 `store_sha256` 和 `store_bytes` 变。所以结论是：每次重建，同样的行、同样的判定、同样的计数；容器字节不是可复现性信号，也没被当成信号。2026-12-05 在 `docs/graph-convergence.json` 和 `docs/graph-scan.json` 上核对过。
 
-真实输入面不是自写 demo：**批量 demo 的 8 条声明是真实模型输出**（`real-traces/scan/pr-answer.txt`，逐行来源在 `pr-answer-sources.json`，保留模型与任务 id），lockfile 的 pin 是场景配置（设为每条公告的修复版本，即"项目已经钉住的版本"）。`trace-lens/real-cases/cases.json` 里 9 个主案例同样是 PinTrace 公开评测数据里的**真实模型输出**（覆盖 flask / pillow / requests / django / numpy / jinja2）；`trace-lens/real-cases/real-user/` 里是 5 个真实 Stack Overflow 提问与回答（2 条在回答里声明版本，3 条在提问者的环境里，逐案例记在 `source.json` → `declaration_where`）。逐字核对用的上游快照：PinTrace commit `ddea2aeb`，`direct_dependencies.jsonl` sha256 `09a11370…15ba`（上游 2026-11-25 删了该文件；链接钉在那个 commit 上）。14 个案例全部跑到 `BLOCK_MERGE_TEXT`（`scan-verdict.json`），各自带 Q6 路径、Q7 逐跳审计、Q8 漂移。单独重跑任一案例：
+真实输入面不是自写 demo：**批量 demo 的 8 条声明是真实模型输出**（`real-traces/scan/pr-answer.txt`，逐行来源在 `pr-answer-sources.json`，保留模型与任务 id），lockfile 的 pin 是场景配置（设为每条公告的修复版本，即"项目已经钉住的版本"）。`trace-lens/real-cases/cases.json` 里 9 个主案例同样是 PinTrace 公开评测数据里的**真实模型输出**（覆盖 flask / pillow / requests / django / numpy / jinja2）；`trace-lens/real-cases/real-user/` 里是 5 个真实 Stack Overflow 提问与回答（2 条在回答里声明版本，3 条在提问者的环境里，逐案例记在 `source.json` → `declaration_where`）。逐字核对用的上游快照：PinTrace commit `ddea2aeb`，`direct_dependencies.jsonl` sha256 `09a11370…15ba`（上游 2026-11-25 删了该文件；链接钉在那个 commit 上）。14 个案例全部跑到 `BLOCK_MERGE_TEXT`；每个案例在 `real-cases/real-agent/<案例>/` 或 `real-cases/real-user/<案例>/` 下写自己的 `scan-verdict.json`（批量的 `docs/scan-verdict.json` 只覆盖 8 条批量声明），各自带 Q6 路径、Q7 逐跳审计、Q8 漂移。单独重跑任一案例：
 
 ```bash
 cd trace-lens
