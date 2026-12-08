@@ -1,6 +1,6 @@
 # TraceLens — arbitration sheet
 
-Version claims from 10 sources (9 models on different PinTrace tasks + Stack Overflow, 5 posts): **22 answers → 8 advisories → 17 (package, version) rows**.
+Version claims from 10 sources (9 models + 1 human source; the `human:stackoverflow` source covers 5 captured Stack Overflow posts): **22 answers → 8 advisories → 17 (package, version) rows**.
 
 Counting notes: 4 of the 22 answers are the same upstream record counted twice (batch demo line + standalone case), so distinct records = 18. A Stack Overflow version may come from the asker's question (e.g. an install log), not from an answer; see `declaration_where` in each `real-cases/real-user/*/source.json`.
 

@@ -237,7 +237,14 @@ def render_sheet(doc: dict) -> str:
                        str(b.get("advisory_id"))),
     )
     models = g.get("distinct_models") or []
+    model_labels = [m for m in models if not str(m).startswith("human:")]
+    human_labels = sorted({
+        str(i.get("model", "")) for i in (g.get("inputs") or [])
+        if str(i.get("model", "")).startswith("human:")
+    })
     human_posts = [i for i in (g.get("inputs") or []) if str(i.get("model", "")).startswith("human:")]
+    n_models = len(model_labels)
+    n_human = len(models) - n_models
     # Same model, same version, once from the batch demo and once as a standalone
     # case: in the committed data each such pair is ONE upstream PinTrace record.
     dup_pairs = sum(
@@ -246,12 +253,17 @@ def render_sheet(doc: dict) -> str:
         and sum(1 for a in (c.get("answers") or []) if str(a).startswith("demo-")) == 1
     )
     answers = int(g.get("answers") or 0)
+    human_clause = (
+        "; the `%s` source covers %d captured Stack Overflow posts"
+        % (human_labels[0], len(human_posts))
+        if n_human == 1 and human_labels else ""
+    )
     lines = [
         "# TraceLens — arbitration sheet",
         "",
-        "Version claims from %d sources (%d models on different PinTrace tasks + Stack Overflow, %d posts): **%d answers → %d advisories → %d (package, version) rows**."
-        % (len(models), len([m for m in models if not str(m).startswith("human:")]),
-           len(human_posts), answers, len(radii), len(clusters)),
+        "Version claims from %d sources (%d models + %d human source%s%s): **%d answers → %d advisories → %d (package, version) rows**."
+        % (len(models), n_models, n_human, "s" if n_human != 1 else "",
+           human_clause, answers, len(radii), len(clusters)),
         "",
         "Counting notes: %d of the %d answers are the same upstream record counted twice (batch demo line + standalone case), so distinct records = %d. A Stack Overflow version may come from the asker's question (e.g. an install log), not from an answer; see `declaration_where` in each `real-cases/real-user/*/source.json`."
         % (dup_pairs, answers, answers - dup_pairs),
