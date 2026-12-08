@@ -139,7 +139,7 @@ python -m venv .venv && .venv/Scripts/python -m pip install -e ".[dev]"   # POSI
 ## Demo video
 
 视频文件已生成：`trace-lens/demo/tracelens-demo.mp4`（**120 秒 / 3000 帧 / 25 fps / 1600×900 / H.264，无音轨**）。八个场景由 `python demo/make_video.py` 逐帧渲染，每个数字在渲染时从已提交的判定文件读出（不手写、不改图）：① 五个来源 → 四个版本，全部 `stale at merge`；② 四个版本落在同一受影响区间，修复版本 13.0.0 在区间外；③ 22 条答案 → 17 行 → 8 条公告，只有 2 条被一个以上模型提到；④ 一张仲裁表（事实 / 钉到哪个版本 / 公告 / 几个模型 / 几条答案），多模型行高亮；⑤ 公开命中 catch-001（flask 2.3.0，公告发布后 559 天才写下，`BLOCK_MERGE_TEXT`）；⑥ `scan --explain` 的 8 份真实模型回执（含端点把 `gpt-oss-20b` 换成 `gpt-6-luna-classic` 的如实记录）；⑦ 5 轮 / 15 span 的 OTLP 瀑布，按纳秒起止真实绘制，模型提议 13.0.0、闸门接受；⑧ 一条命令离线重建全部数字（259 tests）。
-上传 YouTube/Vimeo 后把公开链接粘贴到这里，同时写回 `SUBMISSION.md` 与 `owner_work.json` 的 `demo_video.evidence`。英文逐字口播稿在 `trace-lens/demo/shotlist.md`。成片含全部关键画面和屏幕文字，但没有声音。
+**已上传（YouTube Unlisted，2026-12-08）：https://youtu.be/uTmiJV90OK0** —— 仅持链接者可看，可随时改为 Private 或删除；标题、描述、8 个时间戳章节、观众设置（非儿童内容）与 AI 披露（未使用生成式 AI）均已按本文件填好，描述内含离线复现命令与实测数字；视频无音轨，屏幕文字即全部信息。英文逐字口播稿在 `trace-lens/demo/shotlist.md`（可选配音后重传）。上传向导没有 Tags 字段，发布后在 YouTube Studio 视频编辑页 → 显示更多 → Tags 粘贴以下 23 个标签（逗号分隔）：TraceLens, Neo4j, Relate, Relate by Neo4j Hackathon, hackathon, AI agent, agentic AI, dependency security, software supply chain security, supply chain security, OSV, vulnerability management, LLM security, graph database, Cypher, GitHub Action, pull request review, Python, PyPI, claim freshness, DevSecOps, OpenTelemetry, MCP
 
 ## GitHub URL
 
@@ -183,6 +183,6 @@ Devpost 图集一般只放前 5 张，按上面顺序取前 5 张即可，`clean
 - [x] topic `relate`（已加；`relate-neo4j-hackathon` 被 GitHub topic 目录拒绝，官方仅建议非必需）
 - [x] 持久化 Relate store 在仓库里（`trace-lens/real-traces/**/*.rl`，已入仓）
 - [x] 可运行代码，Relate 真的在跑（新克隆 259 测试 + scan CLI；三 OS CI 状态以仓库 Actions 页为准）
-- [x] 1–2 分钟演示视频文件（120.0 s / 3000 帧 / 25 fps / 8 场景成片已生成；公开视频链接需本人上传后回填）
+- [x] 1–2 分钟演示视频（120.0 s / 3000 帧 / 25 fps / 8 场景；已上传 YouTube Unlisted：https://youtu.be/uTmiJV90OK0，2026-12-08）
 - [x] AI 使用申报（已写好，上方全文可直接粘贴）
 - [x] 许可证（Apache-2.0，根目录 `LICENSE`）与可复用 composite Action（根目录 `action.yml`，自测 workflow 已在 CI 跑绿）

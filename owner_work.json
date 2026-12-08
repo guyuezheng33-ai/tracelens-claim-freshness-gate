@@ -9,9 +9,9 @@
     "evidence": "https://github.com/topics/relate (repo topic: relate, verified via GitHub API)"
   },
   "demo_video": {
-    "status": "ready",
-    "evidence": "trace-lens/demo/tracelens-demo.mp4 (120.0s / 3000 frames / 25 fps / 1600x900 / 1,968,782 bytes, no audio track; 8 scenes rendered frame by frame by demo/make_video.py: hook 12s, range 14s, convergence 18s, sheet 18s, catch 14s, explain 14s, loop 20s, command 10s; every on-screen figure read from committed verdict JSON at render time; narration script in demo/shotlist.md, caption track in demo/voiceover.srt)",
-    "owner_remaining": "record the narration, upload the mp4 to YouTube/Vimeo, paste the public link into Devpost, SUBMISSION.md and this field"
+    "status": "done",
+    "evidence": "https://youtu.be/uTmiJV90OK0 (YouTube Unlisted, uploaded 2026-12-08 from the owner's channel; title/description/8 chapters/audience=not-made-for-kids/AI-disclosure=not-used set; local master trace-lens/demo/tracelens-demo.mp4 120.0s / 3000 frames / 25 fps / 1600x900 / 1,968,782 bytes, no audio track; 8 scenes rendered frame by frame by demo/make_video.py: hook 12s, range 14s, convergence 18s, sheet 18s, catch 14s, explain 14s, loop 20s, command 10s; every on-screen figure read from committed verdict JSON at render time; narration script in demo/shotlist.md, caption track in demo/voiceover.srt)",
+    "owner_remaining": "optional: record the English voiceover in demo/shotlist.md and upload a voiced cut; add the 23 tags in YouTube Studio video edit page (the upload wizard had no Tags field); the Devpost form Submit is the owner's final action"
   },
   "devpost_submission": {
     "status": "pending",
