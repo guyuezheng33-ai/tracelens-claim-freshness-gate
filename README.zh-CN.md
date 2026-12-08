@@ -56,9 +56,11 @@ git clone https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate.git
 cd tracelens-claim-freshness-gate/trace-lens
 python -m venv .venv && .venv/Scripts/python -m pip install -e ".[dev]"   # POSIX: python3 -m venv .venv && .venv/bin/python -m pip install -e ".[dev]"
 .venv/Scripts/python -m pytest tests -q        # 259 passed
-.venv/Scripts/python -m tracelens.scan --text real-traces/scan/pr-answer.txt --lockfile real-traces/scan/requirements.lock --explain   # 可选：模型写解释，需要联网；不加 --explain 则零模型调用
+.venv/Scripts/python -m tracelens.scan --text real-traces/scan/pr-answer.txt --lockfile real-traces/scan/requirements.lock --passport real-traces/scan/osv-batch-passport.json --store scan-preview.rl --out scan-preview-verdict.json --explain   # 可选：模型写解释，需要联网；不加 --explain 则零模型调用。只写预览副本：已提交的 scan.rl / docs/scan-verdict.json 不受影响（默认值会覆盖它们）。
 start docs/graph-explorer.html                 # POSIX: xdg-open docs/graph-explorer.html
 ```
+
+> 跑测试会向已跟踪的 `trace-lens/logs/tracelens.log` 追加行，跑完 `git status` 显示该文件被修改属预期，不是回归。Windows PowerShell 5.1 不支持 `&&`：把建 venv 与 pip 两条命令分行执行，或改用 Git Bash / PowerShell 7。
 
 Windows 一行命令：`.\verify.ps1`（全部检查）+ `.\scripts\graph.ps1`（看图）。不需要服务器、不需要 API key、不需要注册。`verify` 里只有 V6 那一步联网，请公共模型端点写一段解释；断网时该步转成只查图的复核，打一行 `WARNING: model endpoint unreachable`，沿用已提交的模型回执，整条 verify 仍然通过。
 

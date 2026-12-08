@@ -62,9 +62,11 @@ git clone https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate.git
 cd tracelens-claim-freshness-gate/trace-lens
 python -m venv .venv && .venv/Scripts/python -m pip install -e ".[dev]"   # POSIX: python3 -m venv .venv && .venv/bin/python -m pip install -e ".[dev]"
 .venv/Scripts/python -m pytest tests -q        # 259 passed
-.venv/Scripts/python -m tracelens.scan --text real-traces/scan/pr-answer.txt --lockfile real-traces/scan/requirements.lock --explain   # optional: the model writes the explanation, needs network; without --explain, zero model calls
+.venv/Scripts/python -m tracelens.scan --text real-traces/scan/pr-answer.txt --lockfile real-traces/scan/requirements.lock --passport real-traces/scan/osv-batch-passport.json --store scan-preview.rl --out scan-preview-verdict.json --explain   # optional: the model writes the explanation, needs network; without --explain, zero model calls. Preview outputs only: the committed scan.rl / docs/scan-verdict.json stay untouched (the defaults would overwrite them).
 start docs/graph-explorer.html                 # POSIX: xdg-open docs/graph-explorer.html
 ```
+
+> Running the tests appends to the tracked `trace-lens/logs/tracelens.log`, so that file shows as modified after any test run — expected, not a regression. Windows PowerShell 5.1 has no `&&`: run the venv and pip commands on separate lines, or use Git Bash / PowerShell 7.
 
 Windows one-liners: `.\verify.ps1` (all checks) + `.\scripts\graph.ps1` (see the graph). No server, no API key, no signup. Inside `verify`, only the V6 step goes online, asking a public model endpoint to write an explanation; when the network is down that step switches to a graph-only re-check, prints `WARNING: model endpoint unreachable`, keeps the committed model receipts, and the whole verify still passes.
 

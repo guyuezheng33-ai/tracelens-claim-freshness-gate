@@ -7,4 +7,4 @@ graph:
 	bash scripts/graph.sh
 
 test:
-	cd trace-lens && python -m pytest tests -q
+	cd trace-lens && python3 -m pytest tests -q
