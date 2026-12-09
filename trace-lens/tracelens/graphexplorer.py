@@ -596,6 +596,11 @@ def render(graphs: list[dict[str, Any]], headline: str = "") -> str:
 <title>TraceLens · Five sources, four versions, one advisory</title>
 <style>%s</style></head><body>
 <h1>TraceLens · Five sources, four versions, one advisory</h1>
+<nav style="display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:2px 0 12px;font-size:13px">
+<a href="https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate" target="_blank" rel="noopener noreferrer" style="color:#1a5fb4;font-weight:600;text-decoration:none">GitHub repository</a>
+<a href="https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/blob/main/README.md" target="_blank" rel="noopener noreferrer" style="color:#1a5fb4;text-decoration:none">Setup &amp; reproduce (README)</a>
+<a href="https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/pull/1" target="_blank" rel="noopener noreferrer" style="color:#1a5fb4;text-decoration:none">Real merge block &middot; PR #1</a>
+</nav>
 %s
 <p class="sub">Read-only browser for the persisted Relate graph. Click a node to see every property and connection; the highlight buttons show the paths Cypher actually returned this run. The large OSV graph supports search, neighborhood walk and point-to-point path queries.</p>
 <div class="tabs">%s</div>
