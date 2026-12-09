@@ -3,10 +3,11 @@ name: Deploy graph explorer to GitHub Pages
 on:
   push:
     branches: [main]
-    # The site is one file copied from docs/graph-explorer.html. Anything else
-    # in the repo cannot change it, so unrelated commits do not queue a deploy.
+    # The site is the explorer (docs/graph-explorer.html -> index.html) plus the
+    # narrated demo video (demo/tracelens-demo-v6.mp4). Only these paths queue a deploy.
     paths:
       - 'trace-lens/docs/graph-explorer.html'
+      - 'trace-lens/demo/tracelens-demo-v6.mp4'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -28,10 +29,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - name: Stage offline graph explorer as site root
+      - name: Stage explorer and demo video as site root
         run: |
           mkdir -p _site
           cp trace-lens/docs/graph-explorer.html _site/index.html
+          cp trace-lens/demo/tracelens-demo-v6.mp4 _site/tracelens-demo-v6.mp4
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

@@ -4,7 +4,7 @@
 
 > **For whom:** the person holding dependency advice from several models who has to pick one version. **What decision:** which answers describe the same vulnerability fact, whether that fact still holds today, and which version to pin. The result is one page: fact / who said it / evidence path / version to pin.
 
-**Sixty seconds, three links.** [Walk the 11k-node OSV graph in the browser](https://guyuezheng33-ai.github.io/tracelens-claim-freshness-gate/) · [read the bot blocking a real pull request](https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/pull/1) · [watch the 1m43s narrated demo (v6.2)](trace-lens/demo/tracelens-demo-v6.mp4). Everything below reproduces offline from committed data.
+**Sixty seconds, three links.** [Walk the 11k-node OSV graph in the browser](https://guyuezheng33-ai.github.io/tracelens-claim-freshness-gate/) · [read the bot blocking a real pull request](https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/pull/1) · [watch the 1m43s narrated demo (v6.2)](https://guyuezheng33-ai.github.io/tracelens-claim-freshness-gate/tracelens-demo-v6.mp4). Everything below reproduces offline from committed data.
 
 ### A judge's 60-second tour
 
@@ -12,7 +12,7 @@
 |---|---|---|
 | 0–10 s | [online graph explorer](https://guyuezheng33-ai.github.io/tracelens-claim-freshness-gate/) | the shipped 11k-node OSV graph plus the 19 / 162 / 269-node audit stores; click any node for its stored properties and edges |
 | 10–25 s | [real PR #1](https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/pull/1) | the bot blocking a born-stale claim: advisory, alias chain, the version to pin |
-| 25–45 s | [1m43s narrated demo (v6.2)](trace-lens/demo/tracelens-demo-v6.mp4) | narrated walkthrough with burned-in captions; every figure on screen is read from committed verdict files at render time, none typed by hand |
+| 25–45 s | [1m43s narrated demo (v6.2)](https://guyuezheng33-ai.github.io/tracelens-claim-freshness-gate/tracelens-demo-v6.mp4) | narrated walkthrough with burned-in captions; every figure on screen is read from committed verdict files at render time, none typed by hand |
 | 45–60 s | the metrics table below | 259 tests, 28 evidence checks, 93,295-row evaluation, receipted model calls, one OTLP agent trace |
 
 **Four models and one Stack Overflow post named four versions of the same package; one advisory covers all four.** The four model outputs citing `9.5.0` / `10.0.1` / `10.0.0` come from the PinTrace snapshot published with arXiv 2605.06279 (May 2026), two models landing on the same version, and a Stack Overflow poster's install log shows `11.2.1`. pillow's advisory went public on 2026-10-21, after that snapshot. None of those four was wrong when it was written: the advisory did not exist yet. By the time those texts reach a merge, all four sit inside the affected range, and the fix line is `13.0.0`. Line the answers up and you get four opinions; walk the graph and you get one fact that expired while it travelled.
