@@ -254,8 +254,8 @@ def render_card(tt: float, dur: float) -> Image.Image:
            font=font(23), fill=MUTED)
     lines = [
         ("$ git clone https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate.git", 0.6, FG, 20),
-        ("$ cd tracelens && python -m venv .venv", 1.15, FG, 20),
-        ("$ .venv\\Scripts\\python -m pip install -e \".[video]\"", 1.7, FG, 20),
+        ("$ cd tracelens-claim-freshness-gate/trace-lens && python -m venv .venv", 1.15, FG, 20),
+        ("$ .venv\\Scripts\\python -m pip install -e \".[dev]\"", 1.7, FG, 20),
         ("$ .venv\\Scripts\\python -m pytest -q", 2.25, FG, 20),
         ("259 passed", 2.75, GREEN, 23),
         ("$ .venv\\Scripts\\python -m tracelens.scan --text real-traces/scan/pr-answer.txt --lockfile real-traces/scan/requirements.lock", 3.3, FG, 18),
