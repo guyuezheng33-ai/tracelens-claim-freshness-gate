@@ -2,6 +2,20 @@
 
 本目录是 v4 演示视频（`../tracelens-demo-v4.mp4`，79.2 秒）的合成器、真实素材与录屏脚本归档，使评委/owner 能从仓库重新合成成片。
 
+## 当前推荐：v6.1 有声版（2026-12-09）
+
+当前成片是 `../tracelens-demo-v6.mp4`（103.2s / 1600×900 / 25fps，14 段云端神经 TTS 英文旁白 + 12 条逐 cue 对齐烧录字幕，SHA256 `8DFD7BA6D6D07156619A85091DF8BD9579825D73CA20E8BFAD1C3458E5F42FC5`）。复现顺序（用仓库 venv；`make_voiceover_v6.py` 需联网从 `vo_urls_v6.json` 下载 14 段 TTS，原始片段缓存于 `build_v6/vo_cloud`）：
+
+```powershell
+cd trace-lens/demo/v4
+..\..\.venv\Scripts\python.exe build_video_v6.py      # 9 个固定机位片段 -> build_v6/，concat 出无声 ../tracelens-demo-v6.mp4
+..\..\.venv\Scripts\python.exe make_voiceover_v6.py    # 下载/缓存 TTS -> 混音 -> mux，覆盖为有声 ../tracelens-demo-v6.mp4
+```
+
+- 真源与全局时间轴：`vo_script_v6.json`（9 个场景、14 段旁白窗口）；TTS URL：`vo_urls_v6.json`。
+- `build_v6/` 是中间产物目录（片段、无声片、混音、TTS 缓存），已被本目录 `.gitignore` 忽略，不入库。
+- 下文“成片与字幕 / 重新合成 / 真实性边界”主要描述 **v4 无声归档**（`build_video_v4.py`，79.2s，无音轨）；v6.1 与 v4 共用 `assets/` 真实素材。
+
 ## 成片与字幕
 
 - `../tracelens-demo-v4.mp4`：79.20s / 1600×900 / 25fps / H.264 yuv420p / 无音轨 / 烧录英文字幕（约 7.55 MB）。
@@ -40,4 +54,4 @@ cd trace-lens/demo/v4
 
 - 在线 graph 段与 PR 段是真实页面 / 真实截图；合成只叠加底部字幕栏、章节标签与（图片场景的）浏览器框，**不修改任何产品像素或数据**。
 - 终端段是真实输出的高保真重绘（非实时屏幕录制），画面内已明确标注。
-- 全片无库存视频 / 音乐 / 图片，无 TTS、无克隆声音；默认无音轨 + 烧录英文字幕，可选 owner 本人旁白稿在仓库外提交物料中。
+- 【v4 无声归档】v4 成片无库存视频 / 音乐 / 图片，无 TTS、无克隆声音，无音轨 + 烧录英文字幕；当前 v6.1 有声版的旁白为 14 段云端神经 TTS（通用合成音色，非真人录音、非真人声纹克隆），见上方“当前推荐：v6.1 有声版”。
