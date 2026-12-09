@@ -222,6 +222,23 @@ function highlightPanel(mode){
 }
 
 function applyMode(mode){
+  // The Q6-Q10 buttons are global but each question's paths live on a specific
+  // graph (Q6/Q7/Q8 -> provenance/scan, Q9/Q10 -> convergence). If the active
+  // graph has no data for this mode, jump to the first graph that does, so a
+  // judge clicking a question on the default tab never sees a dimmed graph
+  // with "No details" and mistakes it for a broken control.
+  if(mode!=='ALL'){
+    const key={Q6:'Q6_provenance',Q7:'Q7_hop_audit',Q8:'Q8_declaration_drift',
+               Q9:'Q9_convergence',Q10:'Q10_blast_radius'}[mode];
+    const hasData=(i)=>{ const H=(GRAPHS[i]&&GRAPHS[i].highlights)||{};
+      const v=key?H[key]:null;
+      return Array.isArray(v)?v.length>0:!!(v&&Object.keys(v).length); };
+    if(key && !hasData(active)){
+      for(let i=0;i<GRAPHS.length;i++){
+        if(i!==active && hasData(i)){ showTab(i); break; }
+      }
+    }
+  }
   const g = GRAPHS[active];
   if(isLarge(active)){ highlightPanel(mode);
     $$('button.mode').forEach(b=>b.classList.toggle('active', b.dataset.mode===mode));
@@ -244,6 +261,9 @@ function applyMode(mode){
   });
   $$('button.mode').forEach(b=>b.classList.toggle('active', b.dataset.mode===mode));
   highlightPanel(mode);
+  // The graph + side panel sit below the question buttons; bring the result
+  // into view after a judge clicks a question.
+  if(mode!=='ALL'){ const lay=$('.layout'); if(lay) lay.scrollIntoView({block:'start'}); }
 }
 
 function search(q){
