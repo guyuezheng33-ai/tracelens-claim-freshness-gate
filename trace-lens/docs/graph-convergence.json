@@ -1,6 +1,6 @@
 {
   "schema": "tracelens/graph-export@1",
-  "title": "跨答案 · Q9/Q10 收敛图",
+  "title": "Cross-answer · Q9/Q10 convergence",
   "store": "real-traces/convergence/convergence.rl",
   "store_bytes": 94208,
   "store_sha256": "cfb428f67de036cf96bfad260a9eba8db3fb955a82c2aed2032e8194f4e0d731",

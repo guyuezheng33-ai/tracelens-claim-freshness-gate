@@ -1,0 +1,55 @@
+1
+00:00:00,400 --> 00:00:04,600
+An AI agent claimed requests 2.28.2 was safe to use.
+
+2
+00:00:04,900 --> 00:00:10,200
+TraceLens blocked the merge: 2.28.2 is inside the vulnerable range — pin 2.32.4 (GHSA-9hjg-9r4m-mvj7 / CVE-2024-47081).
+
+3
+00:00:10,500 --> 00:00:13,400
+93,295 rows · recall 0.8749 vs PinTrace · precision 1.0 / FPR 0.0 · 27,162 advisories / 13,934 packages.
+
+4
+00:00:13,800 --> 00:00:16,800
+Every claim is a node; every verdict is a typed path through the persisted Relate store.
+
+5
+00:00:17,100 --> 00:00:19,800
+The agent's sentence becomes a node in the persisted provenance store.
+
+6
+00:00:19,800 --> 00:00:23,800
+Q6 walks typed edges: span → source → version → advisory → alias → reference.
+
+7
+00:00:23,800 --> 00:00:25,800
+6 hops, and every node resolves to the exported graph — not a hand-drawn diagram.
+
+8
+00:00:25,800 --> 00:00:28,300
+Click any node to inspect its properties and connections.
+
+9
+00:00:37,500 --> 00:00:40,000
+Different models, different version strings — the same advisory.
+
+10
+00:00:40,000 --> 00:00:46,000
+Q9 converges answers on one risk version: pillow 10.0.0 (Claude Sonnet 4.6 + Gemini 3.1 Pro) → GHSA-22hg-r758-rrw9, fixed 13.0.0.
+
+11
+00:00:46,000 --> 00:00:50,200
+django 4.2.7 converges the same way — agreement at the advisory, not at the version string.
+
+12
+00:00:50,200 --> 00:00:54,200
+The graph shows agreement where a manifest scanner sees only separate versions.
+
+13
+00:00:54,700 --> 00:01:00,000
+Nodes, edges, properties, endpoints and Q6 path resolution all PASS.
+
+14
+00:01:00,000 --> 00:01:05,200
+Snapshot sha256 matches the on-disk Relate store · 259 pytest tests · CI on Ubuntu / macOS / Windows.

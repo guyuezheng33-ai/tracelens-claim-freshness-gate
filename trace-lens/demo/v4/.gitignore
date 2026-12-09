@@ -1,0 +1,5 @@
+# build_video_v4.py / build_video_v6.py 的可再生产物（全量渲染/混音时自动重建）
+build/
+build_v6/
+__pycache__/
+*.pyc

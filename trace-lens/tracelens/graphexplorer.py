@@ -67,7 +67,7 @@ th,td{text-align:left;padding:5px 7px;border-bottom:1px solid #edf0f5;vertical-a
       word-break:break-word}
 th{color:var(--muted);font-weight:600;white-space:nowrap}
 code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;
-     background:#f1f3f7;border-radius:4px;padding:1px 4px}
+     background:#f1f3f7;border-radius:4px;padding:1px 4px;overflow-wrap:anywhere;word-break:break-word}
 .badge{display:inline-block;font-size:11px;font-weight:650;padding:2px 8px;border-radius:999px}
 .pass{background:#e6f4ea;color:var(--green)}
 .fail{background:#fce8e6;color:var(--red)}
@@ -110,18 +110,18 @@ function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,
 function nodePanel(id){
   const g = GRAPHS[active];
   const n = g.nodes.find(x=>x.id===id);
-  if(!n) return '<p class="muted">点击任意节点查看其属性。</p>';
+  if(!n) return '<p class="muted">Click any node to inspect its properties.</p>';
   const ins = g.edges.filter(e=>e.target===id), outs = g.edges.filter(e=>e.source===id);
-  let h = '<h2>节点属性</h2><p class="muted"><code>'+esc(n.id)+'</code></p>';
+  let h = '<h2>Node properties</h2><p class="muted"><code>'+esc(n.id)+'</code></p>';
   h += '<table><tr><th>label</th><td>'+esc(n.label)+'</td></tr>';
   for(const [k,v] of Object.entries(n.props)){
     h += '<tr><th>'+esc(k)+'</th><td><code>'+esc(typeof v==='object'?JSON.stringify(v):v)+'</code></td></tr>';
   }
-  h += '</table><h2 style="margin-top:14px">连接关系</h2>';
-  if(!ins.length && !outs.length) h += '<p class="muted">无连接</p>';
+  h += '</table><h2 style="margin-top:14px">Connections</h2>';
+  if(!ins.length && !outs.length) h += '<p class="muted">No connections</p>';
   for(const e of outs.slice(0,40)) h += '<div class="chip">→ '+esc(e.type)+' → '+esc(e.target)+'</div>';
   for(const e of ins.slice(0,40)) h += '<div class="chip">← '+esc(e.type)+' ← '+esc(e.source)+'</div>';
-  if(ins.length+outs.length>80) h += '<p class="muted">…共 '+esc(ins.length+outs.length)+' 条，仅列前 80。</p>';
+  if(ins.length+outs.length>80) h += '<p class="muted">… '+esc(ins.length+outs.length)+' total; first 80 shown.</p>';
   return h;
 }
 
@@ -129,83 +129,83 @@ function highlightPanel(mode){
   const g = GRAPHS[active], H = g.highlights;
   let h = '';
   if(mode==='Q6'){
-    h = '<h2>Q6 · 多跳溯源路径</h2>';
-    if(!H.Q6_provenance.length) h += '<p class="muted">该 store 本轮无 Q6 路径明细。</p>';
+    h = '<h2>Q6 · Multi-hop provenance path</h2>';
+    if(!H.Q6_provenance.length) h += '<p class="muted">No Q6 path details for this store in this run.</p>';
     for(const p of H.Q6_provenance){
       h += '<div class="callout">'+esc(p.claim_text||'')+'<br><span class="muted">'+
-           esc(p.advisory_id||'')+' · '+esc(p.hops)+' hops · 路径节点全部来自导出图：'+
-           (p.resolved?'是':'否')+'</span></div>';
+           esc(p.advisory_id||'')+' · '+esc(p.hops)+' hops · All path nodes resolve to the exported graph: '+
+           (p.resolved?'yes':'no')+'</span></div>';
       h += '<div>'+p.nodes.map((n,i)=>'<span class="chip">'+esc(n)+'</span>'+
            (p.rels[i]?'<span class="arrow">'+esc(p.rels[i])+'→</span>':'')).join('')+'</div>';
     }
   } else if(mode==='Q7'){
-    h = '<h2>Q7 · 逐跳时间审计</h2>';
-    if(!H.Q7_hop_audit.length) h += '<p class="muted">该 store 本轮无 Q7 跳级审计明细。</p>';
+    h = '<h2>Q7 · Hop-by-hop time audit</h2>';
+    if(!H.Q7_hop_audit.length) h += '<p class="muted">No Q7 hop audit details for this store in this run.</p>';
     for(const a of H.Q7_hop_audit){
-      h += '<div class="callout">'+esc(a.advisory_id||'')+' · 判定 '+
+      h += '<div class="callout">'+esc(a.advisory_id||'')+' · verdict '+
            esc(a.verdict||'')+'</div>';
       a.nodes.forEach((n,i)=>{
         const d = a.stale_days[i];
         const cls = d==null?'':(d>0?'stale':'fresh');
         h += '<div class="hop '+cls+'"><b>'+esc(a.labels[i]||'')+' '+esc(n)+'</b><br>'+
-             '<span class="muted">墙钟 '+esc(a.at_iso[i]||'无')+'</span><br>'+
-             (d==null?'<span class="muted">该跳无时间属性</span>':
-              '漏洞已公开 <b>'+esc(d)+'</b> 天'+(d>0?' · 该跳时已过期':' · 当时尚未公开'))+'</div>';
+             '<span class="muted">wall clock '+esc(a.at_iso[i]||'n/a')+'</span><br>'+
+             (d==null?'<span class="muted">No time attribute on this hop</span>':
+              'Advisory published <b>'+esc(d)+'</b> days'+(d>0?' · already stale at this hop':' · not yet public then'))+'</div>';
       });
     }
   } else if(mode==='Q8'){
-    h = '<h2>Q8 · 声明漂移 / SCA 对照</h2>';
+    h = '<h2>Q8 · Claim drift / SCA comparison</h2>';
     if(!H.Q8_declaration_drift.length && !H.merge_actions.length)
-      h += '<p class="muted">该 store 本轮无 Q8 明细。</p>';
+      h += '<p class="muted">No Q8 details for this store in this run.</p>';
     for(const d of H.Q8_declaration_drift){
       h += '<div class="callout"><b>'+esc(d.claim_text||'')+'</b><br>'+
-           '文本声明 <code>'+esc(d.cited_version)+'</code> ↔ lockfile 实钉 <code>'+
+           'Text claim <code>'+esc(d.cited_version)+'</code> ↔ lockfile pinned <code>'+
            esc(d.pinned_version)+'</code><br><span class="muted">'+
-           esc(d.advisory_id||'')+' · 只读取 manifest 的扫描器报告 clean，'+
-           '而过期声明仍会进入下一个 agent 的上下文。</span></div>';
+           esc(d.advisory_id||'')+' · A manifest-only scanner reports clean, '+
+           'yet the stale claim still enters the next agent’s context.</span></div>';
       h += '<div>'+d.claim_chain.map(n=>'<span class="chip">'+esc(n)+'</span>').join('<span class="arrow">→</span>')+'</div>';
-      h += '<div class="muted" style="margin-top:6px">lockfile 侧：'+
+      h += '<div class="muted" style="margin-top:6px">lockfile side: '+
            d.lockfile_chain.map(n=>'<span class="chip">'+esc(n)+'</span>').join('<span class="arrow">→</span>')+
            '</div>';
     }
     for(const a of H.merge_actions.slice(0,12)){
       h += '<div class="hop stale">BLOCK_MERGE_TEXT · '+esc(a.reject_text||'')+
-           '（文本 '+esc(a.cited_version)+' / 实钉 '+esc(a.pinned_version)+'）</div>';
+           '(text '+esc(a.cited_version)+' / pinned '+esc(a.pinned_version)+')</div>';
     }
   } else if(mode==='Q9'){
-    h = '<h2>Q9 · 跨模型收敛（同一风险版本）</h2>';
-    if(!(H.Q9_convergence||[]).length) h += '<p class="muted">该 store 本轮无 Q9 明细。</p>';
+    h = '<h2>Q9 · Cross-model convergence (same risk version)</h2>';
+    if(!(H.Q9_convergence||[]).length) h += '<p class="muted">No Q9 details for this store in this run.</p>';
     for(const c of (H.Q9_convergence||[])){
       h += '<div class="callout"><b>'+esc(c.package)+' '+esc(c.version)+'</b> · '+
-           esc(c.n_models)+' 个模型 / '+esc(c.n_answers)+' 条答案收敛于此<br>'+
+           esc(c.n_models)+(c.n_models===1?' model / ':' models / ')+esc(c.n_answers)+(c.n_answers===1?' answer converges here<br>':' answers converge here<br>')+
            '<span class="muted">'+esc(c.advisory_id)+' · fixed '+esc(c.fixed)+
-           ' · 模型：'+esc((c.models||[]).join(', '))+'</span></div>';
+           ' · models: '+esc((c.models||[]).join(', '))+'</span></div>';
       h += '<div>'+c.nodes.map(n=>'<span class="chip lg-jump" data-id="'+esc(n)+'">'+esc(n)+'</span>').join('')+'</div>';
     }
   } else if(mode==='Q10'){
-    h = '<h2>Q10 · advisory 爆炸半径</h2>';
-    if(!(H.Q10_blast_radius||[]).length) h += '<p class="muted">该 store 本轮无 Q10 明细。</p>';
+    h = '<h2>Q10 · advisory Blast radius</h2>';
+    if(!(H.Q10_blast_radius||[]).length) h += '<p class="muted">No Q10 details for this store in this run.</p>';
     for(const b of (H.Q10_blast_radius||[])){
-      h += '<div class="callout"><b>'+esc(b.advisory_id)+'</b> · 一条公告波及 '+
-           esc(b.n_answers)+' 条答案 / '+esc(b.n_models)+' 个模型<br>'+
+      h += '<div class="callout"><b>'+esc(b.advisory_id)+'</b> · one advisory affects '+
+           esc(b.n_answers)+(b.n_answers===1?' answer / ':' answers / ')+esc(b.n_models)+(b.n_models===1?' model<br>':' models<br>')+
            '<span class="muted">'+esc(b.package)+' · fixed '+esc(b.fixed)+
-           ' ·  published '+esc(b.published)+' · 版本：'+esc((b.versions||[]).join(', '))+'</span></div>';
+           ' ·  published '+esc(b.published)+' · versions: '+esc((b.versions||[]).join(', '))+'</span></div>';
       h += '<div>'+b.nodes.slice(0,14).map(n=>'<span class="chip lg-jump" data-id="'+esc(n)+'">'+esc(n)+'</span>').join('')+'</div>';
     }
   } else {
-    h = '<h2>导出自检</h2><table>';
+    h = '<h2>Export self-check</h2><table>';
     for(const [k,v] of Object.entries(g.checks))
       h += '<tr><th>'+esc(k)+'</th><td><span class="badge '+(v?'pass':'fail')+'">'+
            (v?'PASS':'FAIL')+'</span></td></tr>';
-    h += '</table><div class="callout" style="margin-top:12px">本页每个节点、属性、关系'+
-         '均由 Cypher 从持久化 <code>.rl</code> store 读回；不是手绘示意图。'+
-         '<br>导出快照 sha256: <code>'+esc(g.store_sha256)+'</code>';
+    h += '</table><div class="callout" style="margin-top:12px">Every node, property and relationship on this page'+
+         'is read back by Cypher from the persisted <code>.rl</code> store; this is not a hand-drawn diagram.'+
+         '<br>Export snapshot sha256: <code>'+esc(g.store_sha256)+'</code>';
     if(g.store_hash_matches_disk===true){
-      h += '<br><span class="badge pass">渲染时磁盘 store 一致</span>';
+      h += '<br><span class="badge pass">Disk store matches at render time</span>';
     } else if(g.store_hash_matches_disk===false){
-      h += '<br><span class="badge fail">STALE：磁盘 store 已变化</span>'+
-           '<br>渲染时磁盘 sha256: <code>'+esc(g.disk_sha256_at_render)+'</code>'+
-           '<br><span class="muted">重新运行一键复验后刷新本页。</span>';
+      h += '<br><span class="badge fail">STALE: disk store has changed</span>'+
+           '<br>Disk sha256 at render time: <code>'+esc(g.disk_sha256_at_render)+'</code>'+
+           '<br><span class="muted">Re-run the one-click verification, then refresh this page.</span>';
     }
     h += '</div>';
   }
@@ -269,7 +269,7 @@ function lgSearch(q){
   }
   box.innerHTML = hits.length
     ? hits.map(n=>'<button class="lg-hit" data-id="'+esc(n.id)+'">'+esc(n.label)+' · '+esc(n.id)+'</button>').join('')
-    : '<span class="muted">无匹配（最多列 60 条）</span>';
+    : '<span class="muted">No matches (up to 60 listed).</span>';
 }
 function selectNode(id){
   const g=GRAPHS[active];
@@ -312,7 +312,7 @@ function selectNode(id){
   }
   s+='</svg>';
   const svgBox=$('.canvas[data-i="'+active+'"] .lg-svg');
-  if(svgBox) svgBox.innerHTML='<p class="muted">邻域视图：中心 <code>'+esc(id)+'</code> · '+esc(es.length)+' 条关联边（最多画 28 个邻居）。点击邻居继续游走。</p>'+s;
+  if(svgBox) svgBox.innerHTML='<p class="muted">Neighborhood view: center <code>'+esc(id)+'</code> · '+esc(es.length)+' connected edges (up to 28 neighbors drawn). Click a neighbor to keep walking.</p>'+s;
 }
 function bfs(start,end){
   const {out,inn}=adj(active);
@@ -341,9 +341,9 @@ function renderPath(){
   const a=$('#lg-from').value.trim(), b=$('#lg-to').value.trim();
   const box=$('.canvas[data-i="'+active+'"] .lg-svg');
   if(!a||!b){ return; }
-  if(a===b){ box.innerHTML='<p class="muted">起点与终点是同一节点：<code>'+esc(a)+'</code>（0 跳）。</p>'; return; }
+  if(a===b){ box.innerHTML='<p class="muted">Start and end are the same node: <code>'+esc(a)+'</code> (0 hops).</p>'; return; }
   const path=bfs(a,b);
-  if(!path){ box.innerHTML='<p class="muted">8 跳内未找到 <code>'+esc(a)+'</code> → <code>'+esc(b)+'</code> 的路径。</p>'; return; }
+  if(!path){ box.innerHTML='<p class="muted">No path within 8 hops: <code>'+esc(a)+'</code> → <code>'+esc(b)+'</code> (none).</p>'; return; }
   const W=860, step=Math.min(150, (W-80)/Math.max(path.length,1)), H=160;
   let s='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg">';
   s+='<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#aab4c4"/></marker></defs><rect width="100%" height="100%" fill="#ffffff"/>';
@@ -360,7 +360,7 @@ function renderPath(){
        '<text x="'+x+'" y="'+(y+27)+'" text-anchor="middle">'+esc(label)+'</text></g>';
   });
   s+='</svg>';
-  box.innerHTML='<p class="muted">路径查询（无向 BFS，≤8 跳）：<code>'+esc(a)+'</code> → <code>'+esc(b)+'</code> · '+esc(path.length)+' 跳</p>'+s;
+  box.innerHTML='<p class="muted">Path query (undirected BFS, ≤8 hops): <code>'+esc(a)+'</code> → <code>'+esc(b)+'</code> · '+esc(path.length)+' hops</p>'+s;
 }
 
 function showTab(i){
@@ -368,12 +368,12 @@ function showTab(i){
   $$('.canvas').forEach(c=>c.hidden = c.dataset.i!==String(i));
   $$('button.tab').forEach(b=>b.classList.toggle('active', b.dataset.i===String(i)));
   const g = GRAPHS[i];
-  $('#meta').innerHTML = '<b>'+esc(g.title)+'</b> · 节点 <b>'+esc(g.counts.nodes)+
-    '</b> · 关系 <b>'+esc(g.counts.relationships)+'</b> · '+
+  $('#meta').innerHTML = '<b>'+esc(g.title)+'</b> · nodes <b>'+esc(g.counts.nodes)+
+    '</b> · relationships <b>'+esc(g.counts.relationships)+'</b> · '+
     '<span class="badge '+(g.verdict==='PASS'?'pass':'fail')+'">'+esc(g.verdict)+'</span>'+
-    '<div class="muted" style="margin-top:5px">源：'+esc(g.source)+
+    '<div class="muted" style="margin-top:5px">Source: '+esc(g.source)+
     ' · store <code>'+esc(g.store)+'</code> · '+esc(g.store_bytes)+' bytes</div>';
-  $('#nodepanel').innerHTML = '<h2>节点属性</h2><p class="muted">点击任意节点查看其属性。</p>';
+  $('#nodepanel').innerHTML = '<h2>Node properties</h2><p class="muted">Click any node to inspect its properties.</p>';
   $('#legend').innerHTML = Object.entries(g.counts.labels).map(([k,v])=>
     '<span><i style="background:'+(window.LABEL_COLORS&&window.LABEL_COLORS[k]||'#5b6475')+
     '"></i>'+esc(k)+' '+esc(v)+'</span>').join('');
@@ -496,10 +496,10 @@ def _canvas(i: int, g: dict[str, Any]) -> str:
         return (
             '<div class="canvas" data-i="%d" hidden>'
             '<div class="lg-toolbar">'
-            '<input type="text" id="lg-from" placeholder="路径起点 node_id">'
-            '<input type="text" id="lg-to" placeholder="路径终点 node_id">'
-            '<button id="lg-path-btn">查找路径（≤8 跳）</button>'
-            '<span class="muted">大图交互模式：搜索节点 → 点击邻域游走 → 任意两点查路径</span>'
+            '<input type="text" id="lg-from" placeholder="Path start node_id">'
+            '<input type="text" id="lg-to" placeholder="Path end node_id">'
+            '<button id="lg-path-btn">Find path (≤8 hops)</button>'
+            '<span class="muted">Large-graph mode: search a node → click to walk its neighborhood → query a path between any two nodes</span>'
             '</div><div class="lg-results"></div><div class="lg-svg"></div></div>' % i
         )
     return '<div class="canvas" data-i="%d" hidden>%s</div>' % (i, _svg(g))
@@ -554,44 +554,44 @@ def render(graphs: list[dict[str, Any]], headline: str = "") -> str:
     js = (_JS.replace("__GRAPHS__", _json_for_script(graphs))
              .replace("__COLORS__", _json_for_script(LABEL_COLORS)))
     return """<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TraceLens · Five sources, four versions, one advisory</title>
 <style>%s</style></head><body>
 <h1>TraceLens · Five sources, four versions, one advisory</h1>
 %s
-<p class="sub">Relate 持久化图的只读浏览器。点击节点查看完整属性与连接；高亮按钮展示本轮 Cypher 真正返回的路径。大图（OSV 全量）支持搜索、邻域游走与任意两点路径查询。</p>
+<p class="sub">Read-only browser for the persisted Relate graph. Click a node to see every property and connection; the highlight buttons show the paths Cypher actually returned this run. The large OSV graph supports search, neighborhood walk and point-to-point path queries.</p>
 <div class="tabs">%s</div>
 <div class="card" id="meta"></div>
 <div class="card legend" id="legend"></div>
-<div class="card"><h2>关系类型</h2><div id="reltypes"></div></div>
+<div class="card"><h2>Relationship types</h2><div id="reltypes"></div></div>
 <div class="card"><div class="tabs" style="margin:0 0 10px">
-<button class="mode" data-mode="ALL">全部 / 导出自检</button>
-<button class="mode" data-mode="Q6">Q6 多跳溯源路径</button>
-<button class="mode" data-mode="Q7">Q7 逐跳时间审计</button>
-<button class="mode" data-mode="Q8">Q8 声明漂移</button>
-<button class="mode" data-mode="Q9">Q9 跨模型收敛</button>
-<button class="mode" data-mode="Q10">Q10 爆炸半径</button>
-<input type="search" id="search" placeholder="搜索节点 / 属性"></div>
-<p class="muted">高亮集合来自同一次运行的查询结果，不是人工选择；其余节点自动淡化。</p></div>
+<button class="mode" data-mode="ALL">All / Export self-check</button>
+<button class="mode" data-mode="Q6">Q6 Multi-hop provenance path</button>
+<button class="mode" data-mode="Q7">Q7 Hop-by-hop time audit</button>
+<button class="mode" data-mode="Q8">Q8 Claim drift</button>
+<button class="mode" data-mode="Q9">Q9 Cross-model convergence</button>
+<button class="mode" data-mode="Q10">Q10 Blast radius</button>
+<input type="search" id="search" placeholder="Search node / property"></div>
+<p class="muted">The highlighted set comes from this run’s query results, not manual selection; other nodes fade automatically.</p></div>
 <div class="layout">
   %s
   <div class="side">
-    <div class="card" id="nodepanel"><h2>节点属性</h2><p class="muted">点击任意节点查看其属性。</p></div>
+    <div class="card" id="nodepanel"><h2>Node properties</h2><p class="muted">Click any node to inspect its properties.</p></div>
     <div class="card" id="highlight"></div>
-    <div class="card"><h2>为什么这必须是图</h2>
-      <p class="muted">Q6/Q7 沿变长 <code>PARENT_OF</code> →
-      <code>RETRIEVED_FROM</code> → <code>MENTIONS</code> 路径逐跳走，
-      并对 <code>nodes(path)</code> 施加墙钟 <code>ALL()</code> 谓词；
-      Q8 把答案里的自然语言声明、lockfile 实钉版本与 advisory 时间轴连在同一张图里；
-      Q9/Q10 跨答案聚合：多个模型收敛到同一风险版本（fan-in），
-      一条 advisory 波及多少答案（fan-out）。
-      只读取 manifest 的扫描器既看不到声明链，也没有跨答案视图。</p>
+    <div class="card"><h2>Why this must be a graph</h2>
+      <p class="muted">Q6/Q7 walk variable-length <code>PARENT_OF</code> →
+      <code>RETRIEVED_FROM</code> → <code>MENTIONS</code> paths hop by hop, 
+      and apply <code>nodes(path)</code> with a wall-clock <code>ALL()</code> predicate;
+      Q8 connects the natural-language claims in answers, the lockfile-pinned versions and the advisory timeline in one graph;
+      Q9/Q10 aggregate across answers: several models converge on one risk version (fan-in),
+      and how many answers one advisory reaches (fan-out).
+      A manifest-only scanner sees neither the claim chain nor any cross-answer view.</p>
     </div>
   </div>
 </div>
-<p class="muted" style="margin-top:18px">单文件离线页面：CSS / JS / 数据 / SVG 全部内联，
-无 CDN、无字体、无图片、无网络请求。节点与边均由 Cypher 从 <code>.rl</code> store 读回。</p>
+<p class="muted" style="margin-top:18px">Single-file offline page: CSS / JS / data / SVG are all inlined,
+no CDN, no fonts, no images, no network requests. Nodes and edges are read back by Cypher from <code>.rl</code> store.</p>
 <script>%s</script></body></html>
 """ % (css, headline, tabs, canvases, js)
 

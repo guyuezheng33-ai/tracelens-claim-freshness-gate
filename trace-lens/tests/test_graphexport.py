@@ -109,7 +109,7 @@ def test_explorer_is_single_file_with_zero_external_resources(tmp_path):
     assert not EXTERNAL_RESOURCE.search(page), "HTML must not load external resources"
     assert "<svg" in page and "viewBox" in page
     assert doc["nodes"][0]["id"] in page, "a real node id must be in the page"
-    assert all(k in page for k in ("Q6", "Q7", "Q8", "节点属性"))
+    assert all(k in page for k in ("Q6", "Q7", "Q8", "Node properties"))
     assert "data-i=\"0\"" in page
 
 

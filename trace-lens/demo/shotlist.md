@@ -1,62 +1,78 @@
-# TraceLens demo — 120 s, eight scenes, 25 fps
+# TraceLens demo — v3, 112.56 s, ten scenes, 25 fps
 
-成片：`demo/tracelens-demo.mp4`（120 s / 3000 帧 / 1600×900 / H.264，**无音轨**，由 `python demo/make_video.py` 逐帧渲染）。
+成片：`demo/tracelens-demo-v3.mp4`（**112.56 s / 2814 帧 / 1600×900 / H.264 / 约 5.8 MB，无音轨**，由 `python demo/make_video.py --out demo/tracelens-demo-v3.mp4` 逐帧渲染）。v1（`tracelens-demo.mp4`，120 s/8 场景，线上 YouTube 即此版）与 v2（`tracelens-demo-v2.mp4`，117 s，未上传）保留不覆盖。
 
-**每个数字都从 `docs/*.json` 或本轮日志读出**，包括：五行来源与版本、受影响区间与修复版本、22/17/8 计数、仲裁表八行、公开命中、explain 回执、15 个 span 的起止时刻、测试数。渲染器不含任何手写测量值；改一个判定文件，重跑一条命令，画面跟着变。
+**每个数字都从 `docs/*.json`、`public-catches/*/scan-verdict.json` 或本轮日志读出**，包括：8 条声明与 merge_actions、Q6 的 111 条路径与 hops、22/17/8 计数、仲裁表八行、公开命中、explain 回执、259 测试与 8 vs 1 切割数。渲染器不含手写测量值；改一个判定文件，重跑一条命令，画面跟着变。
 
-动画约定：元素按数据顺序落位（一行一条来源、一个簇方块一个节点、一个 span 一根条），所以片子的节奏就是数据本身的节奏，不是剪出来的。
+**素材真实性口径（重要）**：终端/表格/节点链帧由 `make_video.py` 从 committed 判定文件**数据驱动渲染**（命令与数字真实、可复现，但界面是动画绘制，不是实时录屏）；graph 镜头是在线 graph-explorer 的**真实页面截图**（`demo/assets/graph-convergence-page.png`），PR 镜头是**真实 PR #1 截图**（`docs/assets/devpost-02-pr-block.png`）。要最硬的"真实操作"证据，按仓库外 `D:\桌面\_挂机\Relate_屏幕录制脚本_v3.md` 录 screen share（官方原话 "a screen share is fine"）。
+
+动画约定：元素按数据顺序落位（一行一条来源、一个节点一个框、一条边一个箭头），节奏就是数据本身的节奏。
 
 | 场 | 时间 | 画面来源 | 屏幕上必须可读 |
 |---|---|---|---|
-| 1 hook | 0:00–0:12 | `convergence-verdict.json` Q10 pillow + `graph-convergence.json` CITES + `real-cases/real-user/*/source.json` | 标题「Your agent's advice can expire before the merge.」；五行来源（4 模型 + 1 条 SO 提问）逐行落下，每行 `stale at merge`；`four distinct versions: 9.5.0 / 10.0.0 / 10.0.1 / 11.2.1` |
-| 2 range | 0:12–0:26 | Q10 `fixed` / `published` / `versions` | `affected by GHSA-22hg-r758-rrw9`、四个版本块落入红框、`the fix 13.0.0`、`choosing a version string cannot settle this` |
-| 3 convergence | 0:26–0:44 | Q9 / Q10 计数 | `22 answers → 17 clusters → 8 advisories`，三组方块逐颗出现；`only 2 of 8 advisories were cited by more than one model` |
-| 4 sheet | 0:44–1:02 | Q10 全表（`docs/arbitration-sheet.md` 同源） | 八行 `fact / pin to / advisory / models / answers` 逐行出现；`cited by more than one model: 2 of 8` |
-| 5 catch | 1:02–1:16 | `public-catches/catch-001-minimax-flask-230/scan-verdict.json` | 逐字打出 `declarations_found: 1`、`Q8_drifts: 1`、`verdict: BLOCK_MERGE_TEXT`、`advisory: GHSA-4grg-w6v8-c28g  alias: CVE-2025-47278` |
-| 6 explain | 1:16–1:30 | `docs/scan-explain.json`（8 条真实模型回执） | `calls: 8`、`request_sha256: …`、`model_attempted_override: false`、`offline: one WARNING, verdict unchanged` |
-| 7 loop | 1:30–1:50 | `docs/agent-loop.otlp.json`（15 spans 实录，按纳秒起止画条） | `tracelens.fixloop → agent.turn → llm.turn / mcp.tools/call / gate.check` 逐根生长；`model proposed 13.0.0 · gate: accepted · gate_decides: true · model_can_override: false`；`the model may only propose a version - it cannot write a verdict` |
-| 8 command | 1:50–2:00 | 本轮 `logs/award-verify-*.log` + 两个脚本 | 逐字打出 `tests: 259 passed`、`per-answer cuts: 8  shared-collector cuts: 1`、`22 answers -> 17 rows -> 8 advisories` |
+| 1 hook | 0:00–0:10 | `convergence-verdict.json` Q10 pillow + 五模型/Stack Overflow 来源 | 标题「Your agent's advice can expire before the merge.」；5 行来源→pillow 版本（9.5.0 / 10.0.1 / 10.0.0 / 10.0.0 / 11.2.1）逐行落下，每行 `stale at merge`；`four distinct versions: 9.5.0 / 10.0.0 / 10.0.1 / 11.2.1`；`none of them was wrong when it was written.` |
+| 2 scan | 0:10–0:23 | `docs/scan-verdict.json`（scan / merge_actions）；命令为真实离线命令 | 标题「One command reads the sentence and the lockfile.」；副标题 `offline scan of 8 captured agent declarations · zero model calls`；3 行真实命令（`python -m tracelens.scan --text real-traces/scan/pr-answer.txt --lockfile ... --passport ...`，无 `--explain`）；`declarations_found: 8`、`graph_verdict: PASS`、`merge_actions: 8`；PIL/yaml/flask 三条 reject（cited→pin + GHSA）；红色通栏 `verdict: BLOCK_MERGE_TEXT`；结论「The graph returns the block. The model may explain it — never change it.」 |
+| 3 path | 0:23–0:35 | `docs/scan-verdict.json` Q6_provenance 中 pillow 的 7 节点路径 | 标题「The verdict is a path the graph walks.」；claim 红条；7 个类型着色节点 `Span→Span→Source→PkgVersion→Advisory→Alias→Ref`；6 条 typed edges（PARENT_OF/RETRIEVED_FROM/MENTIONS/AFFECTS/HAS_ALIAS/REFERENCES）；统计 `111 Q6 provenance paths`、`8 declarations scanned`、`6 hops across 7 nodes`（hops 按边数计，动态读 JSON `hops` 字段） |
+| 4 graph | 0:35–0:44.5 | 真实截图 `demo/assets/graph-convergence-page.png`（在线 graph-explorer Q9/Q10） | 浏览器框 + URL `guyuezheng33-ai.github.io/tracelens-claim-freshness-gate/`；字幕 `269 nodes · 296 typed relationships · 8 advisories`；`22 answers → 17 clusters → 8 advisories, walked as typed edges in Relate` |
+| 5 range | 0:44.5–0:55.5 | Q10 pillow `fixed` / `published` / `versions` | 标题「All four sit inside the same affected range.」；副标题 `affected: anything below 13.0.0 · advisory published 2026-10-21`；四个版本块（9.5.0/10.0.0/10.0.1/11.2.1）落入红框 `affected by GHSA-22hg-r758-rrw9`；绿色 `the fix 13.0.0`；`four opinions, one range: choosing a version string cannot settle this.` |
+| 6 sheet | 0:55.5–1:07.5 | Q10 全表（与 `docs/arbitration-sheet.md` 同源） | 标题「One sheet: the fact, who said it, what to pin」；副标题 `22 answers → 17 clusters → 8 advisories · docs/arbitration-sheet.md, generated by one command`；8 行 `fact / pin to / advisory / models / answers`（flask 4 模型/7 答案、pillow 5/5 高亮）；`cited by more than one model: 2 of 8`；`the other 6 were named by a single model each`；`each row expands to answer → claim → cited version → advisory → alias` |
+| 7 pr | 1:07.5–1:17 | 真实截图 `docs/assets/devpost-02-pr-block.png`（PR #1） | 浏览器框 + URL `github.com/.../pull/1`；github-actions Bot 评论「TraceLens: born-stale claim blocked」4 条 bullet（requests 2.28.2→pin 2.32.4；GHSA-9hjg-9r4m-mvj7；PYSEC-2026-1872 / CVE-2024-47081）；底部字幕 `reject requests 2.28.2 · pin 2.32.4 instead`、`the model may explain, never override the verdict` |
+| 8 explain | 1:17–1:28 | `docs/scan-explain.json`（8 条真实模型回执） | 标题「The model writes the sentence. The graph writes the verdict.」；`explain.status: real-model-receipts  calls: 8`；`model: requested gpt-oss-20b -> returned gpt-6-luna-classic`；`model_attempted_override: false  model_cannot_change_verdict: true`；`request_sha256: 8cdb36eaa98f...`；`verdict BLOCK_MERGE_TEXT, copied through untouched` |
+| 9 catch | 1:28–1:39.5 | `public-catches/catch-001-minimax-flask-230/scan-verdict.json` | 标题「A real public catch, reproducible offline」；`declarations_found: 1  Q8_drifts: 1`；`cited: 2.3.0  pinned: 3.1.1`；`advisory: GHSA-4grg-w6v8-c28g  alias: CVE-2025-47278`；`sca_control: pinned 3.1.1 carries 0 advisories - clean`；`verdict: BLOCK_MERGE_TEXT`；`it wrote '# VERSION=2.3.0' 559 days after the advisory published`；`a manifest-only scanner sees the clean pin, not the sentence.` |
+| 10 command | 1:39.5–1:52.5 | 本轮 `verify` 结果 + `scripts/relate-vs-boolean.py` + `scripts/replay.py` 真实 stdout | 标题「One command rebuilds every number here.」；`.\verify.ps1` → `tests: 259 passed`（结果摘要行；pytest 原始末行为 `259 passed in Xs`，数字真实）；`python scripts/relate-vs-boolean.py` → `per-answer cuts: 8  shared-collector cuts: 1`；`python scripts/replay.py` → `22 answers -> 17 clusters -> 8 advisories`；repo URL；结尾大字 `Nothing is merged on a guess.`；副句 `The model may explain; the graph writes the verdict.` |
 
 ## 口播（英文逐字，与 `demo/voiceover.srt` 同一份；中文对照在括号里）
 
-**场 1（0:00–0:12）** — "Your agent's advice can expire before the merge. Five sources named four versions of pillow — 9.5.0, 10.0.0, 10.0.1, 11.2.1 — and none of them was wrong when it was written."
-／你 agent 的建议，可能在合并之前就过期了。五个来源给出四个 pillow 版本，写下的那一刻都没错。
+> 权威可录制版本（含录音要求与口径提醒）在仓库外 `D:\桌面\_挂机\Relate_旁白稿_v3.md`；下面与 `voiceover.srt` 逐字一致。
 
-**场 2（0:12–0:26）** — "Then the advisory landed, on 2026-10-21. All four versions sit inside the same affected range, and the fix is 13.0.0. Four opinions, one range — choosing a version string cannot settle this."
-／公告 2026-10-21 落地，四个版本全落在同一受影响区间，修复版本 13.0.0。四种意见，一条区间——挑版本字符串解决不了。
+**Cue 1（0:00.5–0:09.7）** — "Your agent's advice can expire before the merge. Five models named four pillow versions - and none was wrong when written."
+／你 agent 的建议可能在合并前就过期；五个模型给出四个 pillow 版本，写下的那一刻都没错。
 
-**场 3（0:26–0:44）** — "So walk the graph. Twenty-two answers collapse into seventeen package-and-version rows, over eight real advisories. Only two of the eight were cited by more than one model. The agreement lives at the advisory, not at the version string."
-／于是走图：22 条答案收敛成 17 行（包+版本），落在 8 条真实公告上；8 条里只有 2 条被一个以上模型提到。一致在公告上，不在版本字符串上。
+**Cue 2（0:10.5–0:22.7）** — "TraceLens reads the sentence and the lockfile. One offline command scans eight captured declarations, walks the graph, and returns BLOCK_MERGE_TEXT."
+／TraceLens 读句子和锁文件；一条离线命令扫描 8 条捕获声明、走图、返回 BLOCK_MERGE_TEXT。
 
-**场 4（0:44–1:02）** — "Here is the sheet, generated by one command: the fact, who said it, and what to pin. Each row expands into answer, claim, cited version, advisory, alias — the evidence path comes from the graph, not from a template."
-／一张表由一条命令生成：事实、谁说、钉到哪个版本。每行展开成 answer → claim → 引用版本 → 公告 → 别名；证据路径来自图，不是模板。
+**Cue 3（0:23.5–0:34.7）** — "This is the proof: a real six-hop path through Relate - seven nodes: span, source, package version, advisory, alias, reference. Every arrow is a typed relationship, ending at the OSV record."
+／这就是证据：一条真实的 6 跳路径，7 个节点（span、source、包版本、公告、别名、引用），每条箭头都是带类型的关系，终点是 OSV 记录。
 
-**场 5（1:02–1:16）** — "A real public catch, straight out of PinTrace: MiniMax wrote flask 2.3.0 into its code, and the advisory's range covers 2.3.0. Manifest-only scanners see the clean pin. They never see the sentence."
-／真实公开命中，直接出自 PinTrace：MiniMax 在代码里写了 flask 2.3.0，公告区间覆盖 2.3.0。只看清单的扫描器看得见干净的 pin，看不见那句话。
+**Cue 4（0:35.5–0:44.2）** — "The same graph is live in the browser - 269 nodes, 296 typed edges, eight advisories. Twenty-two answers collapse to seventeen clusters."
+／同一张图在浏览器里是活的：269 节点、296 条带类型边、8 条公告；22 条答案收敛成 17 个簇。
 
-**场 6（1:16–1:30）** — "The model now writes the sentence, and the graph writes the verdict. Eight explanations, eight receipts — and when the model asks to be released, the verdict does not move."
-／模型写句子，图写判决。八条解释、八份回执；模型要求放行时，判决不动。
+**Cue 5（0:45.0–0:55.2）** — "All four versions sit inside one affected range; the fix is 13.0.0. Four opinions, one range - choosing a version string cannot settle this."
+／四个版本都在同一个受影响区间，修复版本是 13.0.0；四种意见、一条区间，挑版本字符串解决不了。
 
-**场 7（1:30–1:50）** — "Now the model is inside the loop. Five rounds, fifteen spans: it reads the claim, the advisory, the gate, then proposes 13.0.0 — and the gate accepts. It cannot write a verdict. Replay rebuilds every prompt hash and refuses to run if one changed."
-／现在模型在回路里。五轮、十五个 span：读声明、读公告、查闸门，提 13.0.0，闸门接受。它写不了判决。replay 重建每条 prompt 的哈希，有一条变了就拒跑。
+**Cue 6（0:56.0–1:07.2）** — "One command generates the arbitration sheet: the fact, who said it, what to pin. Only two of the eight advisories were cited by more than one model."
+／一条命令生成仲裁表：事实、谁说的、钉到哪个版本；8 条公告里只有 2 条被一个以上模型引用。
 
-**场 8（1:50–2:00）** — "One command rebuilds every number here, offline: 259 tests, eight cuts against one, and the same sheet."
-／一条命令离线重建这里每个数字：259 个测试、8 刀对 1 刀、同一张表。
+**Cue 7（1:08.0–1:16.7）** — "On the real pull request, the GitHub Actions bot posts the block: reject requests 2.28.2, pin 2.32.4, with the advisory and CVE aliases."
+／在真实 PR 上，GitHub Actions 机器人贴出拦截：拒绝 requests 2.28.2、钉到 2.32.4，附公告与 CVE 别名。
+
+**Cue 8（1:17.5–1:27.7）** — "The model may write the explanation - eight receipts, one per declaration - but it cannot change the verdict. The graph's BLOCK is copied through untouched."
+／模型可以写解释（8 份回执、每条声明一份），但不能改判决；图给出的 BLOCK 原样透传。
+
+**Cue 9（1:28.5–1:39.2）** — "A real public catch, reproducible offline: MiniMax wrote flask 2.3.0, 559 days after the advisory. A manifest scanner sees the clean pin, not the sentence."
+／一个可离线复现的真实公开命中：MiniMax 在公告发布 559 天后写下 flask 2.3.0；清单扫描器只看得见干净的 pin，看不见那句话。
+
+**Cue 10（1:40.0–1:52.2）** — "One command rebuilds every number: 259 tests pass, eight cuts against one, the same sheet every run. The model explains. The graph decides. Nothing is merged on a guess."
+／一条命令重建每个数字：259 个测试通过、8 刀对 1 刀、每次跑出同一张表。模型解释，图裁决，没有任何合并靠猜测。
 
 ## 录音与合成
 
-- 对着 `demo/voiceover.srt` 念，按 8 个时间点切，语速约每秒 2.6 个词；总长压在 **110–118 s**，不要超过 120 s（官方上限 2 分钟）。
-- 录完把文件路径给我；合成命令：
+- 对着 `demo/voiceover.srt` 念，按 10 个时间点切，语速约每秒 2.1–2.4 个词（从容、给非母语留停顿）；总长 112.56 s，不超过 120 s（官方上限 2 分钟）。
+- 建议每段单独录一条（Cue 1…Cue 10），读错重录该段；录完把音频放到 `D:\桌面\_挂机\` 并告知助手。
+- 合成命令（在 `trace-lens` 目录，`<录音>` 换成 wav/mp3/m4a）：
 
 ```
-ffmpeg -i demo/tracelens-demo.mp4 -i <录音> -c:v copy -c:a aac -b:a 128k -shortest demo/tracelens-demo-voiced.mp4
+ffmpeg -i demo/tracelens-demo-v3.mp4 -i <录音> -c:v copy -c:a aac -b:a 128k -shortest demo/tracelens-demo-v3-voiced.mp4
 ```
 
-- 上传 YouTube 时把 `voiceover.srt` 作为字幕一并上传；静音观看的人也能读。
+- 若按 `D:\桌面\_挂机\Relate_屏幕录制脚本_v3.md` 录了真实 screen share，把素材交助手剪进 v3 成 v4（不覆盖 v3）。
+- 上传 YouTube：**有旁白**才把 `voiceover.srt` 作为字幕轨上传；**仍无声则不要传 SRT**（它是旁白稿，不是画面文字的逐字字幕，无声时会与画面文字重复）。
 
 ## 提交前一致性检查
 
-- 屏幕上每个数字都要能在 `docs/convergence-verdict.json`、`docs/scan-verdict.json`、`docs/agent-loop*.json`、`public-catches/.../scan-verdict.json` 或本轮 `logs/award-verify-*.log` 里找到；改数字必须重跑 `verify` 再重渲染。
-- 不出现「投票 / 聚合器」自称：第一场只讲「五个来源、四个版本、一条公告」。
-- 时长 120 s（12+14+18+18+14+14+20+10）；改时长要同步 `demo/voiceover.srt`、`DEVPOST-FIELDS.md` 与 `owner_work.json`。
-- 画面里没有任何第三方素材：全部是本仓库的判定文件 + PIL 绘制的文字与方块。
+- 屏幕上每个数字都要能在 `docs/convergence-verdict.json`、`docs/scan-verdict.json`、`docs/scan-explain.json`、`public-catches/.../scan-verdict.json` 或本轮 `logs/award-verify-*.log` 里找到；改数字必须重跑 `verify` 再重渲染。
+- **hops 口径**：hops 按图论边数计，JSON `hops == rels == nodes-1`；Q6 共 111 条，分布 4/5/6 hops = 8/89/14；视频展示的 pillow 路径是 **6 hops / 7 nodes**，不要写成 "seven-hop"。
+- **数字链统一**：`22 answers → 17 clusters → 8 advisories`（`replay.py` 完整 stdout 另含 `10 sources (9 models + 1 human) → 17 (package, version) rows`；17 clusters 与 17 rows 是同一组单元的图/表两视图）。
+- 批量 scan 的 spans 是 **TEMPLATE**（见 `scan-verdict.json` → `data_nature.spans_and_sources`），真实 OTLP trace 只在 agent-loop（`docs/agent-loop.otlp.json`，15 spans/5 rounds）；v3 未展示 loop 场景，但该能力与数据仍在仓库，口播不要把批量 scan 说成"完整真实 agent trace"。
+- 时长 112.56 s（10.0+13.0+12.0+9.5+11.0+12.0+9.5+11.0+11.5+13.0）；改时长要同步 `demo/voiceover.srt`、`DEVPOST-FIELDS.md`、`D:\桌面\_挂机\Relate_YouTube物料.md` 与 `yt-description-v3.txt` 的章节时间戳。
+- 画面素材：终端/表格/节点链为 PIL 数据驱动渲染，graph/pr 为真实页面截图；无第三方图片/视频/音乐素材、无库存音视频、无克隆语音。

@@ -1,0 +1,111 @@
+{
+  "meta": {
+    "version": "v6",
+    "total_duration": 103.2,
+    "fps": 25,
+    "width": 1600,
+    "height": 900,
+    "tts": "cloud neural TTS, voice A (reference-cloned from the approved v5 n01)",
+    "note": "Single source of truth for the v6 cut. Scene-local cue start/end drive the burned subtitles; the mix script accumulates scene global starts and derives narration global windows. cue.text is the burned subtitle (canonical symbols); narration.speak is the TTS reading (explicit digit/letter reading). s4 terminal and s7 card carry voice only (no bottom bar) to protect their own dense on-screen text. v6.1 revision: the three evidence stills (s1a/s1b/s6) use fixed static cover crops instead of Ken Burns, removing per-frame integer-crop jitter; s6 is split into s6a-pass (7 PASS, n12) and s6b-sha (sha256 box, n13) as two static shots. Scene durations sum to the same total and every narration global window is unchanged, so the 14-segment voice track is reused."
+  },
+  "scenes": [
+    {
+      "id": "s1a-claim", "kind": "image", "img": "ui-pr-block.png", "dur": 6.4,
+      "title": "A real PR. The gate posts the verdict.",
+      "subtitle": "The agent's claim, captured in the PR conversation",
+      "url": "github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/pull/1",
+      "static": [0.394, 0.367, 1.54],
+      "tag": "00 · REAL GITHUB PULL REQUEST #1 — THE CLAIM",
+      "cues": [{"start": 0.4, "end": 6.0, "narration": "n01", "text": "An AI agent claimed requests 2.28.2 was safe to use."}],
+      "voice": null
+    },
+    {
+      "id": "s1b-block", "kind": "image", "img": "ui-pr-block.png", "dur": 9.0,
+      "title": "A real PR. The gate posts the verdict.",
+      "subtitle": "github-actions Bot · the merge-blocking comment is live",
+      "url": "github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/pull/1",
+      "static": [0.366, 0.809, 2.08],
+      "tag": "00 · REAL GITHUB PULL REQUEST #1 — BLOCKED",
+      "cues": [{"start": 0.3, "end": 8.7, "narration": "n02", "text": "TraceLens blocked the merge: 2.28.2 is vulnerable — pin 2.32.4."}],
+      "voice": null
+    },
+    {
+      "id": "s2-home", "kind": "video", "src": "record-ui.mp4", "start": 0.5, "dur": 18.0,
+      "tag": "01 · THE PRODUCT — LIVE GRAPH EXPLORER",
+      "cues": [
+        {"start": 0.5, "end": 10.5, "narration": "n03", "text": "93,295 rows; recall 0.8749; precision 1.0, no false positives."},
+        {"start": 13.0, "end": 18.0, "narration": "n04", "text": "Every claim is a node; every verdict is a typed graph path."}
+      ],
+      "voice": null
+    },
+    {
+      "id": "s3-q6", "kind": "video", "src": "record-ui.mp4", "start": 25.0, "dur": 13.8,
+      "tag": "02 · Q6 MULTI-HOP PROVENANCE — ONE CLAIM, ONE GRAPH WALK",
+      "cues": [
+        {"start": 0.3, "end": 3.7, "narration": "n05", "text": "Q6 walks typed edges from claim to advisory."},
+        {"start": 3.9, "end": 8.5, "narration": "n06", "text": "Six hops, and every node resolves to the exported graph."},
+        {"start": 10.2, "end": 13.6, "narration": "n07", "text": "Click any node to inspect its properties and connections."}
+      ],
+      "voice": null
+    },
+    {
+      "id": "s4-cli", "kind": "video", "src": "scan-sample.mp4", "start": 12.5, "dur": 10.9,
+      "tag": null, "cues": [],
+      "voice": {"id": "n08", "start": 0.3, "end": 10.6}
+    },
+    {
+      "id": "s5-q9", "kind": "video", "src": "record-ui.mp4", "start": 55.5, "dur": 20.0,
+      "tag": "03 · Q9 CROSS-ANSWER CONVERGENCE",
+      "cues": [
+        {"start": 0.4, "end": 2.8, "narration": "n09", "text": "Different models, the same advisory."},
+        {"start": 3.2, "end": 13.6, "narration": "n10", "text": "pillow 10.0.0 converges Claude and Gemini on the same GHSA advisory, fixed in 13.0.0."},
+        {"start": 13.8, "end": 20.0, "narration": "n11", "text": "django and jinja2 agree the same way — at the advisory, not the version string."}
+      ],
+      "voice": null
+    },
+    {
+      "id": "s6a-pass", "kind": "image", "img": "ui-scan-selfcheck.png", "dur": 5.4,
+      "title": "Verified, not asserted.",
+      "subtitle": "Every node and edge is read back via Cypher from the persisted Relate .rl store",
+      "url": "guyuezheng33-ai.github.io/tracelens-claim-freshness-gate/",
+      "static": [0.80, 0.403, 2.40],
+      "tag": "04 · EXPORT SELF-CHECK — 7 / 7 PASS",
+      "cues": [
+        {"start": 0.5, "end": 5.2, "narration": "n12", "text": "Nodes, edges, properties and endpoints all PASS the export self-check."}
+      ],
+      "voice": null
+    },
+    {
+      "id": "s6b-sha", "kind": "image", "img": "ui-scan-selfcheck.png", "dur": 8.2,
+      "title": "Verified, not asserted.",
+      "subtitle": "Export snapshot sha256 matches the persisted .rl store at render time",
+      "url": "guyuezheng33-ai.github.io/tracelens-claim-freshness-gate/",
+      "static": [0.86, 0.656, 3.44],
+      "tag": "04 · EXPORT SELF-CHECK — sha256 MATCHES",
+      "cues": [
+        {"start": 0.2, "end": 8.0, "narration": "n13", "text": "sha256 matches the disk store; 259 tests pass on Ubuntu, macOS and Windows."}
+      ],
+      "voice": null
+    },
+    {
+      "id": "s7-close", "kind": "card", "dur": 11.5, "tag": null, "cues": [],
+      "voice": {"id": "n14", "start": 6.2, "end": 10.4}
+    }
+  ],
+  "narration": [
+    {"id": "n01", "text": "An AI agent claimed requests 2.28.2 was safe to use.", "speak": "An A I agent claimed requests two point two eight point two was safe to use."},
+    {"id": "n02", "text": "TraceLens blocked the merge: 2.28.2 is vulnerable — pin 2.32.4.", "speak": "TraceLens blocked the merge. Two point two eight point two is vulnerable. Pin two point three two point four."},
+    {"id": "n03", "text": "93,295 rows; recall 0.8749; precision 1.0, no false positives.", "speak": "Ninety-three thousand two hundred ninety-five rows. Recall zero point eight seven four nine. Precision one point zero, no false positives."},
+    {"id": "n04", "text": "Every claim is a node; every verdict is a typed graph path.", "speak": "Every claim is a node. Every verdict is a typed graph path."},
+    {"id": "n05", "text": "Q6 walks typed edges from claim to advisory.", "speak": "Q six walks typed edges from claim to advisory."},
+    {"id": "n06", "text": "Six hops, and every node resolves to the exported graph.", "speak": "Six hops, and every node resolves to the exported graph."},
+    {"id": "n07", "text": "Click any node to inspect its properties and connections.", "speak": "Click any node to inspect its properties and connections."},
+    {"id": "n08", "text": "Eight declarations map to real advisories. Q6 walks 111 provenance paths, and the verdict is BLOCK_MERGE_TEXT.", "speak": "Eight declarations map to real advisories. Q six walks one hundred eleven provenance paths, and the verdict is block merge text."},
+    {"id": "n09", "text": "Different models, the same advisory.", "speak": "Different models, the same advisory."},
+    {"id": "n10", "text": "pillow 10.0.0 converges Claude and Gemini on the same GHSA advisory, fixed in 13.0.0.", "speak": "Pillow ten point zero point zero converges Claude and Gemini on the same G H S A advisory, fixed in thirteen point zero point zero."},
+    {"id": "n11", "text": "django and jinja2 agree the same way — at the advisory, not the version string.", "speak": "Django and jinja two agree the same way, at the advisory, not the version string."},
+    {"id": "n12", "text": "Nodes, edges, properties and endpoints all PASS the export self-check.", "speak": "Nodes, edges, properties and endpoints all pass the export self-check."},
+    {"id": "n13", "text": "sha256 matches the disk store; 259 tests pass on Ubuntu, macOS and Windows.", "speak": "Sha two fifty-six matches the disk store. Two hundred fifty-nine tests pass on Ubuntu, macOS and Windows."},
+    {"id": "n14", "text": "Clone it, run the tests, and walk the graph yourself.", "speak": "Clone it, run the tests, and walk the graph yourself."}
+  ]
+}

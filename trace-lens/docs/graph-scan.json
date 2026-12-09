@@ -1,6 +1,6 @@
 {
   "schema": "tracelens/graph-export@1",
-  "title": "批量 8 包 · scan 图（真实模型输出）",
+  "title": "Batch 8 packages · scan graph (real model output)",
   "store": "real-traces/scan/scan.rl",
   "store_bytes": 73728,
   "store_sha256": "9d21dc79b9f4e45faa483aea2666b6de867844fd6d853ade1719f8d2852d36f4",
