@@ -1,6 +1,8 @@
 # TraceLens demo v4 — 可复现归档
 
-本目录是 v4 演示视频（`../tracelens-demo-v4.mp4`，79.2 秒）的合成器、真实素材与录屏脚本归档，使评委/owner 能从仓库重新合成成片。
+本目录是 v4/v6 演示视频的合成器、真实素材与录屏脚本归档，使评委/owner 能从仓库重新合成成片。
+
+> 状态（2026-12-09）：历史成片 `../tracelens-demo-v4.mp4`（v4 无声版，79.2s / 约 7.55MB）已从当前版本移除（git 历史可恢复，或用下方 `build_video_v4.py` 重新生成）；当前推荐成片是下方 v6.1 有声版 `../tracelens-demo-v6.mp4`。
 
 ## 当前推荐：v6.1 有声版（2026-12-09）
 
@@ -18,7 +20,7 @@ cd trace-lens/demo/v4
 
 ## 成片与字幕
 
-- `../tracelens-demo-v4.mp4`：79.20s / 1600×900 / 25fps / H.264 yuv420p / 无音轨 / 烧录英文字幕（约 7.55 MB）。
+- `../tracelens-demo-v4.mp4`（v4 无声归档，79.20s / 1600×900 / 25fps / H.264 yuv420p / 无音轨 / 烧录英文字幕，约 7.55 MB）：**已从当前版本移除**，可由 `build_video_v4.py` 重建或从 git 历史恢复。
 - `../voiceover.srt`：14 条字幕，与烧录字幕逐帧一致（由 `gen_srt.py` 从场景定义生成）。
 
 ## 目录内容

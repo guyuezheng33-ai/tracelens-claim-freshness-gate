@@ -24,7 +24,6 @@ ROOT = Path(__file__).resolve().parent.parent
 # are gitignored and excluded here by construction (not by a hardcoded skip).
 DOCS = [
     ROOT / "README.md",
-    ROOT / "SUBMISSION.md",
     ROOT / "CONTRACT.md",
     ROOT / "DEVPOST-FIELDS.md",
     ROOT / "trace-lens" / "README.md",
