@@ -115,11 +115,18 @@ python scripts/relate-vs-boolean.py
 - **Q10 公告爆炸半径。** 从一个 `Advisory` 节点沿 `AFFECTS <- CITES <- ASSERTS` 扇出：pillow 公告 **GHSA-22hg-r758-rrw9 一次让五条捕获文本同时过期：四条模型输出，加一条安装日志显示 pillow 11.2.1 的 Stack Overflow 提问**。逐文件扫描器完全没有跨答案视角。
 - **Q11 不动点规则推理 → 最小修复。** 四条 Datalog 式规则从第一原理推出"生下来就过期"，而不是重跑 Q8 的图模式：R1 来源早于公告 → R2 检索者在公告发布后仍拉取那条过期建议 → R3 过期建议沿 span 树递归传播 → R4 产出的答案只对**影响它所引用那个确切版本**的公告才算过期（CITES 守卫，不做跨公告相乘）。规则迭代到**不动点（40 条推导事实，2 轮）**，每条事实带规则和前提，推导集**与独立的 Cypher Q8 计算交叉核对（一致 PASS）**。随后 **R5 在"生产者→过期来源"路径上求最小覆盖集**，**R6 验证该方案拦住每一条推导出的答案**。在八条独立评审链上（真实声明与公告，模板 span 与 source）是 8 刀，一链一刀。在**共享采集器反事实**里——同样 8 条真实公告和 8 份模板源文档放在一个批量检索器后面——**一刀覆盖全部 8 条答案**（`docs/reasoning-verdict.json`、`docs/reasoning-shared-verdict.json`）。逐答案布尔（Q8）表达不出"把采集层修一次"；这是在图上做约束优化，不是第二套推导。
 
-**随便问这个 store。** `python -m tracelens.ask --store <file.rl> --cypher "..."` 是只读 Cypher 控制台（写子句被拒），评委可以对任意持久化 store 跑任意查询，不只是准备好的那几屏。
+**随便问这个 store。** `python -m tracelens.ask --store <file.rl> --cypher "..."` 是只读 Cypher 控制台（写子句被拒），评委可以对任意持久化 store 跑任意查询，不只是准备好的那几屏。下面这条直接从 `scan.rl` 读出 8 条捕获声明——引用版本 ← 真实公告 → 修复版本，无需联网、无需 key：
+
+```bash
+.venv/Scripts/python -m tracelens.ask --store real-traces/scan/scan.rl --cypher "MATCH (a:Answer)-[:ASSERTS]->(c:Claim)-[:CITES]->(v:PkgVersion)<-[:AFFECTS]-(ad:Advisory) RETURN a.answer_id AS answer, v.name AS package, v.version AS claimed, ad.id AS advisory, ad.fixed AS fixed_version"
+# POSIX: .venv/bin/python -m tracelens.ask ...
+```
+
+返回 8 行，例如 `pillow 10.0.0 → GHSA-22hg-r758-rrw9 → 修复 13.0.0`、`requests 2.31.0 → GHSA-9hjg-9r4m-mvj7 → 修复 2.32.4`。
 
 **可证伪，不是恒真。** 固定公告和版本，只挪答案的墙钟（`--as-of`），判定就翻转：2013 年的答案干净，2026 年的答案生下来就过期。`docs/expiry-counterfactual.json` 记着这五项检查。`fix_available_ns` 只从数据取；OSV 记录的修改时间叫 `osv_modified_ns`，绝不冒充修复时间。
 
-**看图。** `docs/graph-explorer.html` **已提交进仓库——双击就打开四张图，不用脚本、不用安装、不用联网**。它用 Cypher 读回**四个**持久化 store，每个节点、属性、边都来自 `.rl` 文件，不是示意图。点节点看它全部存储属性和边；高亮 Q6–Q10 可走出本轮返回的确切路径。**OSV 整图（11,023 节点 / 50,952 关系）**能进入交互模式：搜任意节点、点击扩展邻域、查任意两点间的路径（≤8 跳），全部在客户端完成，仍然离线。`make verify` / `.\verify.ps1` **本身就会重建四个导出和 explorer**；`make graph` / `.\scripts\graph.ps1` 只是不想重跑测试时重开浏览器的便捷入口。
+**看图。** `docs/graph-explorer.html` **已提交进仓库——双击就打开四张图，不用脚本、不用安装、不用联网**。页面是**构建期用 Cypher 从四个持久化 `.rl` store 导出的快照**（导出的 JSON 内联进 HTML，每个节点、属性、边都来自 `.rl` 文件，不是示意图）——它**不是**在浏览器里跑 Cypher 的 Relate WebAssembly 引擎；要对真实 store 跑实时、任意的只读 Cypher，用上面的 `python -m tracelens.ask`。点节点看它全部存储属性和边；高亮 Q6–Q10 可走出本轮返回的确切路径。**OSV 整图（11,023 节点 / 50,952 关系）**能进入交互模式：搜任意节点、点击扩展邻域、查任意两点间的路径（≤8 跳），全部在客户端完成，仍然离线。`make verify` / `.\verify.ps1` **本身就会重建四个导出和 explorer**；`make graph` / `.\scripts\graph.ps1` 只是不想重跑测试时重开浏览器的便捷入口。
 
 ```bash
 cd trace-lens

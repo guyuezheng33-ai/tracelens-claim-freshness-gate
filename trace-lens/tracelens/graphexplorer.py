@@ -544,7 +544,44 @@ def headline_html() -> str:
          chip, chip)
 
 
+def judge_banner_html() -> str:
+    """First-screen judge path. Zero external resources (a test forbids any).
+
+    States the honest scope of the static page and points to the real
+    read-only Cypher console over the persisted Relate store.
+    """
+    style = ("margin:0 0 14px;padding:12px 16px;border:1px solid #b9c8e6;"
+             "border-left:4px solid #173f7a;border-radius:10px;background:#eef3fc;"
+             "color:#1d2330;font:13.5px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif")
+    code_style = ("display:block;margin:7px 0 3px;padding:8px 10px;border-radius:7px;"
+                  "background:#0f1b33;color:#dce7ff;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;"
+                  "white-space:pre-wrap;word-break:break-word;overflow-x:auto")
+    cmd = (
+        'python -m tracelens.ask --store real-traces/scan/scan.rl --cypher '
+        '"MATCH (a:Answer)-[:ASSERTS]->(c:Claim)-[:CITES]->(v:PkgVersion)'
+        '<-[:AFFECTS]-(ad:Advisory) RETURN a.answer_id AS answer, v.name AS package, '
+        'v.version AS claimed, ad.id AS advisory, ad.fixed AS fixed_version"'
+    )
+    return (
+        '<div class="judge-banner" style="%s">'
+        '<strong>Judge quickstart &middot; 60 seconds.</strong> '
+        'This page is a <strong>self-contained render of Cypher exports taken from the '
+        'persisted Relate <code>.rl</code> stores at build time</strong> (exported JSON '
+        'inlined here; client-side filtering/highlighting) &mdash; it is <strong>not</strong> '
+        'a Relate WebAssembly engine computing Cypher in your browser. Click nodes and use '
+        'the Q6&ndash;Q10 highlights here; for live, arbitrary read-only Cypher against the '
+        'real store, clone the repo and run:'
+        '<code style="%s">%s</code>'
+        '<span style="color:#45526a">It returns the 8 captured claims (claim &rarr; version '
+        '&larr; advisory &rarr; fix), offline and keyless. Full clone/setup: README.md and '
+        'DEVPOST-FIELDS.md.</span>'
+        '</div>'
+    ) % (style, code_style, _esc(cmd))
+
+
 def render(graphs: list[dict[str, Any]], headline: str = "") -> str:
+    # The judge banner is always first, even when a caller passes no headline.
+    headline = judge_banner_html() + headline
     tabs = "".join(
         '<button class="tab" data-i="%d">%s</button>' % (i, _esc(g["title"]))
         for i, g in enumerate(graphs)
@@ -591,7 +628,9 @@ def render(graphs: list[dict[str, Any]], headline: str = "") -> str:
   </div>
 </div>
 <p class="muted" style="margin-top:18px">Single-file offline page: CSS / JS / data / SVG are all inlined,
-no CDN, no fonts, no images, no network requests. Nodes and edges are read back by Cypher from <code>.rl</code> store.</p>
+no CDN, no fonts, no images, no network requests. The graph data is a build-time Cypher export from the
+persisted <code>.rl</code> stores, inlined here as JSON &mdash; this page does not run Relate/Cypher in the
+browser (live read-only Cypher against the real store: <code>python -m tracelens.ask</code>).</p>
 <script>%s</script></body></html>
 """ % (css, headline, tabs, canvases, js)
 

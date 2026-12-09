@@ -10,8 +10,8 @@
   },
   "demo_video": {
     "status": "done",
-    "evidence": "https://youtu.be/uTmiJV90OK0 (YouTube Unlisted, uploaded 2026-12-08 from the owner's channel; title/description/8 chapters/audience=not-made-for-kids/AI-disclosure=not-used set; local master trace-lens/demo/tracelens-demo.mp4 120.0s / 3000 frames / 25 fps / 1600x900 / 1,968,782 bytes, no audio track; 8 scenes rendered frame by frame by demo/make_video.py: hook 12s, range 14s, convergence 18s, sheet 18s, catch 14s, explain 14s, loop 20s, command 10s; every on-screen figure read from committed verdict JSON at render time; narration script in demo/shotlist.md, caption track in demo/voiceover.srt)",
-    "owner_remaining": "optional: record the English voiceover in demo/shotlist.md and upload a voiced cut; add the 23 tags in YouTube Studio video edit page (the upload wizard had no Tags field); the Devpost form Submit is the owner's final action"
+    "evidence": "SUPERSEDED by v6.1 pending upload — the live URL https://youtu.be/uTmiJV90OK0 is the OLD v1 (120.0s / 3000 frames / 25 fps / 1600x900 / 1,968,782 bytes, NO audio track, 8 silent scenes). The current recommended master is trace-lens/demo/tracelens-demo-v6.mp4 (103.2s, 1600x900@25, H.264 yuv420p + AAC 48kHz stereo narration, 6,700,966 bytes, SHA256 8DFD7BA6D6D07156619A85091DF8BD9579825D73CA20E8BFAD1C3458E5F42FC5; 14 cloud neural-TTS segments + 12 burned-in English captions; real product screen recordings).",
+    "owner_remaining": "P0 before Devpost submit: upload trace-lens/demo/tracelens-demo-v6.mp4 as a NEW YouTube video (YouTube cannot replace an uploaded file), set Unlisted + Not made for kids, add the 23 tags in YouTube Studio, then replace the v1 URL in this evidence field, DEVPOST-FIELDS.md, README.md and README.zh-CN.md with the new youtu.be link. The Devpost Submit click is the owner's final action."
   },
   "devpost_submission": {
     "status": "pending",
@@ -19,6 +19,6 @@
   },
   "ai_disclosure": {
     "status": "done",
-    "evidence": "SUBMISSION.md#ai-use-disclosure"
+    "evidence": "DEVPOST-FIELDS.md#ai-and-third-party-disclosure (the tracked root SUBMISSION.md draft was removed in cleanup commit 4d2998b; trace-lens/docs/SUBMISSION.md is a gitignored local stale draft and is never pushed; the disclosure now lives in DEVPOST-FIELDS.md)"
   }
 }

@@ -16,7 +16,7 @@
 
 分母：22 个答案节点 / 10 个来源（9 个模型 + 5 条 Stack Overflow 帖子）/ 8 条公告 / 17 个 (package, version) 行。22 条里有 4 条与批量 demo 记录重复，不同上游记录 18 条。人工核对成本 22 × 6 分钟 ≈ 2.2 小时为 **synth**（未实测）。
 
-评分口径：本卡不写权重。官方判据以赛事页为准（六维等权：Creativity / Usefulness / Completeness / Clarity / Connected context / AI-agentic）。内部旧版按 10/30/25/20/15 自算的口径已作废。
+评分口径（2026-12-09 按官方 Rules §5 复核更正）：官方 Devpost Rules（https://relate.devpost.com/rules ，2026-11-24 更新 §5）为**五维加权 100 分**——Relate & connected context 30 / Functionality & completeness 25 / Usefulness 20 / Documentation & reproducibility 15 / Creativity 10，**无独立 AI-agentic 维度**（AI 内容并入 Functionality、Creativity、Connected context）。11-11 开赛博客的"六维等权"是旧公告表述，已被 Devpost 正式规则取代；此前"10/30/25/20/15 是内部作废自算口径"的记录有误——该权重正是现行官方权重，本卡据此更正。
 
 ## 三条硬检
 
