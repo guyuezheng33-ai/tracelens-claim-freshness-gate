@@ -197,7 +197,7 @@ function highlightPanel(mode){
     for(const [k,v] of Object.entries(g.checks))
       h += '<tr><th>'+esc(k)+'</th><td><span class="badge '+(v?'pass':'fail')+'">'+
            (v?'PASS':'FAIL')+'</span></td></tr>';
-    h += '</table><div class="callout" style="margin-top:12px">Every node, property and relationship on this page'+
+    h += '</table><div class="callout" style="margin-top:12px">Every node, property and relationship on this page '+
          'is read back by Cypher from the persisted <code>.rl</code> store; this is not a hand-drawn diagram.'+
          '<br>Export snapshot sha256: <code>'+esc(g.store_sha256)+'</code>';
     if(g.store_hash_matches_disk===true){
@@ -360,7 +360,7 @@ function bfs(start,end){
 function renderPath(){
   const a=$('#lg-from').value.trim(), b=$('#lg-to').value.trim();
   const box=$('.canvas[data-i="'+active+'"] .lg-svg');
-  if(!a||!b){ return; }
+  if(!a||!b){ if(box){ box.innerHTML='<p class="muted">Enter both start and end node ids (click a node to copy its id).</p>'; } return; }
   if(a===b){ box.innerHTML='<p class="muted">Start and end are the same node: <code>'+esc(a)+'</code> (0 hops).</p>'; return; }
   const path=bfs(a,b);
   if(!path){ box.innerHTML='<p class="muted">No path within 8 hops: <code>'+esc(a)+'</code> → <code>'+esc(b)+'</code> (none).</p>'; return; }
@@ -554,10 +554,11 @@ def headline_html() -> str:
         '<span style="%s">CI: ubuntu ✓ · macos ✓ · windows ✓ (text only, no network)</span>'
         '<span style="%s">Real merge block: PR #1 · GHSA-9hjg-9r4m-mvj7</span>'
         '</div>'
-        '<p style="margin:8px 0 0;color:#45526a">Why the graph: answers that cite '
+        '<details style="margin:8px 0 0"><summary style="cursor:pointer;color:#173f7a;font-weight:600;font-size:13px">Why the graph? (one-line rationale)</summary>'
+        '<p style="margin:6px 0 0;color:#45526a">Why the graph: answers that cite '
         'different version strings agree only at the advisory whose real affected '
         'range covers them. Walking answer → claim → version ← advisory → alias '
-        'groups them into one fact and gives the version to pin.</p>'
+        'groups them into one fact and gives the version to pin.</p></details>'
         '</div>'
     ) % (style, chip, verdict["rows"], chip, m["recall"], chip, m["precision"],
          m["fpr"], chip, passport["advisory_count"], packages,
@@ -583,8 +584,11 @@ def judge_banner_html() -> str:
         'v.version AS claimed, ad.id AS advisory, ad.fixed AS fixed_version"'
     )
     return (
-        '<div class="judge-banner" style="%s">'
-        '<strong>Judge quickstart &middot; 60 seconds.</strong> '
+        '<details class="judge-banner" style="%s">'
+        '<summary style="cursor:pointer;font-weight:700;font-size:13.5px;color:#173f7a">'
+        'Judge quickstart &middot; 60 seconds &mdash; what this page is, and how to run '
+        'live read-only Cypher (click to expand)</summary>'
+        '<div style="margin-top:8px">'
         'This page is a <strong>self-contained render of Cypher exports taken from the '
         'persisted Relate <code>.rl</code> stores at build time</strong> (exported JSON '
         'inlined here; client-side filtering/highlighting) &mdash; it is <strong>not</strong> '
@@ -595,7 +599,7 @@ def judge_banner_html() -> str:
         '<span style="color:#45526a">It returns the 8 captured claims (claim &rarr; version '
         '&larr; advisory &rarr; fix), offline and keyless. Full clone/setup: README.md and '
         'DEVPOST-FIELDS.md.</span>'
-        '</div>'
+        '</div></details>'
     ) % (style, code_style, _esc(cmd))
 
 
@@ -613,20 +617,24 @@ def render(graphs: list[dict[str, Any]], headline: str = "") -> str:
     return """<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>(function(){var l=document.createElement('link');l.rel='icon';l.href='data:,';document.head.appendChild(l);})();</script>
 <title>TraceLens · Five sources, four versions, one advisory</title>
 <style>%s</style></head><body>
 <h1>TraceLens · Five sources, four versions, one advisory</h1>
 <nav style="display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:2px 0 12px;font-size:13px">
 <a href="https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate" target="_blank" rel="noopener noreferrer" style="color:#1a5fb4;font-weight:600;text-decoration:none">GitHub repository</a>
 <a href="https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/blob/main/README.md" target="_blank" rel="noopener noreferrer" style="color:#1a5fb4;text-decoration:none">Setup &amp; reproduce (README)</a>
-<a href="https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/pull/1" target="_blank" rel="noopener noreferrer" style="color:#1a5fb4;text-decoration:none">Real merge block &middot; PR #1</a>
+<a href="https://github.com/guyuezheng33-ai/tracelens-claim-freshness-gate/pull/1" target="_blank" rel="noopener noreferrer" title="Open demo PR kept open on purpose: the TraceLens bot posts a merge-blocking comment on the real OSV advisory (see the PR body fixture note)." style="color:#1a5fb4;text-decoration:none">Real merge block &middot; PR #1</a>
+<a href="https://guyuezheng33-ai.github.io/tracelens-claim-freshness-gate/tracelens-demo-v6.mp4" target="_blank" rel="noopener noreferrer" style="color:#1a5fb4;font-weight:700;text-decoration:none">&#9654; Watch demo (1m43s)</a>
 </nav>
 %s
 <p class="sub">Read-only browser for the persisted Relate graph. Click a node to see every property and connection; the highlight buttons show the paths Cypher actually returned this run. The large OSV graph supports search, neighborhood walk and point-to-point path queries.</p>
 <div class="tabs">%s</div>
 <div class="card" id="meta"></div>
-<div class="card legend" id="legend"></div>
-<div class="card"><h2>Relationship types</h2><div id="reltypes"></div></div>
+<details class="card"><summary style="cursor:pointer;font-weight:650;font-size:15px">Legend &amp; relationship types</summary>
+<div class="legend" id="legend" style="margin-top:10px"></div>
+<h2 style="margin:12px 0 10px">Relationship types</h2>
+<div id="reltypes"></div></details>
 <div class="card"><div class="tabs" style="margin:0 0 10px">
 <button class="mode" data-mode="ALL">All / Export self-check</button>
 <button class="mode" data-mode="Q6">Q6 Multi-hop provenance path</button>
