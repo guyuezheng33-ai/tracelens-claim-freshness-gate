@@ -14,8 +14,8 @@
     "owner_remaining": "YouTube upload is done (v6.3 = https://youtu.be/r3bhrClsV1g). Remaining owner action: fill the Devpost submission form (challenge 32024) with DEVPOST-FIELDS.md, the new video URL and the first 5 screenshots, then click Submit personally; after submitting set devpost_submission.status=done with the submission URL. Optionally set the old Co5KB2pZLKc video to Private."
   },
   "devpost_submission": {
-    "status": "pending",
-    "evidence": ""
+    "status": "done",
+    "evidence": "https://devpost.com/software/tracelens-five-sources-four-versions-one-advisory - owner submitted 2026-12-10 to challenge 32024 Relate by Neo4j Hackathon; public page re-verified live in an unauthenticated browser on 2026-12-10: title intact (53/60), tagline 183/200 chars, all 7 Devpost sections render with no raw Markdown residue (3 pre code blocks, 2 blockquotes, 49 strong, 10 h3, 12 ul + 1 ol), 10 Built-with tags, Try-it-out links correct (GitHub Pages demo + public GitHub repo), gallery = YouTube r3bhrClsV1g as slide 1 (slick-current) followed by screenshots 1-5 in order; all 5 cloudfront images loaded complete at 806x537/538 (3:2), YouTube embed id r3bhrClsV1g. Submission-history table lists the submission to Relate by Neo4j Hackathon with video url https://youtu.be/r3bhrClsV1g and '1 more day to submit' (submission deadline 2026-12-12 10:00 GMT+8); the page's '6 days to vote / December 16 9:00pm EST' is the separate public-voting deadline, not the submission deadline."
   },
   "ai_disclosure": {
     "status": "done",
