@@ -144,15 +144,15 @@ echo "=== [创意] Q11: minimum repair on a shared collector (1 cut covers 8 ans
 echo "=== [连接上下文/清晰度] see your graph: live Cypher read-back -> single-file explorer ==="
 "$PY" -m tracelens.graphexport --store "$TL/real-traces/provenance/provenance.rl" \
   --verdict "$TL/docs/provenance-verdict.json" \
-  --out "$TL/docs/graph-provenance.json" --title "单场景 · 溯源图"
+  --out "$TL/docs/graph-provenance.json" --title "Single-scenario · provenance"
 "$PY" -m tracelens.graphexport --store "$TL/real-traces/scan/scan.rl" \
   --verdict "$TL/docs/scan-verdict.json" \
-  --out "$TL/docs/graph-scan.json" --title "批量 8 包 · scan 图（真实模型输出）"
+  --out "$TL/docs/graph-scan.json" --title "Batch 8 packages · scan graph (real model output)"
 "$PY" -m tracelens.graphexport --store "$TL/real-traces/convergence/convergence.rl" \
   --verdict "$TL/docs/convergence-verdict.json" \
-  --out "$TL/docs/graph-convergence.json" --title "跨答案 · Q9/Q10 收敛图"
+  --out "$TL/docs/graph-convergence.json" --title "Cross-answer · Q9/Q10 convergence"
 "$PY" -m tracelens.graphexport --store "$TL/real-traces/osv/osv-graph.rl" \
-  --out "$TL/docs/graph-osv.json" --title "OSV 全量 · 真实漏洞图（交互探索）"
+  --out "$TL/docs/graph-osv.json" --title "Full OSV · real vulnerability graph (interactive)"
 "$PY" -m tracelens.graphexplorer \
   --graph "$TL/docs/graph-convergence.json" --graph "$TL/docs/graph-provenance.json" \
   --graph "$TL/docs/graph-scan.json" --graph "$TL/docs/graph-osv.json" \
