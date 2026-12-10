@@ -2,11 +2,11 @@
 
 本目录是 v4/v6 演示视频的合成器、真实素材与录屏脚本归档，使评委/owner 能从仓库重新合成成片。
 
-> 状态（2026-12-10 更新）：历史成片 `../tracelens-demo-v4.mp4`（v4 无声版，79.2s / 约 7.55MB）已从当前版本移除（git 历史可恢复，或用下方 `build_video_v4.py` 重新生成）；当前推荐成片是下方 **v6.2 命令修正版**有声片 `../tracelens-demo-v6.mp4`（文件名不变；v6.2 仅修正 S7 复现命令并补仓库根 `demo_summary.py`，画面/旁白/字幕/时长与 v6.1 一致，音轨复用 v6.1）。
+> 状态（2026-12-10 更新）：历史成片 `../tracelens-demo-v4.mp4`（v4 无声版，79.2s / 约 7.55MB）已从当前版本移除（git 历史可恢复，或用下方 `build_video_v4.py` 重新生成）；当前推荐成片是下方 **v6.3 pageis 修复版**有声片 `../tracelens-demo-v6.mp4`（文件名不变；v6.3 仅重截修复 Export self-check 两处 “pageis” 粘连错别字，旁白/字幕/时长/时间轴/音轨与 v6.2 完全一致，音轨复用 v6.2；线上 YouTube <https://youtu.be/r3bhrClsV1g>，GitHub Pages 直链为同一文件）。
 
-## 当前推荐：v6.2 命令修正版有声片（2026-12-10；文件名仍为 tracelens-demo-v6.mp4）
+## 当前推荐：v6.3 pageis 修复版有声片（2026-12-10 晚；文件名仍为 tracelens-demo-v6.mp4）
 
-当前成片是 `../tracelens-demo-v6.mp4`（v6.2 命令修正版，2026-12-10；103.2s / 1600×900 / 25fps，14 段云端神经 TTS 英文旁白 + 12 条逐 cue 对齐烧录字幕，6,711,944 bytes，SHA256 `9E653995B83FFE5B83988A082A4DBB287A8701D3AE532EE72688CB6361261F63`；v6.2 仅改 S7 复现命令并补仓库根 `demo_summary.py`，画面/旁白/字幕/时长不变，音轨复用 v6.1）。复现顺序（用仓库 venv；`make_voiceover_v6.py` 需联网从 `vo_urls_v6.json` 下载 14 段 TTS，原始片段缓存于 `build_v6/vo_cloud`）：
+当前成片是 `../tracelens-demo-v6.mp4`（v6.3 pageis 修复版，2026-12-10 晚；103.2s / 1600×900 / 25fps，14 段云端神经 TTS 英文旁白 + 12 条逐 cue 对齐烧录字幕，6,136,778 bytes，SHA256 `76118C73405206E424323C367E2213983859C643BD0F3DC39E935F4B410AC3BF`；v6.3 仅重截 s2-home 与 s6b 两处 Export self-check 画面修复 “pageis” 错别字，素材为 `assets/home-fixed.mp4` 与 `assets/ui-scan-selfcheck.png`，旁白/字幕/时长/时间轴不变，音轨复用 v6.2；v6.2 曾改 S7 复现命令并补仓库根 `demo_summary.py`）。复现顺序（用仓库 venv；`make_voiceover_v6.py` 需联网从 `vo_urls_v6.json` 下载 14 段 TTS，原始片段缓存于 `build_v6/vo_cloud`）：
 
 ```powershell
 cd trace-lens/demo/v4
@@ -56,4 +56,4 @@ cd trace-lens/demo/v4
 
 - 在线 graph 段与 PR 段是真实页面 / 真实截图；合成只叠加底部字幕栏、章节标签与（图片场景的）浏览器框，**不修改任何产品像素或数据**。
 - 终端段是真实输出的高保真重绘（非实时屏幕录制），画面内已明确标注。
-- 【v4 无声归档】v4 成片无库存视频 / 音乐 / 图片，无 TTS、无克隆声音，无音轨 + 烧录英文字幕；当前 v6.2 有声片的旁白沿用 v6.1 的 14 段云端神经 TTS（通用合成音色，非真人录音、非真人声纹克隆；v6.2 未重跑 TTS，直接复用 v6.1 的 AAC 音轨以保证旁白零变化），见上方“当前推荐：v6.2 命令修正版有声片”。
+- 【v4 无声归档】v4 成片无库存视频 / 音乐 / 图片，无 TTS、无克隆声音，无音轨 + 烧录英文字幕；当前 v6.3 有声片的旁白沿用 v6.1 的 14 段云端神经 TTS（通用合成音色，非真人录音、非真人声纹克隆；v6.2 未重跑 TTS，直接复用 v6.1 的 AAC 音轨以保证旁白零变化），见上方“当前推荐：v6.3 pageis 修复版有声片”。

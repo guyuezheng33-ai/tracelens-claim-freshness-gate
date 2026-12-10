@@ -30,7 +30,7 @@
       "voice": null
     },
     {
-      "id": "s2-home", "kind": "video", "src": "record-ui.mp4", "start": 0.5, "dur": 18.0,
+      "id": "s2-home", "kind": "video", "src": "home-fixed.mp4", "start": 0.0, "dur": 18.0,
       "tag": "01 · THE PRODUCT — LIVE GRAPH EXPLORER",
       "cues": [
         {"start": 0.5, "end": 10.5, "narration": "n03", "text": "93,295 rows; recall 0.8749; precision 1.0, no false positives."},
