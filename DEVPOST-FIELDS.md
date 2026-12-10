@@ -203,7 +203,7 @@ Devpost 图集一般只放前 5 张，按上面顺序取前 5 张即可，`clean
 
 - [x] 项目描述写了 use case 和"什么连接什么"（见上方 Description 全文）
 - [x] Public GitHub repo + README（已建并推送）
-- [x] topic `relate`（已加；`relate-neo4j-hackathon` 被 GitHub topic 目录拒绝，官方仅建议非必需）
+- [x] topic `relate`（官方必需，已加）+ `relate-neo4j-hackathon`（官方推荐；2026-12-11 经 GitHub REST API `PUT /repos/guyuezheng33-ai/tracelens-claim-freshness-gate/topics` 全量替换成功并匿名复查 `topics=relate, relate-neo4j-hackathon`、`visibility=public`；早期“被 topic 目录拒绝”为误判，现已生效）
 - [x] 持久化 Relate store 在仓库里（`trace-lens/real-traces/**/*.rl`，已入仓）
 - [x] 可运行代码，Relate 真的在跑（新克隆 259 测试 + scan CLI；三 OS CI 状态以仓库 Actions 页为准）
 - [x] 1–2 分钟演示视频（**v6.3 当前推荐（pageis 修复版，文件名不变）：103.2 s / 25 fps / 1600×900 / 8 内容段（9 剪辑片段，PR 与自检各两个固定机位），全英文界面 + 14 段神经 TTS 旁白 + 12 条逐 cue 对齐烧录字幕，静态画面无抖动，本地 `trace-lens/demo/tracelens-demo-v6.mp4`（6,136,778 B / SHA256 76118C73…AC3BF），真源/渲染器/混音/素材已归档 `trace-lens/demo/v4/`**；线上 YouTube Unlisted 已上传 v6.3：https://youtu.be/r3bhrClsV1g（2026-12-10，7 章节 / 23 标签，在线版真机复验 pageis 已修、音轨正常）；旧版 v6.2 https://youtu.be/Co5KB2pZLKc 含 pageis 缺陷、v1 https://youtu.be/uTmiJV90OK0 为无声历史版，均勿用于 Devpost）
