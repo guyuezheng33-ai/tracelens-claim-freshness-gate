@@ -6,7 +6,7 @@
   },
   "github_topic": {
     "status": "done",
-    "evidence": "https://github.com/topics/relate (repo topic: relate, verified via GitHub API)"
+    "evidence": "https://github.com/topics/relate - required topic 'relate' present. On 2026-12-11 the official recommended second topic 'relate-neo4j-hackathon' was added via GitHub REST API PUT /repos/guyuezheng33-ai/tracelens-claim-freshness-gate/topics (full-replace body names=['relate','relate-neo4j-hackathon'], preserving the existing 'relate'); an anonymous public API re-check returned topics=relate, relate-neo4j-hackathon with visibility=public and private=false, and the default Microsoft Edge browser opened the repo page for visual confirmation. Official Rules section 3: topic 'relate' is required; 'relate-neo4j-hackathon' is recommended."
   },
   "demo_video": {
     "status": "done",
